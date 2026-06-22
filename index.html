@@ -1,0 +1,461 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Start Investing in India</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', sans-serif; background: #f5f7fa; color: #1a1a2e; }
+  header { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; padding: 24px 20px 20px; text-align: center; }
+  header h1 { font-size: 1.7rem; margin-bottom: 6px; }
+  header p { font-size: 0.95rem; opacity: 0.85; }
+  .lang-bar { background: #0f3460; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .lang-btn { background: transparent; border: 1.5px solid rgba(255,255,255,0.4); color: white; padding: 5px 12px; border-radius: 20px; cursor: pointer; font-size: 0.82rem; transition: all 0.2s; }
+  .lang-btn:hover, .lang-btn.active { background: #e94560; border-color: #e94560; }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px 16px 60px; }
+  .card { background: white; border-radius: 12px; padding: 22px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
+  .card h2 { font-size: 1.15rem; color: #0f3460; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
+  .why-item { background: #f0f4ff; border-radius: 8px; padding: 12px; font-size: 0.88rem; }
+  .why-item strong { display: block; color: #0f3460; margin-bottom: 3px; font-size: 0.92rem; }
+  .steps { counter-reset: step; }
+  .step { display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-start; }
+  .step-num { background: #e94560; color: white; border-radius: 50%; width: 30px; height: 30px; min-width: 30px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
+  .step-body { flex: 1; }
+  .step-body strong { display: block; font-size: 0.95rem; color: #1a1a2e; margin-bottom: 2px; }
+  .step-body span { font-size: 0.85rem; color: #555; }
+  .doc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .chip { background: #e8f4fd; color: #0f3460; padding: 5px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; }
+  .fund-grid { display: flex; flex-direction: column; gap: 14px; }
+  .fund-card { border: 1.5px solid #e0e7ff; border-radius: 10px; padding: 16px; }
+  .fund-card .badge { display: inline-block; background: #0f3460; color: white; font-size: 0.72rem; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; }
+  .fund-card h3 { font-size: 1rem; color: #1a1a2e; margin-bottom: 6px; }
+  .fund-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+  .fund-meta span { font-size: 0.8rem; background: #f5f7fa; padding: 4px 10px; border-radius: 6px; color: #444; }
+  .fund-meta span strong { color: #0f3460; }
+  .fund-card p { font-size: 0.85rem; color: #555; margin-top: 6px; }
+  .tip-box { background: #fff8e1; border-left: 4px solid #f9a825; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 0.87rem; margin-top: 4px; }
+  .cta { text-align: center; margin-top: 4px; }
+  .cta a { display: inline-block; background: #e94560; color: white; padding: 12px 28px; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 0.95rem; }
+  .cta a:hover { background: #c73652; }
+  .disclaimer { font-size: 0.75rem; color: #888; text-align: center; margin-top: 18px; line-height: 1.5; }
+  @media (max-width: 500px) { .why-grid { grid-template-columns: 1fr; } header h1 { font-size: 1.35rem; } }
+</style>
+</head>
+<body>
+ 
+<header>
+  <h1 id="t-title">💰 Start Investing in India</h1>
+  <p id="t-subtitle">Save ₹500/month. Build wealth for your future.</p>
+</header>
+ 
+<div class="lang-bar">
+  <button class="lang-btn active" onclick="setLang('en')">English</button>
+  <button class="lang-btn" onclick="setLang('hi')">हिंदी</button>
+  <button class="lang-btn" onclick="setLang('ta')">தமிழ்</button>
+  <button class="lang-btn" onclick="setLang('te')">తెలుగు</button>
+  <button class="lang-btn" onclick="setLang('kn')">ಕನ್ನಡ</button>
+  <button class="lang-btn" onclick="setLang('mr')">मराठी</button>
+  <button class="lang-btn" onclick="setLang('bn')">বাংলা</button>
+  <button class="lang-btn" onclick="setLang('gu')">ગુજરાતી</button>
+  <button class="lang-btn" onclick="setLang('pa')">ਪੰਜਾਬੀ</button>
+</div>
+ 
+<div class="container">
+ 
+  <!-- WHY INVEST -->
+  <div class="card">
+    <h2>📊 <span id="t-why-title">Why invest instead of just saving?</span></h2>
+    <div class="why-grid">
+      <div class="why-item"><strong id="t-w1h">Bank savings</strong><span id="t-w1b">~3–4% interest/year. Barely beats inflation.</span></div>
+      <div class="why-item"><strong id="t-w2h">Mutual Fund SIP</strong><span id="t-w2b">~10–12% average/year over 10+ years.</span></div>
+      <div class="why-item"><strong id="t-w3h">₹500/month for 10 years</strong><span id="t-w3b">Could grow to ₹1.1 lakh+ in a mutual fund.</span></div>
+      <div class="why-item"><strong id="t-w4h">Start anytime</strong><span id="t-w4b">No minimum age. Just PAN + Aadhaar needed.</span></div>
+    </div>
+  </div>
+ 
+  <!-- DOCUMENTS -->
+  <div class="card">
+    <h2>📄 <span id="t-docs-title">Documents you need</span></h2>
+    <div class="doc-chips">
+      <span class="chip" id="t-d1">PAN Card</span>
+      <span class="chip" id="t-d2">Aadhaar Card</span>
+      <span class="chip" id="t-d3">Bank Account</span>
+      <span class="chip" id="t-d4">Mobile Number</span>
+      <span class="chip" id="t-d5">Email ID</span>
+      <span class="chip" id="t-d6">Signature photo</span>
+    </div>
+  </div>
+ 
+  <!-- GROWW STEPS -->
+  <div class="card">
+    <h2>📱 <span id="t-steps-title">How to open your Groww account (Free)</span></h2>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-body"><strong id="t-s1h">Download Groww</strong><span id="t-s1b">Get the Groww app on Android/iOS, or go to groww.in</span></div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-body"><strong id="t-s2h">Sign up</strong><span id="t-s2b">Enter your mobile number and email. Verify with OTP.</span></div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-body"><strong id="t-s3h">Enter PAN details</strong><span id="t-s3b">Type your PAN number to verify your identity.</span></div></div>
+      <div class="step"><div class="step-num">4</div><div class="step-body"><strong id="t-s4h">Personal info</strong><span id="t-s4b">Enter your date of birth, gender, and occupation.</span></div></div>
+      <div class="step"><div class="step-num">5</div><div class="step-body"><strong id="t-s5h">Bank details</strong><span id="t-s5b">Add your bank account number and IFSC code.</span></div></div>
+      <div class="step"><div class="step-num">6</div><div class="step-body"><strong id="t-s6h">Upload signature</strong><span id="t-s6b">Sign on white paper with dark ink, take a photo, upload it.</span></div></div>
+      <div class="step"><div class="step-num">7</div><div class="step-body"><strong id="t-s7h">e-Sign with Aadhaar</strong><span id="t-s7b">Sign the form digitally using your Aadhaar OTP.</span></div></div>
+      <div class="step"><div class="step-num">8</div><div class="step-body"><strong id="t-s8h">Done! ✅</strong><span id="t-s8b">Account activates in 1–2 working days. Then start your SIP!</span></div></div>
+    </div>
+    <div class="cta" style="margin-top:16px;">
+      <a href="https://groww.in" target="_blank" id="t-cta">Open Groww Account →</a>
+    </div>
+  </div>
+ 
+  <!-- TOP 3 FUNDS -->
+  <div class="card">
+    <h2>🏆 <span id="t-funds-title">Top 3 Mutual Funds for Beginners</span></h2>
+    <p style="font-size:0.83rem;color:#666;margin-bottom:14px;" id="t-funds-sub">All are index funds — low cost, low risk, long-term growth. Start SIP from ₹500/month.</p>
+    <div class="fund-grid">
+      <div class="fund-card">
+        <span class="badge" id="t-f1-badge">#1 Best for Beginners</span>
+        <h3>UTI Nifty 50 Index Fund</h3>
+        <p id="t-f1-desc">Tracks India's top 50 companies. One of the lowest expense ratios available. Ideal as your first and only fund.</p>
+        <div class="fund-meta">
+          <span><strong id="t-min">Min SIP</strong>: ₹500/month</span>
+          <span><strong id="t-risk">Risk</strong>: <span id="t-f1-risk">Moderate</span></span>
+          <span><strong id="t-horizon">Horizon</strong>: 7+ years</span>
+          <span><strong>Expense Ratio</strong>: ~0.05%</span>
+        </div>
+      </div>
+      <div class="fund-card">
+        <span class="badge">#2 Most Trusted</span>
+        <h3>SBI Nifty 50 Index Fund</h3>
+        <p id="t-f2-desc">Backed by India's largest bank. Lowest tracking error — your returns closely match the Nifty 50 index itself.</p>
+        <div class="fund-meta">
+          <span><strong>Min SIP</strong>: ₹500/month</span>
+          <span><strong>Risk</strong>: <span id="t-f2-risk">Moderate</span></span>
+          <span><strong>Horizon</strong>: 7+ years</span>
+          <span><strong>Expense Ratio</strong>: ~0.07%</span>
+        </div>
+      </div>
+      <div class="fund-card">
+        <span class="badge">#3 Largest Fund</span>
+        <h3>HDFC Nifty 50 Index Fund</h3>
+        <p id="t-f3-desc">One of India's biggest index funds by assets. High liquidity and consistent performance. Great for long-term SIPs.</p>
+        <div class="fund-meta">
+          <span><strong>Min SIP</strong>: ₹500/month</span>
+          <span><strong>Risk</strong>: <span id="t-f3-risk">Moderate</span></span>
+          <span><strong>Horizon</strong>: 7+ years</span>
+          <span><strong>Expense Ratio</strong>: ~0.07%</span>
+        </div>
+      </div>
+    </div>
+    <div class="tip-box" style="margin-top:16px;" id="t-tip">
+      💡 <strong>Tip:</strong> Pick any one of these three. They all track the same index (Nifty 50). Don't overthink it — starting is more important than choosing the "perfect" fund.
+    </div>
+  </div>
+ 
+  <p class="disclaimer" id="t-disclaimer">⚠️ This is educational information only, not financial advice. Mutual fund investments are subject to market risk. Past returns do not guarantee future results. Please read all scheme-related documents before investing.</p>
+ 
+</div>
+ 
+<script>
+const translations = {
+  en: {
+    "t-title": "💰 Start Investing in India",
+    "t-subtitle": "Save ₹500/month. Build wealth for your future.",
+    "t-why-title": "Why invest instead of just saving?",
+    "t-w1h": "Bank savings", "t-w1b": "~3–4% interest/year. Barely beats inflation.",
+    "t-w2h": "Mutual Fund SIP", "t-w2b": "~10–12% average/year over 10+ years.",
+    "t-w3h": "₹500/month for 10 years", "t-w3b": "Could grow to ₹1.1 lakh+ in a mutual fund.",
+    "t-w4h": "Start anytime", "t-w4b": "No minimum age. Just PAN + Aadhaar needed.",
+    "t-docs-title": "Documents you need",
+    "t-d1": "PAN Card", "t-d2": "Aadhaar Card", "t-d3": "Bank Account",
+    "t-d4": "Mobile Number", "t-d5": "Email ID", "t-d6": "Signature photo",
+    "t-steps-title": "How to open your Groww account (Free)",
+    "t-s1h": "Download Groww", "t-s1b": "Get the Groww app on Android/iOS, or go to groww.in",
+    "t-s2h": "Sign up", "t-s2b": "Enter your mobile number and email. Verify with OTP.",
+    "t-s3h": "Enter PAN details", "t-s3b": "Type your PAN number to verify your identity.",
+    "t-s4h": "Personal info", "t-s4b": "Enter your date of birth, gender, and occupation.",
+    "t-s5h": "Bank details", "t-s5b": "Add your bank account number and IFSC code.",
+    "t-s6h": "Upload signature", "t-s6b": "Sign on white paper with dark ink, take a photo, upload it.",
+    "t-s7h": "e-Sign with Aadhaar", "t-s7b": "Sign the form digitally using your Aadhaar OTP.",
+    "t-s8h": "Done! ✅", "t-s8b": "Account activates in 1–2 working days. Then start your SIP!",
+    "t-cta": "Open Groww Account →",
+    "t-funds-title": "Top 3 Mutual Funds for Beginners",
+    "t-funds-sub": "All are index funds — low cost, low risk, long-term growth. Start SIP from ₹500/month.",
+    "t-f1-badge": "#1 Best for Beginners",
+    "t-f1-desc": "Tracks India's top 50 companies. One of the lowest expense ratios available. Ideal as your first and only fund.",
+    "t-f2-desc": "Backed by India's largest bank. Lowest tracking error — your returns closely match the Nifty 50 index itself.",
+    "t-f3-desc": "One of India's biggest index funds by assets. High liquidity and consistent performance. Great for long-term SIPs.",
+    "t-min": "Min SIP", "t-risk": "Risk", "t-horizon": "Horizon",
+    "t-f1-risk": "Moderate", "t-f2-risk": "Moderate", "t-f3-risk": "Moderate",
+    "t-tip": "💡 <strong>Tip:</strong> Pick any one of these three. They all track the same index (Nifty 50). Don't overthink it — starting is more important than choosing the \"perfect\" fund.",
+    "t-disclaimer": "⚠️ This is educational information only, not financial advice. Mutual fund investments are subject to market risk. Past returns do not guarantee future results. Please read all scheme-related documents before investing."
+  },
+  hi: {
+    "t-title": "💰 भारत में निवेश शुरू करें",
+    "t-subtitle": "₹500/माह बचाएं। अपने भविष्य के लिए संपत्ति बनाएं।",
+    "t-why-title": "सिर्फ बचत की बजाय निवेश क्यों करें?",
+    "t-w1h": "बैंक बचत", "t-w1b": "~3–4% ब्याज/वर्ष। मुद्रास्फीति से मुश्किल से आगे।",
+    "t-w2h": "म्यूचुअल फंड SIP", "t-w2b": "10+ वर्षों में ~10–12% औसत/वर्ष।",
+    "t-w3h": "10 साल में ₹500/माह", "t-w3b": "म्यूचुअल फंड में ₹1.1 लाख+ हो सकता है।",
+    "t-w4h": "कभी भी शुरू करें", "t-w4b": "कोई न्यूनतम उम्र नहीं। बस PAN + आधार चाहिए।",
+    "t-docs-title": "आपको किन दस्तावेजों की जरूरत है",
+    "t-d1": "PAN कार्ड", "t-d2": "आधार कार्ड", "t-d3": "बैंक खाता",
+    "t-d4": "मोबाइल नंबर", "t-d5": "ईमेल आईडी", "t-d6": "हस्ताक्षर फोटो",
+    "t-steps-title": "Groww खाता कैसे खोलें (मुफ्त)",
+    "t-s1h": "Groww डाउनलोड करें", "t-s1b": "Android/iOS पर Groww ऐप डाउनलोड करें या groww.in पर जाएं",
+    "t-s2h": "साइन अप करें", "t-s2b": "मोबाइल नंबर और ईमेल डालें। OTP से वेरिफाई करें।",
+    "t-s3h": "PAN विवरण दर्ज करें", "t-s3b": "अपनी पहचान सत्यापित करने के लिए PAN नंबर टाइप करें।",
+    "t-s4h": "व्यक्तिगत जानकारी", "t-s4b": "जन्मतिथि, लिंग और पेशा दर्ज करें।",
+    "t-s5h": "बैंक विवरण", "t-s5b": "बैंक खाता नंबर और IFSC कोड जोड़ें।",
+    "t-s6h": "हस्ताक्षर अपलोड करें", "t-s6b": "सफेद कागज पर गहरी स्याही से हस्ताक्षर करें, फोटो लें, अपलोड करें।",
+    "t-s7h": "आधार से e-Sign", "t-s7b": "आधार OTP का उपयोग करके फॉर्म पर डिजिटल हस्ताक्षर करें।",
+    "t-s8h": "हो गया! ✅", "t-s8b": "1–2 कार्य दिवसों में खाता सक्रिय हो जाता है। फिर SIP शुरू करें!",
+    "t-cta": "Groww खाता खोलें →",
+    "t-funds-title": "शुरुआती लोगों के लिए शीर्ष 3 म्यूचुअल फंड",
+    "t-funds-sub": "सभी इंडेक्स फंड हैं — कम लागत, कम जोखिम, दीर्घकालिक वृद्धि। ₹500/माह से SIP शुरू करें।",
+    "t-f1-badge": "#1 शुरुआती के लिए सर्वश्रेष्ठ",
+    "t-f1-desc": "भारत की शीर्ष 50 कंपनियों को ट्रैक करता है। सबसे कम व्यय अनुपात। पहले फंड के रूप में आदर्श।",
+    "t-f2-desc": "भारत के सबसे बड़े बैंक का समर्थन। सबसे कम ट्रैकिंग एरर — आपका रिटर्न Nifty 50 से मेल खाता है।",
+    "t-f3-desc": "संपत्ति के हिसाब से भारत का सबसे बड़ा इंडेक्स फंड। उच्च तरलता और लगातार प्रदर्शन।",
+    "t-min": "न्यूनतम SIP", "t-risk": "जोखिम", "t-horizon": "अवधि",
+    "t-f1-risk": "मध्यम", "t-f2-risk": "मध्यम", "t-f3-risk": "मध्यम",
+    "t-tip": "💡 <strong>सुझाव:</strong> इन तीन में से कोई एक चुनें। सभी एक ही इंडेक्स (Nifty 50) ट्रैक करते हैं। ज़्यादा मत सोचें — शुरू करना 'परफेक्ट' फंड चुनने से ज़्यादा ज़रूरी है।",
+    "t-disclaimer": "⚠️ यह केवल शैक्षिक जानकारी है, वित्तीय सलाह नहीं। म्यूचुअल फंड निवेश बाजार जोखिम के अधीन हैं।"
+  },
+  ta: {
+    "t-title": "💰 இந்தியாவில் முதலீடு தொடங்குங்கள்",
+    "t-subtitle": "மாதம் ₹500 சேமியுங்கள். உங்கள் எதிர்காலத்திற்காக செல்வம் உருவாக்குங்கள்.",
+    "t-why-title": "சேமிப்பை விட முதலீடு ஏன் சிறந்தது?",
+    "t-w1h": "வங்கி சேமிப்பு", "t-w1b": "~3–4% வட்டி/ஆண்டு. பணவீக்கத்தை கடக்காது.",
+    "t-w2h": "மியூச்சுவல் ஃபண்ட் SIP", "t-w2b": "10+ ஆண்டுகளில் ~10–12% சராசரி/ஆண்டு.",
+    "t-w3h": "10 ஆண்டுகளில் ₹500/மாதம்", "t-w3b": "மியூச்சுவல் ஃபண்டில் ₹1.1 லட்சம்+ வளரலாம்.",
+    "t-w4h": "எப்போதும் தொடங்கலாம்", "t-w4b": "குறைந்தபட்ச வயது இல்லை. PAN + ஆதார் மட்டுமே தேவை.",
+    "t-docs-title": "தேவையான ஆவணங்கள்",
+    "t-d1": "PAN கார்டு", "t-d2": "ஆதார் கார்டு", "t-d3": "வங்கி கணக்கு",
+    "t-d4": "மொபைல் எண்", "t-d5": "மின்னஞ்சல் ID", "t-d6": "கையொப்ப புகைப்படம்",
+    "t-steps-title": "Groww கணக்கை எவ்வாறு திறப்பது (இலவசம்)",
+    "t-s1h": "Groww பதிவிறக்கவும்", "t-s1b": "Android/iOS இல் Groww ஆப் பதிவிறக்கவும் அல்லது groww.in க்கு செல்லுங்கள்",
+    "t-s2h": "பதிவு செய்யுங்கள்", "t-s2b": "மொபைல் எண் மற்றும் மின்னஞ்சல் உள்ளிடுங்கள். OTP மூலம் சரிபார்க்கவும்.",
+    "t-s3h": "PAN விவரங்களை உள்ளிடுங்கள்", "t-s3b": "உங்கள் அடையாளத்தை சரிபார்க்க PAN எண்ணை தட்டச்சு செய்யுங்கள்.",
+    "t-s4h": "தனிப்பட்ட தகவல்", "t-s4b": "பிறந்த தேதி, பாலினம் மற்றும் தொழிலை உள்ளிடுங்கள்.",
+    "t-s5h": "வங்கி விவரங்கள்", "t-s5b": "வங்கி கணக்கு எண் மற்றும் IFSC குறியீட்டை சேர்க்கவும்.",
+    "t-s6h": "கையொப்பம் பதிவேற்றவும்", "t-s6b": "வெள்ளை காகிதத்தில் கருப்பு மையில் கையொப்பமிட்டு புகைப்படம் எடுக்கவும்.",
+    "t-s7h": "ஆதார் மூலம் e-Sign", "t-s7b": "ஆதார் OTP மூலம் படிவத்தில் டிஜிட்டல் கையொப்பமிடுங்கள்.",
+    "t-s8h": "முடிந்தது! ✅", "t-s8b": "1–2 வேலை நாட்களில் கணக்கு செயல்படும். பிறகு SIP தொடங்குங்கள்!",
+    "t-cta": "Groww கணக்கு திறக்கவும் →",
+    "t-funds-title": "தொடக்கக்காரர்களுக்கான சிறந்த 3 மியூச்சுவல் ஃபண்டுகள்",
+    "t-funds-sub": "அனைத்தும் இண்டெக்ஸ் ஃபண்டுகள் — குறைந்த செலவு, குறைந்த ஆபத்து. ₹500/மாதம் முதல் SIP தொடங்கலாம்.",
+    "t-f1-badge": "#1 தொடக்கக்காரர்களுக்கு சிறந்தது",
+    "t-f1-desc": "இந்தியாவின் முதல் 50 நிறுவனங்களை கண்காணிக்கிறது. மிகக் குறைந்த செலவு விகிதம்.",
+    "t-f2-desc": "இந்தியாவின் மிகப்பெரிய வங்கியின் ஆதரவு. குறைந்தபட்ச கண்காணிப்பு பிழை.",
+    "t-f3-desc": "சொத்துக்களில் இந்தியாவின் மிகப்பெரிய இண்டெக்ஸ் ஃபண்டுகளில் ஒன்று.",
+    "t-min": "குறைந்தபட்ச SIP", "t-risk": "ஆபத்து", "t-horizon": "காலம்",
+    "t-f1-risk": "மிதமான", "t-f2-risk": "மிதமான", "t-f3-risk": "மிதமான",
+    "t-tip": "💡 <strong>குறிப்பு:</strong> இந்த மூன்றில் ஏதாவது ஒன்றை தேர்ந்தெடுங்கள். எல்லாம் ஒரே குறியீட்டை (Nifty 50) கண்காணிக்கின்றன. தொடங்குவது சிறந்த ஃபண்டை தேர்ந்தெடுப்பதை விட முக்கியம்.",
+    "t-disclaimer": "⚠️ இது கல்வி தகவல் மட்டுமே, நிதி ஆலோசனை அல்ல. மியூச்சுவல் ஃபண்ட் முதலீடுகள் சந்தை அபாயத்திற்கு உட்பட்டவை."
+  },
+  te: {
+    "t-title": "💰 భారతదేశంలో పెట్టుబడి ప్రారంభించండి",
+    "t-subtitle": "నెలకు ₹500 ఆదా చేయండి. మీ భవిష్యత్తుకు సంపద నిర్మించండి.",
+    "t-why-title": "కేవలం పొదుపు కాదు, పెట్టుబడి ఎందుకు?",
+    "t-w1h": "బ్యాంక్ పొదుపు", "t-w1b": "~3–4% వడ్డీ/సంవత్సరం. ద్రవ్యోల్బణాన్ని అధిగమించదు.",
+    "t-w2h": "మ్యూచువల్ ఫండ్ SIP", "t-w2b": "10+ సంవత్సరాలలో ~10–12% సగటు/సంవత్సరం.",
+    "t-w3h": "10 సంవత్సరాలలో ₹500/నెల", "t-w3b": "మ్యూచువల్ ఫండ్‌లో ₹1.1 లక్షలు+ వృద్ధి చెందవచ్చు.",
+    "t-w4h": "ఎప్పుడైనా ప్రారంభించండి", "t-w4b": "కనీస వయస్సు లేదు. PAN + ఆధార్ మాత్రమే అవసరం.",
+    "t-docs-title": "మీకు అవసరమైన పత్రాలు",
+    "t-d1": "PAN కార్డు", "t-d2": "ఆధార్ కార్డు", "t-d3": "బ్యాంక్ ఖాతా",
+    "t-d4": "మొబైల్ నంబర్", "t-d5": "ఇమెయిల్ ID", "t-d6": "సంతకం ఫోటో",
+    "t-steps-title": "Groww ఖాతా ఎలా తెరవాలి (ఉచితం)",
+    "t-s1h": "Groww డౌన్‌లోడ్ చేయండి", "t-s1b": "Android/iOS లో Groww యాప్ డౌన్‌లోడ్ చేయండి లేదా groww.in కి వెళ్ళండి",
+    "t-s2h": "సైన్ అప్ చేయండి", "t-s2b": "మొబైల్ నంబర్ మరియు ఇమెయిల్ నమోదు చేయండి. OTP తో వెరిఫై చేయండి.",
+    "t-s3h": "PAN వివరాలు నమోదు చేయండి", "t-s3b": "మీ గుర్తింపు ధృవీకరించడానికి PAN నంబర్ టైప్ చేయండి.",
+    "t-s4h": "వ్యక్తిగత సమాచారం", "t-s4b": "జన్మతేదీ, లింగం మరియు వృత్తి నమోదు చేయండి.",
+    "t-s5h": "బ్యాంక్ వివరాలు", "t-s5b": "బ్యాంక్ ఖాతా నంబర్ మరియు IFSC కోడ్ జోడించండి.",
+    "t-s6h": "సంతకం అప్‌లోడ్ చేయండి", "t-s6b": "తెల్ల కాగితంపై నల్ల సిరాతో సంతకం చేసి ఫోటో తీసి అప్‌లోడ్ చేయండి.",
+    "t-s7h": "ఆధార్‌తో e-Sign", "t-s7b": "ఆధార్ OTP ఉపయోగించి ఫారమ్‌పై డిజిటల్ సంతకం చేయండి.",
+    "t-s8h": "పూర్తయింది! ✅", "t-s8b": "1–2 పని దినాలలో ఖాతా యాక్టివేట్ అవుతుంది. తర్వాత SIP ప్రారంభించండి!",
+    "t-cta": "Groww ఖాతా తెరవండి →",
+    "t-funds-title": "మొదటిసారి పెట్టుబడిదారులకు టాప్ 3 మ్యూచువల్ ఫండ్లు",
+    "t-funds-sub": "అన్నీ ఇండెక్స్ ఫండ్లు — తక్కువ ఖర్చు, తక్కువ రిస్క్. ₹500/నెల నుండి SIP ప్రారంభించవచ్చు.",
+    "t-f1-badge": "#1 మొదటిసారి వారికి ఉత్తమం",
+    "t-f1-desc": "భారతదేశంలో టాప్ 50 కంపెనీలను ట్రాక్ చేస్తుంది. అత్యల్ప ఖర్చు నిష్పత్తి.",
+    "t-f2-desc": "భారతదేశంలో అతిపెద్ద బ్యాంకు మద్దతు. అత్యల్ప ట్రాకింగ్ ఎర్రర్.",
+    "t-f3-desc": "ఆస్తుల పరంగా భారతదేశంలో అతిపెద్ద ఇండెక్స్ ఫండ్లలో ఒకటి.",
+    "t-min": "కనీస SIP", "t-risk": "రిస్క్", "t-horizon": "కాలం",
+    "t-f1-risk": "మధ్యస్థం", "t-f2-risk": "మధ్యస్థం", "t-f3-risk": "మధ్యస్థం",
+    "t-tip": "💡 <strong>చిట్కా:</strong> ఈ మూడింటిలో ఏదైనా ఒకటి ఎంచుకోండి. అన్నీ ఒకే ఇండెక్స్ (Nifty 50) ట్రాక్ చేస్తాయి. ఎక్కువగా ఆలోచించకండి — ప్రారంభించడం ముఖ్యం.",
+    "t-disclaimer": "⚠️ ఇది విద్యాసంబంధ సమాచారం మాత్రమే, ఆర్థిక సలహా కాదు. మ్యూచువల్ ఫండ్ పెట్టుబడులు మార్కెట్ రిస్క్‌కు లోనవుతాయి."
+  },
+  kn: {
+    "t-title": "💰 ಭಾರತದಲ್ಲಿ ಹೂಡಿಕೆ ಪ್ರಾರಂಭಿಸಿ",
+    "t-subtitle": "ತಿಂಗಳಿಗೆ ₹500 ಉಳಿಸಿ. ನಿಮ್ಮ ಭವಿಷ್ಯಕ್ಕಾಗಿ ಸಂಪತ್ತು ಕಟ್ಟಿ.",
+    "t-why-title": "ಕೇವಲ ಉಳಿತಾಯ ಬದಲು ಹೂಡಿಕೆ ಏಕೆ?",
+    "t-w1h": "ಬ್ಯಾಂಕ್ ಉಳಿತಾಯ", "t-w1b": "~3–4% ಬಡ್ಡಿ/ವರ್ಷ. ಹಣದುಬ್ಬರವನ್ನು ಮೀರಲ್ಲ.",
+    "t-w2h": "ಮ್ಯೂಚುವಲ್ ಫಂಡ್ SIP", "t-w2b": "10+ ವರ್ಷಗಳಲ್ಲಿ ~10–12% ಸರಾಸರಿ/ವರ್ಷ.",
+    "t-w3h": "10 ವರ್ಷ ₹500/ತಿಂಗಳು", "t-w3b": "ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ನಲ್ಲಿ ₹1.1 ಲಕ್ಷ+ ಬೆಳೆಯಬಹುದು.",
+    "t-w4h": "ಯಾವಾಗ ಬೇಕಾದರೂ ಪ್ರಾರಂಭಿಸಿ", "t-w4b": "ಕನಿಷ್ಠ ವಯಸ್ಸಿಲ್ಲ. PAN + ಆಧಾರ್ ಮಾತ್ರ ಬೇಕು.",
+    "t-docs-title": "ನಿಮಗೆ ಬೇಕಾದ ದಾಖಲೆಗಳು",
+    "t-d1": "PAN ಕಾರ್ಡ್", "t-d2": "ಆಧಾರ್ ಕಾರ್ಡ್", "t-d3": "ಬ್ಯಾಂಕ್ ಖಾತೆ",
+    "t-d4": "ಮೊಬೈಲ್ ನಂಬರ್", "t-d5": "ಇಮೇಲ್ ID", "t-d6": "ಸಹಿ ಫೋಟೋ",
+    "t-steps-title": "Groww ಖಾತೆ ಹೇಗೆ ತೆರೆಯುವುದು (ಉಚಿತ)",
+    "t-s1h": "Groww ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", "t-s1b": "Android/iOS ನಲ್ಲಿ Groww ಆ್ಯಪ್ ಪಡೆಯಿರಿ ಅಥವಾ groww.in ಗೆ ಹೋಗಿ",
+    "t-s2h": "ಸೈನ್ ಅಪ್ ಮಾಡಿ", "t-s2b": "ಮೊಬೈಲ್ ಮತ್ತು ಇಮೇಲ್ ನಮೂದಿಸಿ. OTP ದೃಢೀಕರಿಸಿ.",
+    "t-s3h": "PAN ವಿವರ ನಮೂದಿಸಿ", "t-s3b": "ಗುರುತು ದೃಢೀಕರಿಸಲು PAN ನಂಬರ್ ಟೈಪ್ ಮಾಡಿ.",
+    "t-s4h": "ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ", "t-s4b": "ಹುಟ್ಟಿದ ದಿನಾಂಕ, ಲಿಂಗ ಮತ್ತು ವೃತ್ತಿ ನಮೂದಿಸಿ.",
+    "t-s5h": "ಬ್ಯಾಂಕ್ ವಿವರಗಳು", "t-s5b": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಮತ್ತು IFSC ಕೋಡ್ ಸೇರಿಸಿ.",
+    "t-s6h": "ಸಹಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ", "t-s6b": "ಬಿಳಿ ಕಾಗದದ ಮೇಲೆ ಕಪ್ಪು ಶಾಯಿಯಲ್ಲಿ ಸಹಿ ಮಾಡಿ ಫೋಟೋ ತೆಗೆಯಿರಿ.",
+    "t-s7h": "ಆಧಾರ್‌ನಿಂದ e-Sign", "t-s7b": "ಆಧಾರ್ OTP ಬಳಸಿ ಫಾರ್ಮ್‌ಗೆ ಡಿಜಿಟಲ್ ಸಹಿ ಮಾಡಿ.",
+    "t-s8h": "ಮುಗಿಯಿತು! ✅", "t-s8b": "1–2 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಖಾತೆ ಸಕ್ರಿಯಗೊಳ್ಳುತ್ತದೆ. ನಂತರ SIP ಪ್ರಾರಂಭಿಸಿ!",
+    "t-cta": "Groww ಖಾತೆ ತೆರೆಯಿರಿ →",
+    "t-funds-title": "ಮೊದಲ ಬಾರಿ ಹೂಡಿಕೆದಾರರಿಗೆ ಟಾಪ್ 3 ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ಗಳು",
+    "t-funds-sub": "ಎಲ್ಲವೂ ಇಂಡೆಕ್ಸ್ ಫಂಡ್‌ಗಳು — ಕಡಿಮೆ ವೆಚ್ಚ, ಕಡಿಮೆ ಅಪಾಯ. ₹500/ತಿಂಗಳಿನಿಂದ SIP ಪ್ರಾರಂಭಿಸಿ.",
+    "t-f1-badge": "#1 ಮೊದಲ ಬಾರಿಗೆ ಉತ್ತಮ",
+    "t-f1-desc": "ಭಾರತದ ಟಾಪ್ 50 ಕಂಪನಿಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತದೆ. ಅತ್ಯಂತ ಕಡಿಮೆ ವೆಚ್ಚ ಅನುಪಾತ.",
+    "t-f2-desc": "ಭಾರತದ ಅತಿದೊಡ್ಡ ಬ್ಯಾಂಕ್ ಬೆಂಬಲ. ಅತ್ಯಂತ ಕಡಿಮೆ ಟ್ರ್ಯಾಕಿಂಗ್ ದೋಷ.",
+    "t-f3-desc": "ಆಸ್ತಿಗಳ ಪ್ರಕಾರ ಭಾರತದ ಅತಿದೊಡ್ಡ ಇಂಡೆಕ್ಸ್ ಫಂಡ್‌ಗಳಲ್ಲಿ ಒಂದು.",
+    "t-min": "ಕನಿಷ್ಠ SIP", "t-risk": "ಅಪಾಯ", "t-horizon": "ಅವಧಿ",
+    "t-f1-risk": "ಮಧ್ಯಮ", "t-f2-risk": "ಮಧ್ಯಮ", "t-f3-risk": "ಮಧ್ಯಮ",
+    "t-tip": "💡 <strong>ಸಲಹೆ:</strong> ಈ ಮೂರರಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು ಆರಿಸಿ. ಎಲ್ಲವೂ ಒಂದೇ ಇಂಡೆಕ್ಸ್ (Nifty 50) ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತವೆ. ಪ್ರಾರಂಭಿಸುವುದು ಮುಖ್ಯ.",
+    "t-disclaimer": "⚠️ ಇದು ಶೈಕ್ಷಣಿಕ ಮಾಹಿತಿ ಮಾತ್ರ, ಆರ್ಥಿಕ ಸಲಹೆ ಅಲ್ಲ. ಮ್ಯೂಚುವಲ್ ಫಂಡ್ ಹೂಡಿಕೆಗಳು ಮಾರುಕಟ್ಟೆ ಅಪಾಯಕ್ಕೆ ಒಳಪಟ್ಟಿವೆ."
+  },
+  mr: {
+    "t-title": "💰 भारतात गुंतवणूक सुरू करा",
+    "t-subtitle": "महिन्याला ₹500 वाचवा. आपल्या भविष्यासाठी संपत्ती निर्माण करा.",
+    "t-why-title": "फक्त बचत नाही, गुंतवणूक का?",
+    "t-w1h": "बँक बचत", "t-w1b": "~3–4% व्याज/वर्ष. महागाईला क्वचितच मात देते.",
+    "t-w2h": "म्युच्युअल फंड SIP", "t-w2b": "10+ वर्षांत ~10–12% सरासरी/वर्ष.",
+    "t-w3h": "10 वर्षे ₹500/महिना", "t-w3b": "म्युच्युअल फंडमध्ये ₹1.1 लाख+ वाढू शकते.",
+    "t-w4h": "कधीही सुरू करा", "t-w4b": "किमान वय नाही. फक्त PAN + आधार आवश्यक.",
+    "t-docs-title": "आवश्यक कागदपत्रे",
+    "t-d1": "PAN कार्ड", "t-d2": "आधार कार्ड", "t-d3": "बँक खाते",
+    "t-d4": "मोबाइल नंबर", "t-d5": "ईमेल ID", "t-d6": "सही फोटो",
+    "t-steps-title": "Groww खाते कसे उघडावे (मोफत)",
+    "t-s1h": "Groww डाउनलोड करा", "t-s1b": "Android/iOS वर Groww ऍप डाउनलोड करा किंवा groww.in वर जा",
+    "t-s2h": "साइन अप करा", "t-s2b": "मोबाइल नंबर आणि ईमेल टाका. OTP ने पडताळणी करा.",
+    "t-s3h": "PAN तपशील टाका", "t-s3b": "ओळख सत्यापित करण्यासाठी PAN नंबर टाइप करा.",
+    "t-s4h": "वैयक्तिक माहिती", "t-s4b": "जन्मतारीख, लिंग आणि व्यवसाय टाका.",
+    "t-s5h": "बँक तपशील", "t-s5b": "बँक खाते क्रमांक आणि IFSC कोड जोडा.",
+    "t-s6h": "सही अपलोड करा", "t-s6b": "पांढऱ्या कागदावर गडद शाईने सही करा, फोटो काढा, अपलोड करा.",
+    "t-s7h": "आधारने e-Sign करा", "t-s7b": "आधार OTP वापरून फॉर्मवर डिजिटल सही करा.",
+    "t-s8h": "झाले! ✅", "t-s8b": "1–2 कामकाजाच्या दिवसांत खाते सक्रिय होते. मग SIP सुरू करा!",
+    "t-cta": "Groww खाते उघडा →",
+    "t-funds-title": "नवशिक्यांसाठी टॉप 3 म्युच्युअल फंड",
+    "t-funds-sub": "सर्व इंडेक्स फंड आहेत — कमी खर्च, कमी धोका. ₹500/महिन्यापासून SIP सुरू करा.",
+    "t-f1-badge": "#1 नवशिक्यांसाठी सर्वोत्तम",
+    "t-f1-desc": "भारतातील टॉप 50 कंपन्यांचे ट्रॅकिंग. सर्वात कमी खर्च गुणोत्तर.",
+    "t-f2-desc": "भारतातील सर्वात मोठ्या बँकेचा पाठिंबा. सर्वात कमी ट्रॅकिंग एरर.",
+    "t-f3-desc": "मालमत्तेनुसार भारतातील सर्वात मोठ्या इंडेक्स फंडांपैकी एक.",
+    "t-min": "किमान SIP", "t-risk": "धोका", "t-horizon": "कालावधी",
+    "t-f1-risk": "मध्यम", "t-f2-risk": "मध्यम", "t-f3-risk": "मध्यम",
+    "t-tip": "💡 <strong>टिप:</strong> या तीनपैकी कोणताही एक निवडा. सर्व एकाच इंडेक्सला (Nifty 50) ट्रॅक करतात. जास्त विचार करू नका — सुरुवात करणे महत्त्वाचे आहे.",
+    "t-disclaimer": "⚠️ ही केवळ शैक्षणिक माहिती आहे, आर्थिक सल्ला नाही. म्युच्युअल फंड गुंतवणूक बाजार जोखमीच्या अधीन आहे."
+  },
+  bn: {
+    "t-title": "💰 ভারতে বিনিয়োগ শুরু করুন",
+    "t-subtitle": "মাসে ₹500 সঞ্চয় করুন। আপনার ভবিষ্যতের জন্য সম্পদ গড়ুন।",
+    "t-why-title": "শুধু সঞ্চয় নয়, বিনিয়োগ কেন?",
+    "t-w1h": "ব্যাংক সঞ্চয়", "t-w1b": "~3–4% সুদ/বছর। মুদ্রাস্ফীতিকে কদাচিৎ হারায়।",
+    "t-w2h": "মিউচুয়াল ফান্ড SIP", "t-w2b": "10+ বছরে ~10–12% গড়/বছর।",
+    "t-w3h": "10 বছরে ₹500/মাস", "t-w3b": "মিউচুয়াল ফান্ডে ₹1.1 লক্ষ+ বৃদ্ধি পেতে পারে।",
+    "t-w4h": "যেকোনো সময় শুরু করুন", "t-w4b": "ন্যূনতম বয়স নেই। শুধু PAN + আধার দরকার।",
+    "t-docs-title": "প্রয়োজনীয় কাগজপত্র",
+    "t-d1": "PAN কার্ড", "t-d2": "আধার কার্ড", "t-d3": "ব্যাংক অ্যাকাউন্ট",
+    "t-d4": "মোবাইল নম্বর", "t-d5": "ইমেইল ID", "t-d6": "স্বাক্ষর ছবি",
+    "t-steps-title": "Groww অ্যাকাউন্ট কীভাবে খুলবেন (বিনামূল্যে)",
+    "t-s1h": "Groww ডাউনলোড করুন", "t-s1b": "Android/iOS-এ Groww অ্যাপ নামান বা groww.in-এ যান",
+    "t-s2h": "সাইন আপ করুন", "t-s2b": "মোবাইল নম্বর ও ইমেইল দিন। OTP দিয়ে যাচাই করুন।",
+    "t-s3h": "PAN বিবরণ দিন", "t-s3b": "পরিচয় যাচাই করতে PAN নম্বর টাইপ করুন।",
+    "t-s4h": "ব্যক্তিগত তথ্য", "t-s4b": "জন্মতারিখ, লিঙ্গ ও পেশা দিন।",
+    "t-s5h": "ব্যাংক বিবরণ", "t-s5b": "ব্যাংক অ্যাকাউন্ট নম্বর ও IFSC কোড যোগ করুন।",
+    "t-s6h": "স্বাক্ষর আপলোড করুন", "t-s6b": "সাদা কাগজে কালো কালিতে স্বাক্ষর করুন, ছবি তুলুন, আপলোড করুন।",
+    "t-s7h": "আধার দিয়ে e-Sign", "t-s7b": "আধার OTP ব্যবহার করে ফর্মে ডিজিটাল স্বাক্ষর করুন।",
+    "t-s8h": "সম্পন্ন! ✅", "t-s8b": "1–2 কার্যদিবসে অ্যাকাউন্ট সক্রিয় হবে। তারপর SIP শুরু করুন!",
+    "t-cta": "Groww অ্যাকাউন্ট খুলুন →",
+    "t-funds-title": "নতুনদের জন্য টপ ৩ মিউচুয়াল ফান্ড",
+    "t-funds-sub": "সবগুলো ইন্ডেক্স ফান্ড — কম খরচ, কম ঝুঁকি। ₹500/মাস থেকে SIP শুরু করুন।",
+    "t-f1-badge": "#1 নতুনদের জন্য সেরা",
+    "t-f1-desc": "ভারতের শীর্ষ ৫০ কোম্পানি ট্র্যাক করে। সর্বনিম্ন ব্যয় অনুপাত।",
+    "t-f2-desc": "ভারতের বৃহত্তম ব্যাংকের সমর্থন। সর্বনিম্ন ট্র্যাকিং এরর।",
+    "t-f3-desc": "সম্পদে ভারতের অন্যতম বৃহত্তম ইন্ডেক্স ফান্ড।",
+    "t-min": "ন্যূনতম SIP", "t-risk": "ঝুঁকি", "t-horizon": "মেয়াদ",
+    "t-f1-risk": "মধ্যম", "t-f2-risk": "মধ্যম", "t-f3-risk": "মধ্যম",
+    "t-tip": "💡 <strong>টিপ:</strong> এই তিনটির যেকোনো একটি বেছে নিন। সবগুলো একই সূচক (Nifty 50) ট্র্যাক করে। বেশি ভাববেন না — শুরু করাটাই সবচেয়ে গুরুত্বপূর্ণ।",
+    "t-disclaimer": "⚠️ এটি শুধুমাত্র শিক্ষামূলক তথ্য, আর্থিক পরামর্শ নয়। মিউচুয়াল ফান্ড বিনিয়োগ বাজার ঝুঁকির অধীন।"
+  },
+  gu: {
+    "t-title": "💰 ભારતમાં રોકાણ શરૂ કરો",
+    "t-subtitle": "મહિને ₹500 બચાવો. તમારા ભવિષ્ય માટે સંપત્તિ બનાવો.",
+    "t-why-title": "માત્ર બચત નહીં, રોકાણ કેમ?",
+    "t-w1h": "બેન્ક બચત", "t-w1b": "~3–4% વ્યાજ/વર્ષ. ફુગાવાને ભાગ્યે જ હરાવે.",
+    "t-w2h": "મ્યુચ્યુઅલ ફંડ SIP", "t-w2b": "10+ વર્ષોમાં ~10–12% સરેરાશ/વર્ષ.",
+    "t-w3h": "10 વર્ષ ₹500/મહિને", "t-w3b": "મ્યુચ્યુઅલ ફંડમાં ₹1.1 લાખ+ વધી શકે.",
+    "t-w4h": "ક્યારે પણ શરૂ કરો", "t-w4b": "લઘુત્તમ ઉંમર નથી. ફક્ત PAN + આધાર જોઈએ.",
+    "t-docs-title": "જરૂરી દસ્તાવેજો",
+    "t-d1": "PAN કાર્ડ", "t-d2": "આધાર કાર્ડ", "t-d3": "બેન્ક ખાતું",
+    "t-d4": "મોબાઇલ નંબર", "t-d5": "ઇમેઇલ ID", "t-d6": "સહી ફોટો",
+    "t-steps-title": "Groww ખાતું કેવી રીતે ખોલવું (મફત)",
+    "t-s1h": "Groww ડાઉનલોડ કરો", "t-s1b": "Android/iOS પર Groww એપ મેળવો અથવા groww.in પર જાઓ",
+    "t-s2h": "સાઇન અપ કરો", "t-s2b": "મોબાઇલ નંબર અને ઇમેઇલ દાખલ કરો. OTP થી ચકાસો.",
+    "t-s3h": "PAN વિગતો દાખલ કરો", "t-s3b": "ઓળખ ચકાસવા PAN નંબર ટાઇપ કરો.",
+    "t-s4h": "વ્યક્તિગત માહિતી", "t-s4b": "જન્મ તારીખ, જાતિ અને વ્યવસાય દાખલ કરો.",
+    "t-s5h": "બેન્ક વિગતો", "t-s5b": "બેન્ક ખાતા નંબર અને IFSC કોડ ઉમેરો.",
+    "t-s6h": "સહી અપલોડ કરો", "t-s6b": "સફેદ કાગળ પર ઘેરી શાહીથી સહી કરો, ફોટો પાડો, અપલોડ કરો.",
+    "t-s7h": "આધારથી e-Sign", "t-s7b": "આધાર OTP વાપરી ફોર્મ પર ડિજિટલ સહી કરો.",
+    "t-s8h": "થઈ ગયું! ✅", "t-s8b": "1–2 કામકાજના દિવસોમાં ખાતું સક્રિય થશે. પછી SIP શરૂ કરો!",
+    "t-cta": "Groww ખાતું ખોલો →",
+    "t-funds-title": "નવા રોકાણકારો માટે ટોચના 3 મ્યુચ્યુઅલ ફંડ",
+    "t-funds-sub": "બધા ઇન્ડેક્સ ફંડ છે — ઓછો ખર્ચ, ઓછું જોખમ. ₹500/મહિનેથી SIP શરૂ કરો.",
+    "t-f1-badge": "#1 નવા રોકાણકારો માટે શ્રેષ્ઠ",
+    "t-f1-desc": "ભારતની ટોચની 50 કંપનીઓ ટ્રૅક કરે છે. સૌથી ઓછો ખર્ચ ગુણોત્તર.",
+    "t-f2-desc": "ભારતની સૌથી મોટી બેન્કનો ટેકો. સૌથી ઓછી ટ્રૅકિંગ ભૂલ.",
+    "t-f3-desc": "અસ્કામત અનુસાર ભારતના સૌથી મોટા ઇન્ડેક્સ ફંડોમાંનું એક.",
+    "t-min": "ન્યૂનતમ SIP", "t-risk": "જોખમ", "t-horizon": "સમયગાળો",
+    "t-f1-risk": "મધ્યમ", "t-f2-risk": "મધ્યમ", "t-f3-risk": "મધ્યમ",
+    "t-tip": "💡 <strong>ટિપ:</strong> આ ત્રણમાંથી કોઈ એક પસંદ કરો. બધા એ જ ઇન્ડેક્સ (Nifty 50) ટ્રૅક કરે છે. વધારે વિચારો ના — શરૂ કરવું વધારે જરૂરી છે.",
+    "t-disclaimer": "⚠️ આ માત્ર શૈક્ષણિક માહિતી છે, નાણાકીય સલાહ નથી. મ્યુચ્યુઅલ ફંડ રોકાણ બજાર જોખમને આધીન છે."
+  },
+  pa: {
+    "t-title": "💰 ਭਾਰਤ ਵਿੱਚ ਨਿਵੇਸ਼ ਸ਼ੁਰੂ ਕਰੋ",
+    "t-subtitle": "ਮਹੀਨੇ ₹500 ਬਚਾਓ। ਆਪਣੇ ਭਵਿੱਖ ਲਈ ਦੌਲਤ ਬਣਾਓ।",
+    "t-why-title": "ਸਿਰਫ਼ ਬੱਚਤ ਨਹੀਂ, ਨਿਵੇਸ਼ ਕਿਉਂ?",
+    "t-w1h": "ਬੈਂਕ ਬੱਚਤ", "t-w1b": "~3–4% ਵਿਆਜ/ਸਾਲ। ਮਹਿੰਗਾਈ ਨੂੰ ਮੁਸ਼ਕਿਲ ਨਾਲ ਹਰਾਉਂਦੀ ਹੈ।",
+    "t-w2h": "ਮਿਊਚੁਅਲ ਫੰਡ SIP", "t-w2b": "10+ ਸਾਲਾਂ ਵਿੱਚ ~10–12% ਔਸਤ/ਸਾਲ।",
+    "t-w3h": "10 ਸਾਲ ₹500/ਮਹੀਨਾ", "t-w3b": "ਮਿਊਚੁਅਲ ਫੰਡ ਵਿੱਚ ₹1.1 ਲੱਖ+ ਵਧ ਸਕਦਾ ਹੈ।",
+    "t-w4h": "ਕਦੇ ਵੀ ਸ਼ੁਰੂ ਕਰੋ", "t-w4b": "ਕੋਈ ਘੱਟੋ-ਘੱਟ ਉਮਰ ਨਹੀਂ। ਸਿਰਫ਼ PAN + ਆਧਾਰ ਚਾਹੀਦਾ।",
+    "t-docs-title": "ਲੋੜੀਂਦੇ ਦਸਤਾਵੇਜ਼",
+    "t-d1": "PAN ਕਾਰਡ", "t-d2": "ਆਧਾਰ ਕਾਰਡ", "t-d3": "ਬੈਂਕ ਖਾਤਾ",
+    "t-d4": "ਮੋਬਾਈਲ ਨੰਬਰ", "t-d5": "ਈਮੇਲ ID", "t-d6": "ਦਸਤਖਤ ਫੋਟੋ",
+    "t-steps-title": "Groww ਖਾਤਾ ਕਿਵੇਂ ਖੋਲ੍ਹੀਏ (ਮੁਫ਼ਤ)",
+    "t-s1h": "Groww ਡਾਊਨਲੋਡ ਕਰੋ", "t-s1b": "Android/iOS 'ਤੇ Groww ਐਪ ਲਓ ਜਾਂ groww.in 'ਤੇ ਜਾਓ",
+    "t-s2h": "ਸਾਈਨ ਅੱਪ ਕਰੋ", "t-s2b": "ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਈਮੇਲ ਦਾਖਲ ਕਰੋ। OTP ਨਾਲ ਤਸਦੀਕ ਕਰੋ।",
+    "t-s3h": "PAN ਵੇਰਵੇ ਦਾਖਲ ਕਰੋ", "t-s3b": "ਪਛਾਣ ਤਸਦੀਕ ਕਰਨ ਲਈ PAN ਨੰਬਰ ਟਾਈਪ ਕਰੋ।",
+    "t-s4h": "ਨਿੱਜੀ ਜਾਣਕਾਰੀ", "t-s4b": "ਜਨਮ ਮਿਤੀ, ਲਿੰਗ ਅਤੇ ਪੇਸ਼ਾ ਦਾਖਲ ਕਰੋ।",
+    "t-s5h": "ਬੈਂਕ ਵੇਰਵੇ", "t-s5b": "ਬੈਂਕ ਖਾਤਾ ਨੰਬਰ ਅਤੇ IFSC ਕੋਡ ਜੋੜੋ।",
+    "t-s6h": "ਦਸਤਖਤ ਅਪਲੋਡ ਕਰੋ", "t-s6b": "ਚਿੱਟੇ ਕਾਗਜ਼ 'ਤੇ ਗੂੜ੍ਹੀ ਸਿਆਹੀ ਨਾਲ ਦਸਤਖਤ ਕਰੋ, ਫੋਟੋ ਲਓ, ਅਪਲੋਡ ਕਰੋ।",
+    "t-s7h": "ਆਧਾਰ ਨਾਲ e-Sign", "t-s7b": "ਆਧਾਰ OTP ਵਰਤ ਕੇ ਫਾਰਮ 'ਤੇ ਡਿਜੀਟਲ ਦਸਤਖਤ ਕਰੋ।",
+    "t-s8h": "ਹੋ ਗਿਆ! ✅", "t-s8b": "1–2 ਕੰਮਕਾਜੀ ਦਿਨਾਂ ਵਿੱਚ ਖਾਤਾ ਸਰਗਰਮ ਹੋਵੇਗਾ। ਫਿਰ SIP ਸ਼ੁਰੂ ਕਰੋ!",
+    "t-cta": "Groww ਖਾਤਾ ਖੋਲ੍ਹੋ →",
+    "t-funds-title": "ਸ਼ੁਰੂਆਤੀ ਨਿਵੇਸ਼ਕਾਂ ਲਈ ਟੌਪ 3 ਮਿਊਚੁਅਲ ਫੰਡ",
+    "t-funds-sub": "ਸਾਰੇ ਇੰਡੈਕਸ ਫੰਡ ਹਨ — ਘੱਟ ਖਰਚ, ਘੱਟ ਜੋਖਮ। ₹500/ਮਹੀਨੇ ਤੋਂ SIP ਸ਼ੁਰੂ ਕਰੋ।",
+    "t-f1-badge": "#1 ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ",
+    "t-f1-desc": "ਭਾਰਤ ਦੀਆਂ ਸਿਖਰਲੀਆਂ 50 ਕੰਪਨੀਆਂ ਨੂੰ ਟ੍ਰੈਕ ਕਰਦਾ ਹੈ। ਸਭ ਤੋਂ ਘੱਟ ਖਰਚ ਅਨੁਪਾਤ।",
+    "t-f2-desc": "ਭਾਰਤ ਦੇ ਸਭ ਤੋਂ ਵੱਡੇ ਬੈਂਕ ਦਾ ਸਮਰਥਨ। ਸਭ ਤੋਂ ਘੱਟ ਟ੍ਰੈਕਿੰਗ ਗਲਤੀ।",
+    "t-f3-desc": "ਸੰਪਤੀਆਂ ਦੇ ਹਿਸਾਬ ਨਾਲ ਭਾਰਤ ਦੇ ਸਭ ਤੋਂ ਵੱਡੇ ਇੰਡੈਕਸ ਫੰਡਾਂ ਵਿੱਚੋਂ ਇੱਕ।",
+    "t-min": "ਘੱਟੋ-ਘੱਟ SIP", "t-risk": "ਜੋਖਮ", "t-horizon": "ਸਮਾਂ",
+    "t-f1-risk": "ਮੱਧਮ", "t-f2-risk": "ਮੱਧਮ", "t-f3-risk": "ਮੱਧਮ",
+    "t-tip": "💡 <strong>ਸੁਝਾਅ:</strong> ਇਨ੍ਹਾਂ ਤਿੰਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਇੱਕ ਚੁਣੋ। ਸਾਰੇ ਇੱਕੋ ਇੰਡੈਕਸ (Nifty 50) ਟ੍ਰੈਕ ਕਰਦੇ ਹਨ। ਜ਼ਿਆਦਾ ਨਾ ਸੋਚੋ — ਸ਼ੁਰੂ ਕਰਨਾ ਜ਼ਰੂਰੀ ਹੈ।",
+    "t-disclaimer": "⚠️ ਇਹ ਸਿਰਫ਼ ਵਿਦਿਅਕ ਜਾਣਕਾਰੀ ਹੈ, ਵਿੱਤੀ ਸਲਾਹ ਨਹੀਂ। ਮਿਊਚੁਅਲ ਫੰਡ ਨਿਵੇਸ਼ ਬਾਜ਼ਾਰ ਜੋਖਮ ਦੇ ਅਧੀਨ ਹੈ।"
+  }
+};
+ 
+function setLang(code) {
+  const t = translations[code] || translations['en'];
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[onclick="setLang('${code}')"]`).classList.add('active');
+  for (const [id, val] of Object.entries(t)) {
+    const el = document.getElementById(id);
+    if (el) el.innerHTML = val;
+  }
+}
+</script>
+</body>
+</html>
