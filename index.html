@@ -703,9 +703,9 @@ function initTicker(){
 const MF='https://api.mfapi.in/mf';
  
 const STABLE=[
-  {q:'UTI Nifty 50 Index Fund Direct Growth',name:'UTI Nifty 50 Index Fund',why:'Lowest expense ratio among Nifty 50 index funds. Ideal for your very first investment.'},
-  {q:'SBI Nifty 50 Index Fund Direct Growth',name:'SBI Nifty 50 Index Fund',why:"Backed by India's largest public sector bank. Highly trusted with excellent track record."},
-  {q:'HDFC Index Fund Nifty 50 Direct Growth',name:'HDFC Nifty 50 Index Fund',why:"India's largest Nifty 50 index fund by assets. Very high liquidity and consistent returns."}
+  {q:'UTI Nifty 50 Index Fund Direct Growth',name:'UTI Nifty 50 Index Fund',growwUrl:'https://groww.in/mutual-funds/uti-nifty-fund-direct-growth',why:'Lowest expense ratio among Nifty 50 index funds. Ideal for your very first investment.'},
+  {q:'SBI Nifty 50 Index Fund Direct Growth',name:'SBI Nifty 50 Index Fund',growwUrl:'https://groww.in/mutual-funds/sbi-nifty-index-fund-direct-growth',why:"Backed by India's largest public sector bank. Highly trusted with excellent track record."},
+  {q:'HDFC Index Fund Nifty 50 Direct Growth',name:'HDFC Nifty 50 Index Fund',growwUrl:'https://groww.in/mutual-funds/hdfc-index-fund-nifty-50-plan-direct-growth',why:"India's largest Nifty 50 index fund by assets. Very high liquidity and consistent returns."}
 ];
 const POOL=[
   {q:'UTI Nifty 50 Index Fund Direct Growth',n:'UTI Nifty 50 Index Fund'},
@@ -761,19 +761,25 @@ async function getNav(code){
  
 function retClass(v){return v>=10?'rg':v>=5?'ro':'rr';}
  
+function toGrowwUrl(name){
+  // Groww's search is client-side and doesn't support URL query params.
+  // Use the MF screener/filter page which is always valid — user can search there.
+  return 'https://groww.in/mutual-funds/filter';
+}
+ 
 function fundCardHTML(f,badgeTxt,top,why){
   const r1y=f.r1y!=null?`<span><b>${lbl('lbl-1y')}</b> <span class="${retClass(f.r1y)}">${f.r1y.toFixed(1)}%</span></span>`:'';
   const r1m=f.r1m!=null?`<span><b>${lbl('lbl-1m')}</b> <span class="${f.r1m>=0?'rg':'rr'}">${f.r1m>0?'+':''}${f.r1m.toFixed(1)}%</span></span>`:'';
   const navStr=f.nav?`<span><b>${lbl('lbl-nav')}</b> ₹${f.nav.toFixed(2)}</span>`:'';
   const clean=(f.shortName||f.name||'').replace(/ - Direct Plan.*$/i,'').replace(/ - Direct.*$/i,'');
-  const gq=encodeURIComponent(clean);
+  const fundUrl=f.growwUrl||toGrowwUrl(f.name||clean);
   return`<div class="fund-card${top?' top':''}">
     <span class="badge">${badgeTxt}</span>
     <h3>${clean}</h3>
     <div class="fund-house">${f.house||''} · ${f.cat||''}</div>
     ${why?`<div class="fund-why">${why}</div>`:''}
     <div class="fund-meta">${r1y}${r1m}${navStr}<span><b>${lbl('lbl-sip')}</b> ₹500</span><span><b>${lbl('lbl-risk')}</b> ${lbl('lbl-mod')}</span></div>
-    <a class="fund-link" href="https://groww.in/mutual-funds/search?q=${gq}" target="_blank">→ ${lbl('lbl-groww')}</a>
+    <a class="fund-link" href="${fundUrl}" target="_blank">→ ${lbl('lbl-groww')}</a>
   </div>`;
 }
  
@@ -783,8 +789,9 @@ async function loadStable(){
   const data=await Promise.all(codes.map((c,i)=>c?getNav(c):null));
   const badges=[lbl('lbl-b1'),lbl('lbl-b2'),lbl('lbl-b3')];
   const html=data.map((f,i)=>{
-    if(!f)return`<div class="fund-card"><span class="badge">${badges[i]}</span><h3>${STABLE[i].name}</h3><div class="fund-why">${STABLE[i].why}</div><div class="fund-meta"><span><b>${lbl('lbl-sip')}</b> ₹500</span></div><a class="fund-link" href="https://groww.in/mutual-funds/search?q=${encodeURIComponent(STABLE[i].name)}" target="_blank">→ ${lbl('lbl-groww')}</a></div>`;
+    if(!f)return`<div class="fund-card"><span class="badge">${badges[i]}</span><h3>${STABLE[i].name}</h3><div class="fund-why">${STABLE[i].why}</div><div class="fund-meta"><span><b>${lbl('lbl-sip')}</b> ₹500</span></div><a class="fund-link" href="${STABLE[i].growwUrl}" target="_blank">→ ${lbl('lbl-groww')}</a></div>`;
     f.shortName=STABLE[i].name;
+    f.growwUrl=STABLE[i].growwUrl;
     return fundCardHTML(f,badges[i],i===0,STABLE[i].why);
   }).join('');
   grid.innerHTML=html;
@@ -832,8 +839,7 @@ async function expandSR(el,code){
   const r1y=f.r1y!=null?`<span>${lbl('lbl-1y')}: <span class="${retClass(f.r1y)}">${f.r1y.toFixed(1)}%</span></span>`:'';
   const r1m=f.r1m!=null?`<span>${lbl('lbl-1m')}: ${f.r1m>0?'+':''}${f.r1m.toFixed(1)}%</span>`:'';
   const navStr=f.nav?`<span>${lbl('lbl-nav')}: ₹${f.nav.toFixed(2)}</span>`:'';
-  const gq=encodeURIComponent(f.name.replace(/ - Direct Plan.*$/i,'').replace(/ - Direct.*$/i,'').trim());
-  d.innerHTML=`${r1y}${r1m}${navStr}<span><a href="https://groww.in/mutual-funds/search?q=${gq}" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none">→ ${lbl('lbl-groww')}</a></span>`;
+  d.innerHTML=`${r1y}${r1m}${navStr}<span><a href="${toGrowwUrl(f.name)}" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none">→ ${lbl('lbl-groww')}</a></span>`;
 }
  
 // ════════════════════════════════════════════
