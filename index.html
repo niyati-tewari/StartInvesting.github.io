@@ -1,84 +1,238 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Start Investing in India</title>
+<title>Invest Smart India</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: 'Segoe UI', sans-serif; background: #f5f7fa; color: #1a1a2e; }
-  header { background: linear-gradient(135deg, #1a1a2e, #16213e); color: white; padding: 24px 20px 20px; text-align: center; }
-  header h1 { font-size: 1.7rem; margin-bottom: 6px; }
-  header p { font-size: 0.95rem; opacity: 0.85; }
-  .lang-bar { background: #0f3460; padding: 10px 16px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-  .lang-btn { background: transparent; border: 1.5px solid rgba(255,255,255,0.4); color: white; padding: 5px 12px; border-radius: 20px; cursor: pointer; font-size: 0.82rem; transition: all 0.2s; }
-  .lang-btn:hover, .lang-btn.active { background: #e94560; border-color: #e94560; }
-  .container { max-width: 800px; margin: 0 auto; padding: 20px 16px 60px; }
-  .card { background: white; border-radius: 12px; padding: 22px; margin-bottom: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.07); }
-  .card h2 { font-size: 1.15rem; color: #0f3460; margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
-  .why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 4px; }
-  .why-item { background: #f0f4ff; border-radius: 8px; padding: 12px; font-size: 0.88rem; }
-  .why-item strong { display: block; color: #0f3460; margin-bottom: 3px; font-size: 0.92rem; }
-  .steps { counter-reset: step; }
-  .step { display: flex; gap: 14px; margin-bottom: 16px; align-items: flex-start; }
-  .step-num { background: #e94560; color: white; border-radius: 50%; width: 30px; height: 30px; min-width: 30px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.85rem; }
-  .step-body { flex: 1; }
-  .step-body strong { display: block; font-size: 0.95rem; color: #1a1a2e; margin-bottom: 2px; }
-  .step-body span { font-size: 0.85rem; color: #555; }
-  .doc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
-  .chip { background: #e8f4fd; color: #0f3460; padding: 5px 12px; border-radius: 20px; font-size: 0.82rem; font-weight: 600; }
-  .fund-grid { display: flex; flex-direction: column; gap: 14px; }
-  .fund-card { border: 1.5px solid #e0e7ff; border-radius: 10px; padding: 16px; }
-  .fund-card .badge { display: inline-block; background: #0f3460; color: white; font-size: 0.72rem; padding: 2px 10px; border-radius: 20px; margin-bottom: 8px; }
-  .fund-card h3 { font-size: 1rem; color: #1a1a2e; margin-bottom: 6px; }
-  .fund-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
-  .fund-meta span { font-size: 0.8rem; background: #f5f7fa; padding: 4px 10px; border-radius: 6px; color: #444; }
-  .fund-meta span strong { color: #0f3460; }
-  .fund-card p { font-size: 0.85rem; color: #555; margin-top: 6px; }
-  .tip-box { background: #fff8e1; border-left: 4px solid #f9a825; padding: 12px 16px; border-radius: 0 8px 8px 0; font-size: 0.87rem; margin-top: 4px; }
-  .cta { text-align: center; margin-top: 4px; }
-  .cta a { display: inline-block; background: #e94560; color: white; padding: 12px 28px; border-radius: 25px; text-decoration: none; font-weight: 700; font-size: 0.95rem; }
-  .cta a:hover { background: #c73652; }
-  .disclaimer { font-size: 0.75rem; color: #888; text-align: center; margin-top: 18px; line-height: 1.5; }
-  @media (max-width: 500px) { .why-grid { grid-template-columns: 1fr; } header h1 { font-size: 1.35rem; } }
+:root{
+  --bg:#040d21;--bg2:#071025;--card:#0d1b2e;--card-h:#112240;
+  --border:rgba(0,212,255,0.13);--border-a:rgba(0,212,255,0.4);
+  --accent:#00d4ff;--ag:rgba(0,212,255,0.22);
+  --green:#00ff9d;--gd:rgba(0,255,157,0.12);
+  --red:#ff4d6d;--purple:#a78bfa;
+  --text:#e2e8f0;--tm:#94a3b8;--td:#4a6080;
+  --mono:'Courier New',monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+ 
+/* HEADER */
+header{position:relative;overflow:hidden;background:#020b1a;border-bottom:1px solid var(--border-a);min-height:150px;display:flex;flex-direction:column}
+#chart-canvas{position:absolute;top:0;left:0;width:100%;height:100%;opacity:.45;pointer-events:none}
+.hdr{position:relative;z-index:2;padding:22px 20px 14px;text-align:center}
+.logo-row{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:5px}
+.logo-box{width:38px;height:38px;background:linear-gradient(135deg,var(--accent),var(--green));border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.25rem;box-shadow:0 0 18px var(--ag)}
+header h1{font-size:1.65rem;font-weight:800;letter-spacing:-.5px;text-shadow:0 0 30px var(--ag)}
+header h1 .g{color:var(--green)}
+header p{font-size:.87rem;color:var(--tm);margin-bottom:12px}
+.tts-btn{background:rgba(0,212,255,.1);border:1.5px solid var(--accent);color:var(--accent);padding:7px 18px;border-radius:20px;cursor:pointer;font-size:.82rem;display:inline-flex;align-items:center;gap:6px;transition:all .2s}
+.tts-btn:hover{background:var(--ag)}
+.tts-btn.speaking{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.6}}
+ 
+/* TICKER */
+.ticker{background:rgba(2,11,26,.85);border-bottom:1px solid var(--border);height:30px;overflow:hidden;display:flex;align-items:center}
+.ticker-inner{display:flex;white-space:nowrap;animation:tick 50s linear infinite}
+.ticker-inner:hover{animation-play-state:paused}
+.ti{font-family:var(--mono);font-size:.72rem;color:var(--tm);padding:0 18px;border-right:1px solid var(--border)}
+.ti .up{color:var(--green)}
+.ti .dn{color:var(--red)}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+ 
+/* LANG BAR */
+.lang-bar{background:var(--bg2);padding:8px 14px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;border-bottom:1px solid var(--border)}
+.lang-btn{background:transparent;border:1px solid var(--border-a);color:var(--tm);padding:4px 12px;border-radius:18px;cursor:pointer;font-size:.79rem;transition:all .2s}
+.lang-btn:hover,.lang-btn.active{background:var(--accent);border-color:var(--accent);color:#000;font-weight:700}
+ 
+/* TAB BAR */
+.tab-bar{background:var(--bg2);display:flex;border-bottom:1px solid var(--border);position:sticky;top:0;z-index:100}
+.tab-btn{flex:1;background:transparent;border:none;color:var(--td);padding:12px 6px 10px;cursor:pointer;font-size:.78rem;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:3px;transition:all .2s;position:relative}
+.tab-btn .ti-icon{font-size:1rem}
+.tab-btn::after{content:'';position:absolute;bottom:0;left:20%;right:20%;height:2px;border-radius:2px;background:transparent;transition:background .2s}
+.tab-btn.active{color:var(--accent)}
+.tab-btn.active::after{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.tab-btn:hover:not(.active){color:var(--text);background:rgba(0,212,255,.04)}
+ 
+/* CONTAINER */
+.container{max-width:800px;margin:0 auto;padding:20px 16px 100px}
+.tab-pane{display:none}
+.tab-pane.active{display:block}
+ 
+/* CARD */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:18px}
+.card h2{font-size:1.05rem;color:var(--accent);margin-bottom:14px;display:flex;align-items:center;gap:7px;font-weight:700;letter-spacing:.2px}
+ 
+/* WHY GRID */
+.why-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.why-item{background:var(--bg);border:1px solid var(--border);border-radius:8px;padding:12px}
+.why-item strong{display:block;color:var(--green);font-size:.87rem;margin-bottom:3px}
+.why-item span{font-size:.81rem;color:var(--tm)}
+ 
+/* DOC CHIPS */
+.doc-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip{background:rgba(0,212,255,.07);border:1px solid var(--border-a);color:var(--accent);padding:5px 12px;border-radius:18px;font-size:.79rem;font-weight:600}
+ 
+/* STEPS */
+.step{display:flex;gap:12px;margin-bottom:14px;align-items:flex-start}
+.step-num{background:var(--accent);color:#000;border-radius:50%;width:27px;height:27px;min-width:27px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.8rem;box-shadow:0 0 10px var(--ag)}
+.step-body strong{display:block;font-size:.91rem;margin-bottom:2px;color:var(--text)}
+.step-body span{font-size:.81rem;color:var(--tm)}
+ 
+/* CTA */
+.cta{text-align:center;margin-top:16px}
+.cta a{display:inline-block;background:linear-gradient(135deg,var(--accent),#0096b4);color:#000;padding:12px 30px;border-radius:25px;text-decoration:none;font-weight:800;font-size:.91rem;box-shadow:0 0 22px var(--ag);transition:all .2s}
+.cta a:hover{transform:translateY(-2px);box-shadow:0 0 32px var(--ag)}
+ 
+/* TIP */
+.tip-box{background:rgba(167,139,250,.08);border-left:3px solid var(--purple);padding:12px 15px;border-radius:0 8px 8px 0;font-size:.84rem;color:var(--tm);margin-top:14px}
+.tip-box strong{color:var(--purple)}
+ 
+/* FUND CARDS */
+.fund-grid{display:flex;flex-direction:column;gap:14px}
+.fund-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:16px;transition:border-color .2s,box-shadow .2s}
+.fund-card.top{border-color:var(--green);box-shadow:0 0 18px rgba(0,255,157,.1)}
+.badge{display:inline-block;background:rgba(0,255,157,.1);border:1px solid var(--green);color:var(--green);font-size:.68rem;padding:2px 10px;border-radius:18px;margin-bottom:8px;font-weight:700;letter-spacing:.8px}
+.fund-card.top .badge{background:var(--green);color:#000}
+.fund-card h3{font-size:.94rem;color:var(--text);margin-bottom:2px;line-height:1.35}
+.fund-house{font-size:.74rem;color:var(--td);margin-bottom:6px}
+.fund-why{font-size:.81rem;color:var(--tm);margin-top:6px;line-height:1.45;border-left:2px solid var(--border-a);padding-left:10px}
+.fund-meta{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.fund-meta span{font-size:.76rem;background:var(--card);border:1px solid var(--border);padding:4px 9px;border-radius:5px;color:var(--tm);font-family:var(--mono)}
+.fund-meta span b{color:var(--td)}
+.rg{color:var(--green)!important;font-weight:700}
+.ro{color:#f59e0b!important;font-weight:700}
+.rr{color:var(--red)!important;font-weight:700}
+.fund-link{display:inline-block;margin-top:10px;font-size:.77rem;color:var(--accent);text-decoration:none;font-weight:700;letter-spacing:.3px}
+.fund-link:hover{color:var(--green)}
+ 
+/* LIVE TAB */
+.live-row{display:flex;align-items:center;gap:8px;margin-bottom:4px}
+.live-dot{width:7px;height:7px;background:var(--green);border-radius:50%;animation:blink 1.5s infinite;flex-shrink:0;box-shadow:0 0 6px var(--green)}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.15}}
+.live-lbl{font-size:.68rem;color:var(--green);font-weight:700;letter-spacing:1.5px;font-family:var(--mono)}
+.nav-date{font-size:.71rem;color:var(--td);font-family:var(--mono);margin-bottom:12px}
+.sec-label{font-size:.67rem;text-transform:uppercase;letter-spacing:2px;color:var(--td);margin-bottom:8px;font-family:var(--mono)}
+ 
+/* SEARCH */
+.search-row{display:flex;gap:8px;margin-bottom:14px}
+#fund-search-input{flex:1;background:var(--card);border:1px solid var(--border-a);border-radius:8px;padding:9px 14px;font-size:.85rem;color:var(--text);outline:none;transition:border-color .2s,box-shadow .2s}
+#fund-search-input::placeholder{color:var(--td)}
+#fund-search-input:focus{border-color:var(--accent);box-shadow:0 0 10px var(--ag)}
+#fund-search-btn{background:var(--accent);color:#000;border:none;border-radius:8px;padding:9px 18px;cursor:pointer;font-size:.83rem;font-weight:700;transition:background .2s;white-space:nowrap}
+#fund-search-btn:hover{background:var(--green)}
+#search-results{margin-bottom:10px}
+.sr-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:11px 13px;margin-bottom:7px;cursor:pointer;transition:border-color .2s}
+.sr-card:hover{border-color:var(--accent)}
+.sr-name{font-size:.84rem;font-weight:600;color:var(--text);margin-bottom:2px}
+.sr-code{font-size:.72rem;color:var(--td);font-family:var(--mono)}
+.sr-rets{display:flex;flex-wrap:wrap;gap:7px;margin-top:6px}
+.sr-rets span{font-size:.74rem;background:var(--bg);border:1px solid var(--border);padding:3px 8px;border-radius:5px;font-family:var(--mono)}
+ 
+/* LOADING */
+.loading{text-align:center;padding:28px;color:var(--td);font-size:.84rem}
+.spin{display:inline-block;width:18px;height:18px;border:2px solid var(--border-a);border-top-color:var(--accent);border-radius:50%;animation:spin .7s linear infinite;margin-right:8px;vertical-align:middle}
+@keyframes spin{to{transform:rotate(360deg)}}
+.no-res{text-align:center;padding:18px;color:var(--td);font-size:.83rem}
+ 
+/* DISCLAIMER */
+.disclaimer{font-size:.72rem;color:var(--td);text-align:center;margin-top:14px;line-height:1.6;padding:0 4px}
+ 
+/* TTS HIGHLIGHTING */
+.tts-word{cursor:pointer;border-radius:2px;transition:background .08s}
+.tts-word:hover{background:rgba(0,212,255,.09)}
+.tts-active{text-decoration:underline;text-decoration-color:var(--green);text-decoration-thickness:2px;background:rgba(0,255,157,.11);border-radius:2px}
+ 
+/* TOAST */
+#toast{position:fixed;top:14px;left:50%;transform:translateX(-50%);background:#0d1b2e;color:var(--text);border:1px solid var(--border-a);padding:8px 18px;border-radius:20px;font-size:.81rem;z-index:3000;display:none;max-width:92vw;text-align:center;line-height:1.5}
+#toast.show{display:block;animation:fi .3s}
+@keyframes fi{from{opacity:0;top:6px}to{opacity:1;top:14px}}
+ 
+/* CHATBOT */
+#chat-fab{position:fixed;bottom:22px;right:22px;width:54px;height:54px;background:var(--accent);color:#000;border:none;border-radius:50%;cursor:pointer;font-size:1.35rem;box-shadow:0 0 22px var(--ag);z-index:1000;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+#chat-fab:hover{transform:scale(1.1)}
+.bdot{position:absolute;top:5px;right:5px;width:10px;height:10px;background:var(--green);border-radius:50%;border:2px solid var(--bg)}
+#chat-win{position:fixed;bottom:88px;right:18px;width:340px;max-height:520px;background:var(--card);border:1px solid var(--border-a);border-radius:16px;box-shadow:0 8px 40px rgba(0,0,0,.55);z-index:999;display:none;flex-direction:column;overflow:hidden}
+#chat-win.open{display:flex}
+#chat-hdr{background:linear-gradient(135deg,var(--bg2),var(--card));border-bottom:1px solid var(--border);padding:13px 15px;display:flex;align-items:center;gap:10px}
+.chat-av{width:33px;height:33px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
+#chat-hdr .info strong{display:block;font-size:.87rem;color:var(--text)}
+#chat-hdr .info small{font-size:.69rem;color:var(--green)}
+.chat-close{margin-left:auto;background:none;border:none;color:var(--tm);cursor:pointer;font-size:1.1rem}
+#chat-msgs{flex:1;overflow-y:auto;padding:13px 11px;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:88%;font-size:.83rem;line-height:1.5}
+.msg.bot{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px 10px 10px 2px;align-self:flex-start}
+.msg.usr{background:var(--accent);color:#000;padding:9px 12px;border-radius:10px 10px 2px 10px;align-self:flex-end;font-weight:600}
+.qrs{display:flex;flex-wrap:wrap;gap:6px;padding:0 11px 10px}
+.qr{background:var(--bg);border:1px solid var(--border-a);color:var(--accent);padding:5px 11px;border-radius:14px;cursor:pointer;font-size:.75rem;transition:all .15s}
+.qr:hover{background:var(--accent);color:#000}
+#chat-in-row{display:flex;border-top:1px solid var(--border);padding:8px 10px;gap:8px;background:var(--bg2)}
+#chat-in{flex:1;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:7px 13px;font-size:.83rem;color:var(--text);outline:none}
+#chat-in:focus{border-color:var(--accent)}
+#chat-send{background:var(--accent);color:#000;border:none;border-radius:50%;width:33px;height:33px;cursor:pointer;font-size:.88rem;font-weight:800;flex-shrink:0}
+ 
+@media(max-width:500px){.why-grid{grid-template-columns:1fr}header h1{font-size:1.3rem}#chat-win{width:calc(100vw - 22px);right:11px}.tab-btn{font-size:.72rem}}
 </style>
 </head>
 <body>
+<div id="toast"></div>
  
+<!-- HEADER -->
 <header>
-  <h1 id="t-title">💰 Start Investing in India</h1>
-  <p id="t-subtitle">Save ₹500/month. Build wealth for your future.</p>
+  <canvas id="chart-canvas"></canvas>
+  <div class="hdr">
+    <div class="logo-row">
+      <div class="logo-box">📈</div>
+      <h1 id="t-title">Invest <span class="g">Smart</span> India</h1>
+    </div>
+    <p id="t-subtitle">Save ₹500/month · Build wealth for your future</p>
+    <button class="tts-btn" id="tts-btn" onclick="toggleTTS()">
+      <span id="tts-icon">🔊</span><span id="tts-label">Read Aloud</span>
+    </button>
+  </div>
 </header>
  
+<!-- TICKER TAPE -->
+<div class="ticker"><div class="ticker-inner" id="ticker"></div></div>
+ 
+<!-- LANG BAR -->
 <div class="lang-bar">
   <button class="lang-btn active" onclick="setLang('en')">English</button>
   <button class="lang-btn" onclick="setLang('hi')">हिंदी</button>
   <button class="lang-btn" onclick="setLang('ta')">தமிழ்</button>
   <button class="lang-btn" onclick="setLang('te')">తెలుగు</button>
   <button class="lang-btn" onclick="setLang('kn')">ಕನ್ನಡ</button>
-  <button class="lang-btn" onclick="setLang('mr')">मराठी</button>
   <button class="lang-btn" onclick="setLang('bn')">বাংলা</button>
-  <button class="lang-btn" onclick="setLang('gu')">ગુજરાતી</button>
-  <button class="lang-btn" onclick="setLang('pa')">ਪੰਜਾਬੀ</button>
+</div>
+ 
+<!-- TAB BAR -->
+<div class="tab-bar">
+  <button class="tab-btn active" id="tb-setup" onclick="switchTab('setup')">
+    <span class="ti-icon">🏦</span><span id="t-tab1">Account Setup</span>
+  </button>
+  <button class="tab-btn" id="tb-funds" onclick="switchTab('funds')">
+    <span class="ti-icon">⭐</span><span id="t-tab2">Top Funds</span>
+  </button>
+  <button class="tab-btn" id="tb-live" onclick="switchTab('live')">
+    <span class="ti-icon">📡</span><span id="t-tab3">Live Market</span>
+  </button>
 </div>
  
 <div class="container">
  
-  <!-- WHY INVEST -->
+<!-- TAB 1: ACCOUNT SETUP -->
+<div id="tab-setup" class="tab-pane active">
   <div class="card">
-    <h2>📊 <span id="t-why-title">Why invest instead of just saving?</span></h2>
+    <h2><span id="t-why-title">Why invest instead of just saving?</span></h2>
     <div class="why-grid">
-      <div class="why-item"><strong id="t-w1h">Bank savings</strong><span id="t-w1b">~3–4% interest/year. Barely beats inflation.</span></div>
-      <div class="why-item"><strong id="t-w2h">Mutual Fund SIP</strong><span id="t-w2b">~10–12% average/year over 10+ years.</span></div>
-      <div class="why-item"><strong id="t-w3h">₹500/month for 10 years</strong><span id="t-w3b">Could grow to ₹1.1 lakh+ in a mutual fund.</span></div>
-      <div class="why-item"><strong id="t-w4h">Start anytime</strong><span id="t-w4b">No minimum age. Just PAN + Aadhaar needed.</span></div>
+      <div class="why-item"><strong id="t-w1h">Bank savings</strong><span id="t-w1b">About 3 to 4 percent interest per year. Barely beats inflation.</span></div>
+      <div class="why-item"><strong id="t-w2h">Mutual Fund SIP</strong><span id="t-w2b">About 10 to 12 percent average per year over 10 or more years.</span></div>
+      <div class="why-item"><strong id="t-w3h">500 rupees for 10 years</strong><span id="t-w3b">Could grow to over 1 lakh rupees in a mutual fund.</span></div>
+      <div class="why-item"><strong id="t-w4h">Start anytime</strong><span id="t-w4b">No minimum age. Just PAN card and Aadhaar card needed.</span></div>
     </div>
   </div>
- 
-  <!-- DOCUMENTS -->
   <div class="card">
-    <h2>📄 <span id="t-docs-title">Documents you need</span></h2>
+    <h2><span id="t-docs-title">Documents you need</span></h2>
     <div class="doc-chips">
       <span class="chip" id="t-d1">PAN Card</span>
       <span class="chip" id="t-d2">Aadhaar Card</span>
@@ -88,374 +242,815 @@
       <span class="chip" id="t-d6">Signature photo</span>
     </div>
   </div>
- 
-  <!-- GROWW STEPS -->
   <div class="card">
-    <h2>📱 <span id="t-steps-title">How to open your Groww account (Free)</span></h2>
-    <div class="steps">
-      <div class="step"><div class="step-num">1</div><div class="step-body"><strong id="t-s1h">Download Groww</strong><span id="t-s1b">Get the Groww app on Android/iOS, or go to groww.in</span></div></div>
-      <div class="step"><div class="step-num">2</div><div class="step-body"><strong id="t-s2h">Sign up</strong><span id="t-s2b">Enter your mobile number and email. Verify with OTP.</span></div></div>
-      <div class="step"><div class="step-num">3</div><div class="step-body"><strong id="t-s3h">Enter PAN details</strong><span id="t-s3b">Type your PAN number to verify your identity.</span></div></div>
-      <div class="step"><div class="step-num">4</div><div class="step-body"><strong id="t-s4h">Personal info</strong><span id="t-s4b">Enter your date of birth, gender, and occupation.</span></div></div>
-      <div class="step"><div class="step-num">5</div><div class="step-body"><strong id="t-s5h">Bank details</strong><span id="t-s5b">Add your bank account number and IFSC code.</span></div></div>
-      <div class="step"><div class="step-num">6</div><div class="step-body"><strong id="t-s6h">Upload signature</strong><span id="t-s6b">Sign on white paper with dark ink, take a photo, upload it.</span></div></div>
-      <div class="step"><div class="step-num">7</div><div class="step-body"><strong id="t-s7h">e-Sign with Aadhaar</strong><span id="t-s7b">Sign the form digitally using your Aadhaar OTP.</span></div></div>
-      <div class="step"><div class="step-num">8</div><div class="step-body"><strong id="t-s8h">Done! ✅</strong><span id="t-s8b">Account activates in 1–2 working days. Then start your SIP!</span></div></div>
+    <h2><span id="t-steps-title">How to open your Groww account — Free</span></h2>
+    <div class="step"><div class="step-num">1</div><div class="step-body"><strong id="t-s1h">Download Groww</strong><span id="t-s1b">Get the Groww app on Android or iOS, or go to groww.in</span></div></div>
+    <div class="step"><div class="step-num">2</div><div class="step-body"><strong id="t-s2h">Sign up</strong><span id="t-s2b">Enter your mobile number and email. Verify with OTP.</span></div></div>
+    <div class="step"><div class="step-num">3</div><div class="step-body"><strong id="t-s3h">Enter PAN details</strong><span id="t-s3b">Type your PAN number to verify your identity.</span></div></div>
+    <div class="step"><div class="step-num">4</div><div class="step-body"><strong id="t-s4h">Personal info</strong><span id="t-s4b">Enter your date of birth, gender, and occupation.</span></div></div>
+    <div class="step"><div class="step-num">5</div><div class="step-body"><strong id="t-s5h">Bank details</strong><span id="t-s5b">Add your bank account number and IFSC code.</span></div></div>
+    <div class="step"><div class="step-num">6</div><div class="step-body"><strong id="t-s6h">Upload signature</strong><span id="t-s6b">Sign on white paper with dark ink, take a photo, upload it.</span></div></div>
+    <div class="step"><div class="step-num">7</div><div class="step-body"><strong id="t-s7h">Sign with Aadhaar</strong><span id="t-s7b">Sign the form digitally using your Aadhaar OTP.</span></div></div>
+    <div class="step"><div class="step-num">8</div><div class="step-body"><strong id="t-s8h">Done</strong><span id="t-s8b">Account activates in 1 to 2 working days. Then start your SIP.</span></div></div>
+    <div class="cta"><a href="https://groww.in" target="_blank" id="t-cta">Open Groww Account</a></div>
+  </div>
+  <p class="disclaimer" id="t-disc1">Educational information only, not financial advice. Mutual fund investments are subject to market risk.</p>
+</div>
+ 
+<!-- TAB 2: CURATED TOP 3 -->
+<div id="tab-funds" class="tab-pane">
+  <div class="card">
+    <h2><span id="t-funds-title">Best 3 Mutual Funds for Beginners</span></h2>
+    <p style="font-size:.82rem;color:var(--tm);margin-bottom:16px" id="t-funds-sub">Hand-picked for low cost, low risk, and consistent long-term growth. Live NAV and returns updated daily from AMFI.</p>
+    <div id="stable-grid" class="fund-grid">
+      <div class="loading"><span class="spin"></span><span id="t-loading">Loading fund data…</span></div>
     </div>
-    <div class="cta" style="margin-top:16px;">
-      <a href="https://groww.in" target="_blank" id="t-cta">Open Groww Account →</a>
+    <div class="tip-box" id="t-tip"><strong>Tip:</strong> All three track the same Nifty 50 index — India's top 50 companies. Pick any one and set up a monthly SIP. The habit of investing regularly matters more than which fund you choose.</div>
+  </div>
+  <p class="disclaimer" id="t-disc2">Live NAV data from AMFI via mfapi.in. Past returns do not guarantee future results. Not financial advice.</p>
+</div>
+ 
+<!-- TAB 3: LIVE MARKET -->
+<div id="tab-live" class="tab-pane">
+  <div class="card">
+    <div class="live-row">
+      <div class="live-dot"></div>
+      <span class="live-lbl" id="t-live-lbl">LIVE DATA</span>
+      <span class="nav-date" id="nav-date" style="margin:0 0 0 10px"></span>
+    </div>
+    <h2 style="margin-bottom:6px"><span id="t-live-title">Today's Top 3 Performers</span></h2>
+    <p style="font-size:.82rem;color:var(--tm);margin-bottom:16px" id="t-live-sub">Ranked by best 1-year return from our beginner-safe fund pool. Refreshes each time you open this tab.</p>
+ 
+    <div class="sec-label" id="t-search-lbl">SEARCH ANY FUND</div>
+    <div class="search-row">
+      <input id="fund-search-input" type="text" placeholder="Search any fund (e.g. HDFC, Axis Bluechip, SBI Nifty)…" onkeydown="if(event.key==='Enter')doSearch()"/>
+      <button id="fund-search-btn" onclick="doSearch()" id="t-search-btn">Search</button>
+    </div>
+    <div id="search-results"></div>
+ 
+    <div class="sec-label" id="t-ranked-lbl" style="margin-top:6px">TODAY'S RANKED TOP 3</div>
+    <div id="live-grid" class="fund-grid">
+      <div class="loading"><span class="spin"></span><span id="t-live-loading">Loading today's best funds…</span></div>
     </div>
   </div>
+  <p class="disclaimer" id="t-disc3">Ranked by 1-year return from a curated pool of beginner-friendly index and flexi-cap funds. NAV from AMFI via mfapi.in. Not financial advice.</p>
+</div>
  
-  <!-- TOP 3 FUNDS -->
-  <div class="card">
-    <h2>🏆 <span id="t-funds-title">Top 3 Mutual Funds for Beginners</span></h2>
-    <p style="font-size:0.83rem;color:#666;margin-bottom:14px;" id="t-funds-sub">All are index funds — low cost, low risk, long-term growth. Start SIP from ₹500/month.</p>
-    <div class="fund-grid">
-      <div class="fund-card">
-        <span class="badge" id="t-f1-badge">#1 Best for Beginners</span>
-        <h3>UTI Nifty 50 Index Fund</h3>
-        <p id="t-f1-desc">Tracks India's top 50 companies. One of the lowest expense ratios available. Ideal as your first and only fund.</p>
-        <div class="fund-meta">
-          <span><strong id="t-min">Min SIP</strong>: ₹500/month</span>
-          <span><strong id="t-risk">Risk</strong>: <span id="t-f1-risk">Moderate</span></span>
-          <span><strong id="t-horizon">Horizon</strong>: 7+ years</span>
-          <span><strong>Expense Ratio</strong>: ~0.05%</span>
-        </div>
-      </div>
-      <div class="fund-card">
-        <span class="badge">#2 Most Trusted</span>
-        <h3>SBI Nifty 50 Index Fund</h3>
-        <p id="t-f2-desc">Backed by India's largest bank. Lowest tracking error — your returns closely match the Nifty 50 index itself.</p>
-        <div class="fund-meta">
-          <span><strong>Min SIP</strong>: ₹500/month</span>
-          <span><strong>Risk</strong>: <span id="t-f2-risk">Moderate</span></span>
-          <span><strong>Horizon</strong>: 7+ years</span>
-          <span><strong>Expense Ratio</strong>: ~0.07%</span>
-        </div>
-      </div>
-      <div class="fund-card">
-        <span class="badge">#3 Largest Fund</span>
-        <h3>HDFC Nifty 50 Index Fund</h3>
-        <p id="t-f3-desc">One of India's biggest index funds by assets. High liquidity and consistent performance. Great for long-term SIPs.</p>
-        <div class="fund-meta">
-          <span><strong>Min SIP</strong>: ₹500/month</span>
-          <span><strong>Risk</strong>: <span id="t-f3-risk">Moderate</span></span>
-          <span><strong>Horizon</strong>: 7+ years</span>
-          <span><strong>Expense Ratio</strong>: ~0.07%</span>
-        </div>
-      </div>
-    </div>
-    <div class="tip-box" style="margin-top:16px;" id="t-tip">
-      💡 <strong>Tip:</strong> Pick any one of these three. They all track the same index (Nifty 50). Don't overthink it — starting is more important than choosing the "perfect" fund.
-    </div>
+</div><!-- end container -->
+ 
+<!-- CHATBOT -->
+<button id="chat-fab" onclick="toggleChat()">💬<span class="bdot"></span></button>
+<div id="chat-win">
+  <div id="chat-hdr">
+    <div class="chat-av">🤖</div>
+    <div class="info"><strong id="cb-title">Invest Helper</strong><small id="cb-online">● Online · Ask in any language</small></div>
+    <button class="chat-close" onclick="toggleChat()">✕</button>
   </div>
- 
-  <p class="disclaimer" id="t-disclaimer">⚠️ This is educational information only, not financial advice. Mutual fund investments are subject to market risk. Past returns do not guarantee future results. Please read all scheme-related documents before investing.</p>
- 
+  <div id="chat-msgs"></div>
+  <div id="qr-wrap" class="qrs"></div>
+  <div id="chat-in-row">
+    <input id="chat-in" type="text" placeholder="Type in any language…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+    <button id="chat-send" onclick="sendMsg()">➤</button>
+  </div>
 </div>
  
 <script>
-const translations = {
-  en: {
-    "t-title": "💰 Start Investing in India",
-    "t-subtitle": "Save ₹500/month. Build wealth for your future.",
-    "t-why-title": "Why invest instead of just saving?",
-    "t-w1h": "Bank savings", "t-w1b": "~3–4% interest/year. Barely beats inflation.",
-    "t-w2h": "Mutual Fund SIP", "t-w2b": "~10–12% average/year over 10+ years.",
-    "t-w3h": "₹500/month for 10 years", "t-w3b": "Could grow to ₹1.1 lakh+ in a mutual fund.",
-    "t-w4h": "Start anytime", "t-w4b": "No minimum age. Just PAN + Aadhaar needed.",
-    "t-docs-title": "Documents you need",
-    "t-d1": "PAN Card", "t-d2": "Aadhaar Card", "t-d3": "Bank Account",
-    "t-d4": "Mobile Number", "t-d5": "Email ID", "t-d6": "Signature photo",
-    "t-steps-title": "How to open your Groww account (Free)",
-    "t-s1h": "Download Groww", "t-s1b": "Get the Groww app on Android/iOS, or go to groww.in",
-    "t-s2h": "Sign up", "t-s2b": "Enter your mobile number and email. Verify with OTP.",
-    "t-s3h": "Enter PAN details", "t-s3b": "Type your PAN number to verify your identity.",
-    "t-s4h": "Personal info", "t-s4b": "Enter your date of birth, gender, and occupation.",
-    "t-s5h": "Bank details", "t-s5b": "Add your bank account number and IFSC code.",
-    "t-s6h": "Upload signature", "t-s6b": "Sign on white paper with dark ink, take a photo, upload it.",
-    "t-s7h": "e-Sign with Aadhaar", "t-s7b": "Sign the form digitally using your Aadhaar OTP.",
-    "t-s8h": "Done! ✅", "t-s8b": "Account activates in 1–2 working days. Then start your SIP!",
-    "t-cta": "Open Groww Account →",
-    "t-funds-title": "Top 3 Mutual Funds for Beginners",
-    "t-funds-sub": "All are index funds — low cost, low risk, long-term growth. Start SIP from ₹500/month.",
-    "t-f1-badge": "#1 Best for Beginners",
-    "t-f1-desc": "Tracks India's top 50 companies. One of the lowest expense ratios available. Ideal as your first and only fund.",
-    "t-f2-desc": "Backed by India's largest bank. Lowest tracking error — your returns closely match the Nifty 50 index itself.",
-    "t-f3-desc": "One of India's biggest index funds by assets. High liquidity and consistent performance. Great for long-term SIPs.",
-    "t-min": "Min SIP", "t-risk": "Risk", "t-horizon": "Horizon",
-    "t-f1-risk": "Moderate", "t-f2-risk": "Moderate", "t-f3-risk": "Moderate",
-    "t-tip": "💡 <strong>Tip:</strong> Pick any one of these three. They all track the same index (Nifty 50). Don't overthink it — starting is more important than choosing the \"perfect\" fund.",
-    "t-disclaimer": "⚠️ This is educational information only, not financial advice. Mutual fund investments are subject to market risk. Past returns do not guarantee future results. Please read all scheme-related documents before investing."
-  },
-  hi: {
-    "t-title": "💰 भारत में निवेश शुरू करें",
-    "t-subtitle": "₹500/माह बचाएं। अपने भविष्य के लिए संपत्ति बनाएं।",
-    "t-why-title": "सिर्फ बचत की बजाय निवेश क्यों करें?",
-    "t-w1h": "बैंक बचत", "t-w1b": "~3–4% ब्याज/वर्ष। मुद्रास्फीति से मुश्किल से आगे।",
-    "t-w2h": "म्यूचुअल फंड SIP", "t-w2b": "10+ वर्षों में ~10–12% औसत/वर्ष।",
-    "t-w3h": "10 साल में ₹500/माह", "t-w3b": "म्यूचुअल फंड में ₹1.1 लाख+ हो सकता है।",
-    "t-w4h": "कभी भी शुरू करें", "t-w4b": "कोई न्यूनतम उम्र नहीं। बस PAN + आधार चाहिए।",
-    "t-docs-title": "आपको किन दस्तावेजों की जरूरत है",
-    "t-d1": "PAN कार्ड", "t-d2": "आधार कार्ड", "t-d3": "बैंक खाता",
-    "t-d4": "मोबाइल नंबर", "t-d5": "ईमेल आईडी", "t-d6": "हस्ताक्षर फोटो",
-    "t-steps-title": "Groww खाता कैसे खोलें (मुफ्त)",
-    "t-s1h": "Groww डाउनलोड करें", "t-s1b": "Android/iOS पर Groww ऐप डाउनलोड करें या groww.in पर जाएं",
-    "t-s2h": "साइन अप करें", "t-s2b": "मोबाइल नंबर और ईमेल डालें। OTP से वेरिफाई करें।",
-    "t-s3h": "PAN विवरण दर्ज करें", "t-s3b": "अपनी पहचान सत्यापित करने के लिए PAN नंबर टाइप करें।",
-    "t-s4h": "व्यक्तिगत जानकारी", "t-s4b": "जन्मतिथि, लिंग और पेशा दर्ज करें।",
-    "t-s5h": "बैंक विवरण", "t-s5b": "बैंक खाता नंबर और IFSC कोड जोड़ें।",
-    "t-s6h": "हस्ताक्षर अपलोड करें", "t-s6b": "सफेद कागज पर गहरी स्याही से हस्ताक्षर करें, फोटो लें, अपलोड करें।",
-    "t-s7h": "आधार से e-Sign", "t-s7b": "आधार OTP का उपयोग करके फॉर्म पर डिजिटल हस्ताक्षर करें।",
-    "t-s8h": "हो गया! ✅", "t-s8b": "1–2 कार्य दिवसों में खाता सक्रिय हो जाता है। फिर SIP शुरू करें!",
-    "t-cta": "Groww खाता खोलें →",
-    "t-funds-title": "शुरुआती लोगों के लिए शीर्ष 3 म्यूचुअल फंड",
-    "t-funds-sub": "सभी इंडेक्स फंड हैं — कम लागत, कम जोखिम, दीर्घकालिक वृद्धि। ₹500/माह से SIP शुरू करें।",
-    "t-f1-badge": "#1 शुरुआती के लिए सर्वश्रेष्ठ",
-    "t-f1-desc": "भारत की शीर्ष 50 कंपनियों को ट्रैक करता है। सबसे कम व्यय अनुपात। पहले फंड के रूप में आदर्श।",
-    "t-f2-desc": "भारत के सबसे बड़े बैंक का समर्थन। सबसे कम ट्रैकिंग एरर — आपका रिटर्न Nifty 50 से मेल खाता है।",
-    "t-f3-desc": "संपत्ति के हिसाब से भारत का सबसे बड़ा इंडेक्स फंड। उच्च तरलता और लगातार प्रदर्शन।",
-    "t-min": "न्यूनतम SIP", "t-risk": "जोखिम", "t-horizon": "अवधि",
-    "t-f1-risk": "मध्यम", "t-f2-risk": "मध्यम", "t-f3-risk": "मध्यम",
-    "t-tip": "💡 <strong>सुझाव:</strong> इन तीन में से कोई एक चुनें। सभी एक ही इंडेक्स (Nifty 50) ट्रैक करते हैं। ज़्यादा मत सोचें — शुरू करना 'परफेक्ट' फंड चुनने से ज़्यादा ज़रूरी है।",
-    "t-disclaimer": "⚠️ यह केवल शैक्षिक जानकारी है, वित्तीय सलाह नहीं। म्यूचुअल फंड निवेश बाजार जोखिम के अधीन हैं।"
-  },
-  ta: {
-    "t-title": "💰 இந்தியாவில் முதலீடு தொடங்குங்கள்",
-    "t-subtitle": "மாதம் ₹500 சேமியுங்கள். உங்கள் எதிர்காலத்திற்காக செல்வம் உருவாக்குங்கள்.",
-    "t-why-title": "சேமிப்பை விட முதலீடு ஏன் சிறந்தது?",
-    "t-w1h": "வங்கி சேமிப்பு", "t-w1b": "~3–4% வட்டி/ஆண்டு. பணவீக்கத்தை கடக்காது.",
-    "t-w2h": "மியூச்சுவல் ஃபண்ட் SIP", "t-w2b": "10+ ஆண்டுகளில் ~10–12% சராசரி/ஆண்டு.",
-    "t-w3h": "10 ஆண்டுகளில் ₹500/மாதம்", "t-w3b": "மியூச்சுவல் ஃபண்டில் ₹1.1 லட்சம்+ வளரலாம்.",
-    "t-w4h": "எப்போதும் தொடங்கலாம்", "t-w4b": "குறைந்தபட்ச வயது இல்லை. PAN + ஆதார் மட்டுமே தேவை.",
-    "t-docs-title": "தேவையான ஆவணங்கள்",
-    "t-d1": "PAN கார்டு", "t-d2": "ஆதார் கார்டு", "t-d3": "வங்கி கணக்கு",
-    "t-d4": "மொபைல் எண்", "t-d5": "மின்னஞ்சல் ID", "t-d6": "கையொப்ப புகைப்படம்",
-    "t-steps-title": "Groww கணக்கை எவ்வாறு திறப்பது (இலவசம்)",
-    "t-s1h": "Groww பதிவிறக்கவும்", "t-s1b": "Android/iOS இல் Groww ஆப் பதிவிறக்கவும் அல்லது groww.in க்கு செல்லுங்கள்",
-    "t-s2h": "பதிவு செய்யுங்கள்", "t-s2b": "மொபைல் எண் மற்றும் மின்னஞ்சல் உள்ளிடுங்கள். OTP மூலம் சரிபார்க்கவும்.",
-    "t-s3h": "PAN விவரங்களை உள்ளிடுங்கள்", "t-s3b": "உங்கள் அடையாளத்தை சரிபார்க்க PAN எண்ணை தட்டச்சு செய்யுங்கள்.",
-    "t-s4h": "தனிப்பட்ட தகவல்", "t-s4b": "பிறந்த தேதி, பாலினம் மற்றும் தொழிலை உள்ளிடுங்கள்.",
-    "t-s5h": "வங்கி விவரங்கள்", "t-s5b": "வங்கி கணக்கு எண் மற்றும் IFSC குறியீட்டை சேர்க்கவும்.",
-    "t-s6h": "கையொப்பம் பதிவேற்றவும்", "t-s6b": "வெள்ளை காகிதத்தில் கருப்பு மையில் கையொப்பமிட்டு புகைப்படம் எடுக்கவும்.",
-    "t-s7h": "ஆதார் மூலம் e-Sign", "t-s7b": "ஆதார் OTP மூலம் படிவத்தில் டிஜிட்டல் கையொப்பமிடுங்கள்.",
-    "t-s8h": "முடிந்தது! ✅", "t-s8b": "1–2 வேலை நாட்களில் கணக்கு செயல்படும். பிறகு SIP தொடங்குங்கள்!",
-    "t-cta": "Groww கணக்கு திறக்கவும் →",
-    "t-funds-title": "தொடக்கக்காரர்களுக்கான சிறந்த 3 மியூச்சுவல் ஃபண்டுகள்",
-    "t-funds-sub": "அனைத்தும் இண்டெக்ஸ் ஃபண்டுகள் — குறைந்த செலவு, குறைந்த ஆபத்து. ₹500/மாதம் முதல் SIP தொடங்கலாம்.",
-    "t-f1-badge": "#1 தொடக்கக்காரர்களுக்கு சிறந்தது",
-    "t-f1-desc": "இந்தியாவின் முதல் 50 நிறுவனங்களை கண்காணிக்கிறது. மிகக் குறைந்த செலவு விகிதம்.",
-    "t-f2-desc": "இந்தியாவின் மிகப்பெரிய வங்கியின் ஆதரவு. குறைந்தபட்ச கண்காணிப்பு பிழை.",
-    "t-f3-desc": "சொத்துக்களில் இந்தியாவின் மிகப்பெரிய இண்டெக்ஸ் ஃபண்டுகளில் ஒன்று.",
-    "t-min": "குறைந்தபட்ச SIP", "t-risk": "ஆபத்து", "t-horizon": "காலம்",
-    "t-f1-risk": "மிதமான", "t-f2-risk": "மிதமான", "t-f3-risk": "மிதமான",
-    "t-tip": "💡 <strong>குறிப்பு:</strong> இந்த மூன்றில் ஏதாவது ஒன்றை தேர்ந்தெடுங்கள். எல்லாம் ஒரே குறியீட்டை (Nifty 50) கண்காணிக்கின்றன. தொடங்குவது சிறந்த ஃபண்டை தேர்ந்தெடுப்பதை விட முக்கியம்.",
-    "t-disclaimer": "⚠️ இது கல்வி தகவல் மட்டுமே, நிதி ஆலோசனை அல்ல. மியூச்சுவல் ஃபண்ட் முதலீடுகள் சந்தை அபாயத்திற்கு உட்பட்டவை."
-  },
-  te: {
-    "t-title": "💰 భారతదేశంలో పెట్టుబడి ప్రారంభించండి",
-    "t-subtitle": "నెలకు ₹500 ఆదా చేయండి. మీ భవిష్యత్తుకు సంపద నిర్మించండి.",
-    "t-why-title": "కేవలం పొదుపు కాదు, పెట్టుబడి ఎందుకు?",
-    "t-w1h": "బ్యాంక్ పొదుపు", "t-w1b": "~3–4% వడ్డీ/సంవత్సరం. ద్రవ్యోల్బణాన్ని అధిగమించదు.",
-    "t-w2h": "మ్యూచువల్ ఫండ్ SIP", "t-w2b": "10+ సంవత్సరాలలో ~10–12% సగటు/సంవత్సరం.",
-    "t-w3h": "10 సంవత్సరాలలో ₹500/నెల", "t-w3b": "మ్యూచువల్ ఫండ్‌లో ₹1.1 లక్షలు+ వృద్ధి చెందవచ్చు.",
-    "t-w4h": "ఎప్పుడైనా ప్రారంభించండి", "t-w4b": "కనీస వయస్సు లేదు. PAN + ఆధార్ మాత్రమే అవసరం.",
-    "t-docs-title": "మీకు అవసరమైన పత్రాలు",
-    "t-d1": "PAN కార్డు", "t-d2": "ఆధార్ కార్డు", "t-d3": "బ్యాంక్ ఖాతా",
-    "t-d4": "మొబైల్ నంబర్", "t-d5": "ఇమెయిల్ ID", "t-d6": "సంతకం ఫోటో",
-    "t-steps-title": "Groww ఖాతా ఎలా తెరవాలి (ఉచితం)",
-    "t-s1h": "Groww డౌన్‌లోడ్ చేయండి", "t-s1b": "Android/iOS లో Groww యాప్ డౌన్‌లోడ్ చేయండి లేదా groww.in కి వెళ్ళండి",
-    "t-s2h": "సైన్ అప్ చేయండి", "t-s2b": "మొబైల్ నంబర్ మరియు ఇమెయిల్ నమోదు చేయండి. OTP తో వెరిఫై చేయండి.",
-    "t-s3h": "PAN వివరాలు నమోదు చేయండి", "t-s3b": "మీ గుర్తింపు ధృవీకరించడానికి PAN నంబర్ టైప్ చేయండి.",
-    "t-s4h": "వ్యక్తిగత సమాచారం", "t-s4b": "జన్మతేదీ, లింగం మరియు వృత్తి నమోదు చేయండి.",
-    "t-s5h": "బ్యాంక్ వివరాలు", "t-s5b": "బ్యాంక్ ఖాతా నంబర్ మరియు IFSC కోడ్ జోడించండి.",
-    "t-s6h": "సంతకం అప్‌లోడ్ చేయండి", "t-s6b": "తెల్ల కాగితంపై నల్ల సిరాతో సంతకం చేసి ఫోటో తీసి అప్‌లోడ్ చేయండి.",
-    "t-s7h": "ఆధార్‌తో e-Sign", "t-s7b": "ఆధార్ OTP ఉపయోగించి ఫారమ్‌పై డిజిటల్ సంతకం చేయండి.",
-    "t-s8h": "పూర్తయింది! ✅", "t-s8b": "1–2 పని దినాలలో ఖాతా యాక్టివేట్ అవుతుంది. తర్వాత SIP ప్రారంభించండి!",
-    "t-cta": "Groww ఖాతా తెరవండి →",
-    "t-funds-title": "మొదటిసారి పెట్టుబడిదారులకు టాప్ 3 మ్యూచువల్ ఫండ్లు",
-    "t-funds-sub": "అన్నీ ఇండెక్స్ ఫండ్లు — తక్కువ ఖర్చు, తక్కువ రిస్క్. ₹500/నెల నుండి SIP ప్రారంభించవచ్చు.",
-    "t-f1-badge": "#1 మొదటిసారి వారికి ఉత్తమం",
-    "t-f1-desc": "భారతదేశంలో టాప్ 50 కంపెనీలను ట్రాక్ చేస్తుంది. అత్యల్ప ఖర్చు నిష్పత్తి.",
-    "t-f2-desc": "భారతదేశంలో అతిపెద్ద బ్యాంకు మద్దతు. అత్యల్ప ట్రాకింగ్ ఎర్రర్.",
-    "t-f3-desc": "ఆస్తుల పరంగా భారతదేశంలో అతిపెద్ద ఇండెక్స్ ఫండ్లలో ఒకటి.",
-    "t-min": "కనీస SIP", "t-risk": "రిస్క్", "t-horizon": "కాలం",
-    "t-f1-risk": "మధ్యస్థం", "t-f2-risk": "మధ్యస్థం", "t-f3-risk": "మధ్యస్థం",
-    "t-tip": "💡 <strong>చిట్కా:</strong> ఈ మూడింటిలో ఏదైనా ఒకటి ఎంచుకోండి. అన్నీ ఒకే ఇండెక్స్ (Nifty 50) ట్రాక్ చేస్తాయి. ఎక్కువగా ఆలోచించకండి — ప్రారంభించడం ముఖ్యం.",
-    "t-disclaimer": "⚠️ ఇది విద్యాసంబంధ సమాచారం మాత్రమే, ఆర్థిక సలహా కాదు. మ్యూచువల్ ఫండ్ పెట్టుబడులు మార్కెట్ రిస్క్‌కు లోనవుతాయి."
-  },
-  kn: {
-    "t-title": "💰 ಭಾರತದಲ್ಲಿ ಹೂಡಿಕೆ ಪ್ರಾರಂಭಿಸಿ",
-    "t-subtitle": "ತಿಂಗಳಿಗೆ ₹500 ಉಳಿಸಿ. ನಿಮ್ಮ ಭವಿಷ್ಯಕ್ಕಾಗಿ ಸಂಪತ್ತು ಕಟ್ಟಿ.",
-    "t-why-title": "ಕೇವಲ ಉಳಿತಾಯ ಬದಲು ಹೂಡಿಕೆ ಏಕೆ?",
-    "t-w1h": "ಬ್ಯಾಂಕ್ ಉಳಿತಾಯ", "t-w1b": "~3–4% ಬಡ್ಡಿ/ವರ್ಷ. ಹಣದುಬ್ಬರವನ್ನು ಮೀರಲ್ಲ.",
-    "t-w2h": "ಮ್ಯೂಚುವಲ್ ಫಂಡ್ SIP", "t-w2b": "10+ ವರ್ಷಗಳಲ್ಲಿ ~10–12% ಸರಾಸರಿ/ವರ್ಷ.",
-    "t-w3h": "10 ವರ್ಷ ₹500/ತಿಂಗಳು", "t-w3b": "ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ನಲ್ಲಿ ₹1.1 ಲಕ್ಷ+ ಬೆಳೆಯಬಹುದು.",
-    "t-w4h": "ಯಾವಾಗ ಬೇಕಾದರೂ ಪ್ರಾರಂಭಿಸಿ", "t-w4b": "ಕನಿಷ್ಠ ವಯಸ್ಸಿಲ್ಲ. PAN + ಆಧಾರ್ ಮಾತ್ರ ಬೇಕು.",
-    "t-docs-title": "ನಿಮಗೆ ಬೇಕಾದ ದಾಖಲೆಗಳು",
-    "t-d1": "PAN ಕಾರ್ಡ್", "t-d2": "ಆಧಾರ್ ಕಾರ್ಡ್", "t-d3": "ಬ್ಯಾಂಕ್ ಖಾತೆ",
-    "t-d4": "ಮೊಬೈಲ್ ನಂಬರ್", "t-d5": "ಇಮೇಲ್ ID", "t-d6": "ಸಹಿ ಫೋಟೋ",
-    "t-steps-title": "Groww ಖಾತೆ ಹೇಗೆ ತೆರೆಯುವುದು (ಉಚಿತ)",
-    "t-s1h": "Groww ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ", "t-s1b": "Android/iOS ನಲ್ಲಿ Groww ಆ್ಯಪ್ ಪಡೆಯಿರಿ ಅಥವಾ groww.in ಗೆ ಹೋಗಿ",
-    "t-s2h": "ಸೈನ್ ಅಪ್ ಮಾಡಿ", "t-s2b": "ಮೊಬೈಲ್ ಮತ್ತು ಇಮೇಲ್ ನಮೂದಿಸಿ. OTP ದೃಢೀಕರಿಸಿ.",
-    "t-s3h": "PAN ವಿವರ ನಮೂದಿಸಿ", "t-s3b": "ಗುರುತು ದೃಢೀಕರಿಸಲು PAN ನಂಬರ್ ಟೈಪ್ ಮಾಡಿ.",
-    "t-s4h": "ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ", "t-s4b": "ಹುಟ್ಟಿದ ದಿನಾಂಕ, ಲಿಂಗ ಮತ್ತು ವೃತ್ತಿ ನಮೂದಿಸಿ.",
-    "t-s5h": "ಬ್ಯಾಂಕ್ ವಿವರಗಳು", "t-s5b": "ಬ್ಯಾಂಕ್ ಖಾತೆ ಸಂಖ್ಯೆ ಮತ್ತು IFSC ಕೋಡ್ ಸೇರಿಸಿ.",
-    "t-s6h": "ಸಹಿ ಅಪ್‌ಲೋಡ್ ಮಾಡಿ", "t-s6b": "ಬಿಳಿ ಕಾಗದದ ಮೇಲೆ ಕಪ್ಪು ಶಾಯಿಯಲ್ಲಿ ಸಹಿ ಮಾಡಿ ಫೋಟೋ ತೆಗೆಯಿರಿ.",
-    "t-s7h": "ಆಧಾರ್‌ನಿಂದ e-Sign", "t-s7b": "ಆಧಾರ್ OTP ಬಳಸಿ ಫಾರ್ಮ್‌ಗೆ ಡಿಜಿಟಲ್ ಸಹಿ ಮಾಡಿ.",
-    "t-s8h": "ಮುಗಿಯಿತು! ✅", "t-s8b": "1–2 ಕೆಲಸದ ದಿನಗಳಲ್ಲಿ ಖಾತೆ ಸಕ್ರಿಯಗೊಳ್ಳುತ್ತದೆ. ನಂತರ SIP ಪ್ರಾರಂಭಿಸಿ!",
-    "t-cta": "Groww ಖಾತೆ ತೆರೆಯಿರಿ →",
-    "t-funds-title": "ಮೊದಲ ಬಾರಿ ಹೂಡಿಕೆದಾರರಿಗೆ ಟಾಪ್ 3 ಮ್ಯೂಚುವಲ್ ಫಂಡ್‌ಗಳು",
-    "t-funds-sub": "ಎಲ್ಲವೂ ಇಂಡೆಕ್ಸ್ ಫಂಡ್‌ಗಳು — ಕಡಿಮೆ ವೆಚ್ಚ, ಕಡಿಮೆ ಅಪಾಯ. ₹500/ತಿಂಗಳಿನಿಂದ SIP ಪ್ರಾರಂಭಿಸಿ.",
-    "t-f1-badge": "#1 ಮೊದಲ ಬಾರಿಗೆ ಉತ್ತಮ",
-    "t-f1-desc": "ಭಾರತದ ಟಾಪ್ 50 ಕಂಪನಿಗಳನ್ನು ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತದೆ. ಅತ್ಯಂತ ಕಡಿಮೆ ವೆಚ್ಚ ಅನುಪಾತ.",
-    "t-f2-desc": "ಭಾರತದ ಅತಿದೊಡ್ಡ ಬ್ಯಾಂಕ್ ಬೆಂಬಲ. ಅತ್ಯಂತ ಕಡಿಮೆ ಟ್ರ್ಯಾಕಿಂಗ್ ದೋಷ.",
-    "t-f3-desc": "ಆಸ್ತಿಗಳ ಪ್ರಕಾರ ಭಾರತದ ಅತಿದೊಡ್ಡ ಇಂಡೆಕ್ಸ್ ಫಂಡ್‌ಗಳಲ್ಲಿ ಒಂದು.",
-    "t-min": "ಕನಿಷ್ಠ SIP", "t-risk": "ಅಪಾಯ", "t-horizon": "ಅವಧಿ",
-    "t-f1-risk": "ಮಧ್ಯಮ", "t-f2-risk": "ಮಧ್ಯಮ", "t-f3-risk": "ಮಧ್ಯಮ",
-    "t-tip": "💡 <strong>ಸಲಹೆ:</strong> ಈ ಮೂರರಲ್ಲಿ ಯಾವುದಾದರೂ ಒಂದು ಆರಿಸಿ. ಎಲ್ಲವೂ ಒಂದೇ ಇಂಡೆಕ್ಸ್ (Nifty 50) ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತವೆ. ಪ್ರಾರಂಭಿಸುವುದು ಮುಖ್ಯ.",
-    "t-disclaimer": "⚠️ ಇದು ಶೈಕ್ಷಣಿಕ ಮಾಹಿತಿ ಮಾತ್ರ, ಆರ್ಥಿಕ ಸಲಹೆ ಅಲ್ಲ. ಮ್ಯೂಚುವಲ್ ಫಂಡ್ ಹೂಡಿಕೆಗಳು ಮಾರುಕಟ್ಟೆ ಅಪಾಯಕ್ಕೆ ಒಳಪಟ್ಟಿವೆ."
-  },
-  mr: {
-    "t-title": "💰 भारतात गुंतवणूक सुरू करा",
-    "t-subtitle": "महिन्याला ₹500 वाचवा. आपल्या भविष्यासाठी संपत्ती निर्माण करा.",
-    "t-why-title": "फक्त बचत नाही, गुंतवणूक का?",
-    "t-w1h": "बँक बचत", "t-w1b": "~3–4% व्याज/वर्ष. महागाईला क्वचितच मात देते.",
-    "t-w2h": "म्युच्युअल फंड SIP", "t-w2b": "10+ वर्षांत ~10–12% सरासरी/वर्ष.",
-    "t-w3h": "10 वर्षे ₹500/महिना", "t-w3b": "म्युच्युअल फंडमध्ये ₹1.1 लाख+ वाढू शकते.",
-    "t-w4h": "कधीही सुरू करा", "t-w4b": "किमान वय नाही. फक्त PAN + आधार आवश्यक.",
-    "t-docs-title": "आवश्यक कागदपत्रे",
-    "t-d1": "PAN कार्ड", "t-d2": "आधार कार्ड", "t-d3": "बँक खाते",
-    "t-d4": "मोबाइल नंबर", "t-d5": "ईमेल ID", "t-d6": "सही फोटो",
-    "t-steps-title": "Groww खाते कसे उघडावे (मोफत)",
-    "t-s1h": "Groww डाउनलोड करा", "t-s1b": "Android/iOS वर Groww ऍप डाउनलोड करा किंवा groww.in वर जा",
-    "t-s2h": "साइन अप करा", "t-s2b": "मोबाइल नंबर आणि ईमेल टाका. OTP ने पडताळणी करा.",
-    "t-s3h": "PAN तपशील टाका", "t-s3b": "ओळख सत्यापित करण्यासाठी PAN नंबर टाइप करा.",
-    "t-s4h": "वैयक्तिक माहिती", "t-s4b": "जन्मतारीख, लिंग आणि व्यवसाय टाका.",
-    "t-s5h": "बँक तपशील", "t-s5b": "बँक खाते क्रमांक आणि IFSC कोड जोडा.",
-    "t-s6h": "सही अपलोड करा", "t-s6b": "पांढऱ्या कागदावर गडद शाईने सही करा, फोटो काढा, अपलोड करा.",
-    "t-s7h": "आधारने e-Sign करा", "t-s7b": "आधार OTP वापरून फॉर्मवर डिजिटल सही करा.",
-    "t-s8h": "झाले! ✅", "t-s8b": "1–2 कामकाजाच्या दिवसांत खाते सक्रिय होते. मग SIP सुरू करा!",
-    "t-cta": "Groww खाते उघडा →",
-    "t-funds-title": "नवशिक्यांसाठी टॉप 3 म्युच्युअल फंड",
-    "t-funds-sub": "सर्व इंडेक्स फंड आहेत — कमी खर्च, कमी धोका. ₹500/महिन्यापासून SIP सुरू करा.",
-    "t-f1-badge": "#1 नवशिक्यांसाठी सर्वोत्तम",
-    "t-f1-desc": "भारतातील टॉप 50 कंपन्यांचे ट्रॅकिंग. सर्वात कमी खर्च गुणोत्तर.",
-    "t-f2-desc": "भारतातील सर्वात मोठ्या बँकेचा पाठिंबा. सर्वात कमी ट्रॅकिंग एरर.",
-    "t-f3-desc": "मालमत्तेनुसार भारतातील सर्वात मोठ्या इंडेक्स फंडांपैकी एक.",
-    "t-min": "किमान SIP", "t-risk": "धोका", "t-horizon": "कालावधी",
-    "t-f1-risk": "मध्यम", "t-f2-risk": "मध्यम", "t-f3-risk": "मध्यम",
-    "t-tip": "💡 <strong>टिप:</strong> या तीनपैकी कोणताही एक निवडा. सर्व एकाच इंडेक्सला (Nifty 50) ट्रॅक करतात. जास्त विचार करू नका — सुरुवात करणे महत्त्वाचे आहे.",
-    "t-disclaimer": "⚠️ ही केवळ शैक्षणिक माहिती आहे, आर्थिक सल्ला नाही. म्युच्युअल फंड गुंतवणूक बाजार जोखमीच्या अधीन आहे."
-  },
-  bn: {
-    "t-title": "💰 ভারতে বিনিয়োগ শুরু করুন",
-    "t-subtitle": "মাসে ₹500 সঞ্চয় করুন। আপনার ভবিষ্যতের জন্য সম্পদ গড়ুন।",
-    "t-why-title": "শুধু সঞ্চয় নয়, বিনিয়োগ কেন?",
-    "t-w1h": "ব্যাংক সঞ্চয়", "t-w1b": "~3–4% সুদ/বছর। মুদ্রাস্ফীতিকে কদাচিৎ হারায়।",
-    "t-w2h": "মিউচুয়াল ফান্ড SIP", "t-w2b": "10+ বছরে ~10–12% গড়/বছর।",
-    "t-w3h": "10 বছরে ₹500/মাস", "t-w3b": "মিউচুয়াল ফান্ডে ₹1.1 লক্ষ+ বৃদ্ধি পেতে পারে।",
-    "t-w4h": "যেকোনো সময় শুরু করুন", "t-w4b": "ন্যূনতম বয়স নেই। শুধু PAN + আধার দরকার।",
-    "t-docs-title": "প্রয়োজনীয় কাগজপত্র",
-    "t-d1": "PAN কার্ড", "t-d2": "আধার কার্ড", "t-d3": "ব্যাংক অ্যাকাউন্ট",
-    "t-d4": "মোবাইল নম্বর", "t-d5": "ইমেইল ID", "t-d6": "স্বাক্ষর ছবি",
-    "t-steps-title": "Groww অ্যাকাউন্ট কীভাবে খুলবেন (বিনামূল্যে)",
-    "t-s1h": "Groww ডাউনলোড করুন", "t-s1b": "Android/iOS-এ Groww অ্যাপ নামান বা groww.in-এ যান",
-    "t-s2h": "সাইন আপ করুন", "t-s2b": "মোবাইল নম্বর ও ইমেইল দিন। OTP দিয়ে যাচাই করুন।",
-    "t-s3h": "PAN বিবরণ দিন", "t-s3b": "পরিচয় যাচাই করতে PAN নম্বর টাইপ করুন।",
-    "t-s4h": "ব্যক্তিগত তথ্য", "t-s4b": "জন্মতারিখ, লিঙ্গ ও পেশা দিন।",
-    "t-s5h": "ব্যাংক বিবরণ", "t-s5b": "ব্যাংক অ্যাকাউন্ট নম্বর ও IFSC কোড যোগ করুন।",
-    "t-s6h": "স্বাক্ষর আপলোড করুন", "t-s6b": "সাদা কাগজে কালো কালিতে স্বাক্ষর করুন, ছবি তুলুন, আপলোড করুন।",
-    "t-s7h": "আধার দিয়ে e-Sign", "t-s7b": "আধার OTP ব্যবহার করে ফর্মে ডিজিটাল স্বাক্ষর করুন।",
-    "t-s8h": "সম্পন্ন! ✅", "t-s8b": "1–2 কার্যদিবসে অ্যাকাউন্ট সক্রিয় হবে। তারপর SIP শুরু করুন!",
-    "t-cta": "Groww অ্যাকাউন্ট খুলুন →",
-    "t-funds-title": "নতুনদের জন্য টপ ৩ মিউচুয়াল ফান্ড",
-    "t-funds-sub": "সবগুলো ইন্ডেক্স ফান্ড — কম খরচ, কম ঝুঁকি। ₹500/মাস থেকে SIP শুরু করুন।",
-    "t-f1-badge": "#1 নতুনদের জন্য সেরা",
-    "t-f1-desc": "ভারতের শীর্ষ ৫০ কোম্পানি ট্র্যাক করে। সর্বনিম্ন ব্যয় অনুপাত।",
-    "t-f2-desc": "ভারতের বৃহত্তম ব্যাংকের সমর্থন। সর্বনিম্ন ট্র্যাকিং এরর।",
-    "t-f3-desc": "সম্পদে ভারতের অন্যতম বৃহত্তম ইন্ডেক্স ফান্ড।",
-    "t-min": "ন্যূনতম SIP", "t-risk": "ঝুঁকি", "t-horizon": "মেয়াদ",
-    "t-f1-risk": "মধ্যম", "t-f2-risk": "মধ্যম", "t-f3-risk": "মধ্যম",
-    "t-tip": "💡 <strong>টিপ:</strong> এই তিনটির যেকোনো একটি বেছে নিন। সবগুলো একই সূচক (Nifty 50) ট্র্যাক করে। বেশি ভাববেন না — শুরু করাটাই সবচেয়ে গুরুত্বপূর্ণ।",
-    "t-disclaimer": "⚠️ এটি শুধুমাত্র শিক্ষামূলক তথ্য, আর্থিক পরামর্শ নয়। মিউচুয়াল ফান্ড বিনিয়োগ বাজার ঝুঁকির অধীন।"
-  },
-  gu: {
-    "t-title": "💰 ભારતમાં રોકાણ શરૂ કરો",
-    "t-subtitle": "મહિને ₹500 બચાવો. તમારા ભવિષ્ય માટે સંપત્તિ બનાવો.",
-    "t-why-title": "માત્ર બચત નહીં, રોકાણ કેમ?",
-    "t-w1h": "બેન્ક બચત", "t-w1b": "~3–4% વ્યાજ/વર્ષ. ફુગાવાને ભાગ્યે જ હરાવે.",
-    "t-w2h": "મ્યુચ્યુઅલ ફંડ SIP", "t-w2b": "10+ વર્ષોમાં ~10–12% સરેરાશ/વર્ષ.",
-    "t-w3h": "10 વર્ષ ₹500/મહિને", "t-w3b": "મ્યુચ્યુઅલ ફંડમાં ₹1.1 લાખ+ વધી શકે.",
-    "t-w4h": "ક્યારે પણ શરૂ કરો", "t-w4b": "લઘુત્તમ ઉંમર નથી. ફક્ત PAN + આધાર જોઈએ.",
-    "t-docs-title": "જરૂરી દસ્તાવેજો",
-    "t-d1": "PAN કાર્ડ", "t-d2": "આધાર કાર્ડ", "t-d3": "બેન્ક ખાતું",
-    "t-d4": "મોબાઇલ નંબર", "t-d5": "ઇમેઇલ ID", "t-d6": "સહી ફોટો",
-    "t-steps-title": "Groww ખાતું કેવી રીતે ખોલવું (મફત)",
-    "t-s1h": "Groww ડાઉનલોડ કરો", "t-s1b": "Android/iOS પર Groww એપ મેળવો અથવા groww.in પર જાઓ",
-    "t-s2h": "સાઇન અપ કરો", "t-s2b": "મોબાઇલ નંબર અને ઇમેઇલ દાખલ કરો. OTP થી ચકાસો.",
-    "t-s3h": "PAN વિગતો દાખલ કરો", "t-s3b": "ઓળખ ચકાસવા PAN નંબર ટાઇપ કરો.",
-    "t-s4h": "વ્યક્તિગત માહિતી", "t-s4b": "જન્મ તારીખ, જાતિ અને વ્યવસાય દાખલ કરો.",
-    "t-s5h": "બેન્ક વિગતો", "t-s5b": "બેન્ક ખાતા નંબર અને IFSC કોડ ઉમેરો.",
-    "t-s6h": "સહી અપલોડ કરો", "t-s6b": "સફેદ કાગળ પર ઘેરી શાહીથી સહી કરો, ફોટો પાડો, અપલોડ કરો.",
-    "t-s7h": "આધારથી e-Sign", "t-s7b": "આધાર OTP વાપરી ફોર્મ પર ડિજિટલ સહી કરો.",
-    "t-s8h": "થઈ ગયું! ✅", "t-s8b": "1–2 કામકાજના દિવસોમાં ખાતું સક્રિય થશે. પછી SIP શરૂ કરો!",
-    "t-cta": "Groww ખાતું ખોલો →",
-    "t-funds-title": "નવા રોકાણકારો માટે ટોચના 3 મ્યુચ્યુઅલ ફંડ",
-    "t-funds-sub": "બધા ઇન્ડેક્સ ફંડ છે — ઓછો ખર્ચ, ઓછું જોખમ. ₹500/મહિનેથી SIP શરૂ કરો.",
-    "t-f1-badge": "#1 નવા રોકાણકારો માટે શ્રેષ્ઠ",
-    "t-f1-desc": "ભારતની ટોચની 50 કંપનીઓ ટ્રૅક કરે છે. સૌથી ઓછો ખર્ચ ગુણોત્તર.",
-    "t-f2-desc": "ભારતની સૌથી મોટી બેન્કનો ટેકો. સૌથી ઓછી ટ્રૅકિંગ ભૂલ.",
-    "t-f3-desc": "અસ્કામત અનુસાર ભારતના સૌથી મોટા ઇન્ડેક્સ ફંડોમાંનું એક.",
-    "t-min": "ન્યૂનતમ SIP", "t-risk": "જોખમ", "t-horizon": "સમયગાળો",
-    "t-f1-risk": "મધ્યમ", "t-f2-risk": "મધ્યમ", "t-f3-risk": "મધ્યમ",
-    "t-tip": "💡 <strong>ટિપ:</strong> આ ત્રણમાંથી કોઈ એક પસંદ કરો. બધા એ જ ઇન્ડેક્સ (Nifty 50) ટ્રૅક કરે છે. વધારે વિચારો ના — શરૂ કરવું વધારે જરૂરી છે.",
-    "t-disclaimer": "⚠️ આ માત્ર શૈક્ષણિક માહિતી છે, નાણાકીય સલાહ નથી. મ્યુચ્યુઅલ ફંડ રોકાણ બજાર જોખમને આધીન છે."
-  },
-  pa: {
-    "t-title": "💰 ਭਾਰਤ ਵਿੱਚ ਨਿਵੇਸ਼ ਸ਼ੁਰੂ ਕਰੋ",
-    "t-subtitle": "ਮਹੀਨੇ ₹500 ਬਚਾਓ। ਆਪਣੇ ਭਵਿੱਖ ਲਈ ਦੌਲਤ ਬਣਾਓ।",
-    "t-why-title": "ਸਿਰਫ਼ ਬੱਚਤ ਨਹੀਂ, ਨਿਵੇਸ਼ ਕਿਉਂ?",
-    "t-w1h": "ਬੈਂਕ ਬੱਚਤ", "t-w1b": "~3–4% ਵਿਆਜ/ਸਾਲ। ਮਹਿੰਗਾਈ ਨੂੰ ਮੁਸ਼ਕਿਲ ਨਾਲ ਹਰਾਉਂਦੀ ਹੈ।",
-    "t-w2h": "ਮਿਊਚੁਅਲ ਫੰਡ SIP", "t-w2b": "10+ ਸਾਲਾਂ ਵਿੱਚ ~10–12% ਔਸਤ/ਸਾਲ।",
-    "t-w3h": "10 ਸਾਲ ₹500/ਮਹੀਨਾ", "t-w3b": "ਮਿਊਚੁਅਲ ਫੰਡ ਵਿੱਚ ₹1.1 ਲੱਖ+ ਵਧ ਸਕਦਾ ਹੈ।",
-    "t-w4h": "ਕਦੇ ਵੀ ਸ਼ੁਰੂ ਕਰੋ", "t-w4b": "ਕੋਈ ਘੱਟੋ-ਘੱਟ ਉਮਰ ਨਹੀਂ। ਸਿਰਫ਼ PAN + ਆਧਾਰ ਚਾਹੀਦਾ।",
-    "t-docs-title": "ਲੋੜੀਂਦੇ ਦਸਤਾਵੇਜ਼",
-    "t-d1": "PAN ਕਾਰਡ", "t-d2": "ਆਧਾਰ ਕਾਰਡ", "t-d3": "ਬੈਂਕ ਖਾਤਾ",
-    "t-d4": "ਮੋਬਾਈਲ ਨੰਬਰ", "t-d5": "ਈਮੇਲ ID", "t-d6": "ਦਸਤਖਤ ਫੋਟੋ",
-    "t-steps-title": "Groww ਖਾਤਾ ਕਿਵੇਂ ਖੋਲ੍ਹੀਏ (ਮੁਫ਼ਤ)",
-    "t-s1h": "Groww ਡਾਊਨਲੋਡ ਕਰੋ", "t-s1b": "Android/iOS 'ਤੇ Groww ਐਪ ਲਓ ਜਾਂ groww.in 'ਤੇ ਜਾਓ",
-    "t-s2h": "ਸਾਈਨ ਅੱਪ ਕਰੋ", "t-s2b": "ਮੋਬਾਈਲ ਨੰਬਰ ਅਤੇ ਈਮੇਲ ਦਾਖਲ ਕਰੋ। OTP ਨਾਲ ਤਸਦੀਕ ਕਰੋ।",
-    "t-s3h": "PAN ਵੇਰਵੇ ਦਾਖਲ ਕਰੋ", "t-s3b": "ਪਛਾਣ ਤਸਦੀਕ ਕਰਨ ਲਈ PAN ਨੰਬਰ ਟਾਈਪ ਕਰੋ।",
-    "t-s4h": "ਨਿੱਜੀ ਜਾਣਕਾਰੀ", "t-s4b": "ਜਨਮ ਮਿਤੀ, ਲਿੰਗ ਅਤੇ ਪੇਸ਼ਾ ਦਾਖਲ ਕਰੋ।",
-    "t-s5h": "ਬੈਂਕ ਵੇਰਵੇ", "t-s5b": "ਬੈਂਕ ਖਾਤਾ ਨੰਬਰ ਅਤੇ IFSC ਕੋਡ ਜੋੜੋ।",
-    "t-s6h": "ਦਸਤਖਤ ਅਪਲੋਡ ਕਰੋ", "t-s6b": "ਚਿੱਟੇ ਕਾਗਜ਼ 'ਤੇ ਗੂੜ੍ਹੀ ਸਿਆਹੀ ਨਾਲ ਦਸਤਖਤ ਕਰੋ, ਫੋਟੋ ਲਓ, ਅਪਲੋਡ ਕਰੋ।",
-    "t-s7h": "ਆਧਾਰ ਨਾਲ e-Sign", "t-s7b": "ਆਧਾਰ OTP ਵਰਤ ਕੇ ਫਾਰਮ 'ਤੇ ਡਿਜੀਟਲ ਦਸਤਖਤ ਕਰੋ।",
-    "t-s8h": "ਹੋ ਗਿਆ! ✅", "t-s8b": "1–2 ਕੰਮਕਾਜੀ ਦਿਨਾਂ ਵਿੱਚ ਖਾਤਾ ਸਰਗਰਮ ਹੋਵੇਗਾ। ਫਿਰ SIP ਸ਼ੁਰੂ ਕਰੋ!",
-    "t-cta": "Groww ਖਾਤਾ ਖੋਲ੍ਹੋ →",
-    "t-funds-title": "ਸ਼ੁਰੂਆਤੀ ਨਿਵੇਸ਼ਕਾਂ ਲਈ ਟੌਪ 3 ਮਿਊਚੁਅਲ ਫੰਡ",
-    "t-funds-sub": "ਸਾਰੇ ਇੰਡੈਕਸ ਫੰਡ ਹਨ — ਘੱਟ ਖਰਚ, ਘੱਟ ਜੋਖਮ। ₹500/ਮਹੀਨੇ ਤੋਂ SIP ਸ਼ੁਰੂ ਕਰੋ।",
-    "t-f1-badge": "#1 ਸ਼ੁਰੂਆਤੀਆਂ ਲਈ ਸਭ ਤੋਂ ਵਧੀਆ",
-    "t-f1-desc": "ਭਾਰਤ ਦੀਆਂ ਸਿਖਰਲੀਆਂ 50 ਕੰਪਨੀਆਂ ਨੂੰ ਟ੍ਰੈਕ ਕਰਦਾ ਹੈ। ਸਭ ਤੋਂ ਘੱਟ ਖਰਚ ਅਨੁਪਾਤ।",
-    "t-f2-desc": "ਭਾਰਤ ਦੇ ਸਭ ਤੋਂ ਵੱਡੇ ਬੈਂਕ ਦਾ ਸਮਰਥਨ। ਸਭ ਤੋਂ ਘੱਟ ਟ੍ਰੈਕਿੰਗ ਗਲਤੀ।",
-    "t-f3-desc": "ਸੰਪਤੀਆਂ ਦੇ ਹਿਸਾਬ ਨਾਲ ਭਾਰਤ ਦੇ ਸਭ ਤੋਂ ਵੱਡੇ ਇੰਡੈਕਸ ਫੰਡਾਂ ਵਿੱਚੋਂ ਇੱਕ।",
-    "t-min": "ਘੱਟੋ-ਘੱਟ SIP", "t-risk": "ਜੋਖਮ", "t-horizon": "ਸਮਾਂ",
-    "t-f1-risk": "ਮੱਧਮ", "t-f2-risk": "ਮੱਧਮ", "t-f3-risk": "ਮੱਧਮ",
-    "t-tip": "💡 <strong>ਸੁਝਾਅ:</strong> ਇਨ੍ਹਾਂ ਤਿੰਨਾਂ ਵਿੱਚੋਂ ਕੋਈ ਇੱਕ ਚੁਣੋ। ਸਾਰੇ ਇੱਕੋ ਇੰਡੈਕਸ (Nifty 50) ਟ੍ਰੈਕ ਕਰਦੇ ਹਨ। ਜ਼ਿਆਦਾ ਨਾ ਸੋਚੋ — ਸ਼ੁਰੂ ਕਰਨਾ ਜ਼ਰੂਰੀ ਹੈ।",
-    "t-disclaimer": "⚠️ ਇਹ ਸਿਰਫ਼ ਵਿਦਿਅਕ ਜਾਣਕਾਰੀ ਹੈ, ਵਿੱਤੀ ਸਲਾਹ ਨਹੀਂ। ਮਿਊਚੁਅਲ ਫੰਡ ਨਿਵੇਸ਼ ਬਾਜ਼ਾਰ ਜੋਖਮ ਦੇ ਅਧੀਨ ਹੈ।"
-  }
+// ════════════════════════════════════════════
+// TRANSLATIONS
+// ════════════════════════════════════════════
+const T={
+en:{
+  "t-title":"Invest Smart India","t-subtitle":"Save 500 rupees per month. Build wealth for your future.",
+  "t-tab1":"Account Setup","t-tab2":"Top Funds","t-tab3":"Live Market",
+  "tts-label":"Read Aloud","cb-title":"Invest Helper","cb-online":"● Online · Ask in any language",
+  "t-why-title":"Why invest instead of just saving?",
+  "t-w1h":"Bank savings","t-w1b":"About 3 to 4 percent interest per year. Barely beats inflation.",
+  "t-w2h":"Mutual Fund SIP","t-w2b":"About 10 to 12 percent average per year over 10 or more years.",
+  "t-w3h":"500 rupees for 10 years","t-w3b":"Could grow to over 1 lakh rupees in a mutual fund.",
+  "t-w4h":"Start anytime","t-w4b":"No minimum age. Just PAN card and Aadhaar card needed.",
+  "t-docs-title":"Documents you need",
+  "t-d1":"PAN Card","t-d2":"Aadhaar Card","t-d3":"Bank Account","t-d4":"Mobile Number","t-d5":"Email ID","t-d6":"Signature photo",
+  "t-steps-title":"How to open your Groww account — Free",
+  "t-s1h":"Download Groww","t-s1b":"Get the Groww app on Android or iOS, or go to groww.in",
+  "t-s2h":"Sign up","t-s2b":"Enter your mobile number and email. Verify with OTP.",
+  "t-s3h":"Enter PAN details","t-s3b":"Type your PAN number to verify your identity.",
+  "t-s4h":"Personal info","t-s4b":"Enter your date of birth, gender, and occupation.",
+  "t-s5h":"Bank details","t-s5b":"Add your bank account number and IFSC code.",
+  "t-s6h":"Upload signature","t-s6b":"Sign on white paper with dark ink, take a photo, upload it.",
+  "t-s7h":"Sign with Aadhaar","t-s7b":"Sign the form digitally using your Aadhaar OTP.",
+  "t-s8h":"Done","t-s8b":"Account activates in 1 to 2 working days. Then start your SIP.",
+  "t-cta":"Open Groww Account",
+  "t-disc1":"Educational information only, not financial advice. Mutual fund investments are subject to market risk.",
+  "t-funds-title":"Best 3 Mutual Funds for Beginners",
+  "t-funds-sub":"Hand-picked for low cost, low risk, and consistent long-term growth. Live NAV and returns updated daily from AMFI.",
+  "t-loading":"Loading fund data…",
+  "t-tip":"<strong>Tip:</strong> All three track the same Nifty 50 index. Pick any one and set up a monthly SIP. The habit matters more than the perfect fund.",
+  "t-disc2":"Live NAV data from AMFI via mfapi.in. Past returns do not guarantee future results. Not financial advice.",
+  "t-live-lbl":"LIVE DATA","t-live-title":"Today's Top 3 Performers",
+  "t-live-sub":"Ranked by best 1-year return from our beginner-safe fund pool. Refreshes each time you open this tab.",
+  "t-search-lbl":"SEARCH ANY FUND","t-search-btn":"Search","t-ranked-lbl":"TODAY'S RANKED TOP 3",
+  "t-live-loading":"Loading today's best funds…",
+  "t-disc3":"Ranked by 1-year return. NAV from AMFI via mfapi.in. Not financial advice.",
+  "lbl-1y":"1Y Return","lbl-1m":"1M Return","lbl-nav":"NAV","lbl-sip":"Min SIP","lbl-risk":"Risk","lbl-mod":"Moderate",
+  "lbl-err":"Could not load live data. Showing recommended funds.",
+  "lbl-nores":"No funds found. Try a different name.",
+  "lbl-srch":"Searching…","lbl-groww":"Open in Groww",
+  "lbl-b1":"TOP PICK","lbl-b2":"#2 PICK","lbl-b3":"#3 PICK",
+  "lbl-navdate":"NAV as of","lbl-click":"Click to load returns"
+},
+hi:{
+  "t-title":"Invest Smart India","t-subtitle":"हर महीने 500 रुपये बचाएं। भविष्य के लिए संपत्ति बनाएं।",
+  "t-tab1":"खाता खोलें","t-tab2":"टॉप फंड","t-tab3":"लाइव मार्केट",
+  "tts-label":"जोर से पढ़ें","cb-title":"निवेश सहायक","cb-online":"● ऑनलाइन · किसी भी भाषा में पूछें",
+  "t-why-title":"सिर्फ बचत की बजाय निवेश क्यों करें?",
+  "t-w1h":"बैंक बचत","t-w1b":"लगभग 3 से 4 प्रतिशत ब्याज प्रति वर्ष। मुद्रास्फीति से मुश्किल से आगे।",
+  "t-w2h":"म्यूचुअल फंड SIP","t-w2b":"10 या अधिक वर्षों में औसतन 10 से 12 प्रतिशत प्रति वर्ष।",
+  "t-w3h":"10 साल में 500 रुपये/माह","t-w3b":"म्यूचुअल फंड में 1 लाख रुपये से अधिक हो सकता है।",
+  "t-w4h":"कभी भी शुरू करें","t-w4b":"कोई न्यूनतम उम्र नहीं। बस PAN और आधार चाहिए।",
+  "t-docs-title":"जरूरी दस्तावेज़",
+  "t-d1":"PAN कार्ड","t-d2":"आधार कार्ड","t-d3":"बैंक खाता","t-d4":"मोबाइल नंबर","t-d5":"ईमेल आईडी","t-d6":"हस्ताक्षर फोटो",
+  "t-steps-title":"Groww खाता कैसे खोलें — मुफ्त",
+  "t-s1h":"Groww डाउनलोड करें","t-s1b":"Android या iOS पर Groww ऐप या groww.in पर जाएं",
+  "t-s2h":"साइन अप करें","t-s2b":"मोबाइल नंबर और ईमेल डालें। OTP से वेरिफाई करें।",
+  "t-s3h":"PAN विवरण दर्ज करें","t-s3b":"अपनी पहचान सत्यापित करने के लिए PAN नंबर टाइप करें।",
+  "t-s4h":"व्यक्तिगत जानकारी","t-s4b":"जन्मतिथि, लिंग और पेशा दर्ज करें।",
+  "t-s5h":"बैंक विवरण","t-s5b":"बैंक खाता नंबर और IFSC कोड जोड़ें।",
+  "t-s6h":"हस्ताक्षर अपलोड करें","t-s6b":"सफेद कागज पर हस्ताक्षर करें, फोटो लें, अपलोड करें।",
+  "t-s7h":"आधार से साइन करें","t-s7b":"आधार OTP का उपयोग करके डिजिटल हस्ताक्षर करें।",
+  "t-s8h":"हो गया","t-s8b":"1 से 2 कार्य दिवसों में खाता सक्रिय। फिर SIP शुरू करें।",
+  "t-cta":"Groww खाता खोलें",
+  "t-disc1":"यह केवल शैक्षिक जानकारी है, वित्तीय सलाह नहीं।",
+  "t-funds-title":"शुरुआती लोगों के लिए सर्वश्रेष्ठ 3 म्यूचुअल फंड",
+  "t-funds-sub":"कम लागत, कम जोखिम और दीर्घकालिक विकास के लिए चुने गए। AMFI से रोज अपडेट।",
+  "t-loading":"फंड डेटा लोड हो रहा है…",
+  "t-tip":"<strong>सुझाव:</strong> तीनों एक ही Nifty 50 इंडेक्स ट्रैक करते हैं। कोई एक चुनें और मासिक SIP शुरू करें।",
+  "t-disc2":"AMFI से लाइव NAV डेटा। पिछला प्रदर्शन भविष्य की गारंटी नहीं।",
+  "t-live-lbl":"लाइव डेटा","t-live-title":"आज के टॉप 3 फंड",
+  "t-live-sub":"1 साल के रिटर्न के आधार पर रैंक किया गया। हर बार टैब खोलने पर अपडेट।",
+  "t-search-lbl":"कोई भी फंड खोजें","t-search-btn":"खोजें","t-ranked-lbl":"आज का रैंक",
+  "t-live-loading":"आज के बेस्ट फंड लोड हो रहे हैं…",
+  "t-disc3":"1 साल के रिटर्न के आधार पर रैंक। AMFI से NAV डेटा। वित्तीय सलाह नहीं।",
+  "lbl-1y":"1 साल रिटर्न","lbl-1m":"1 माह रिटर्न","lbl-nav":"NAV","lbl-sip":"न्यूनतम SIP","lbl-risk":"जोखिम","lbl-mod":"मध्यम",
+  "lbl-err":"लाइव डेटा नहीं मिला। सुझाए गए फंड दिखाए जा रहे हैं।",
+  "lbl-nores":"कोई फंड नहीं मिला। दूसरा नाम आज़माएं।",
+  "lbl-srch":"खोज रहे हैं…","lbl-groww":"Groww पर खोलें",
+  "lbl-b1":"टॉप पिक","lbl-b2":"#2 पिक","lbl-b3":"#3 पिक",
+  "lbl-navdate":"NAV तारीख","lbl-click":"रिटर्न देखने के लिए क्लिक करें"
+},
+ta:{
+  "t-title":"Invest Smart India","t-subtitle":"மாதம் 500 ரூபாய் சேமியுங்கள். எதிர்காலத்திற்காக செல்வம் உருவாக்குங்கள்.",
+  "t-tab1":"கணக்கு திற","t-tab2":"சிறந்த ஃபண்டுகள்","t-tab3":"நேரடி சந்தை",
+  "tts-label":"சத்தமாக படி","cb-title":"முதலீட்டு உதவியாளர்","cb-online":"● ஆன்லைன் · எந்த மொழியிலும்",
+  "t-why-title":"சேமிப்பை விட முதலீடு ஏன்?",
+  "t-w1h":"வங்கி சேமிப்பு","t-w1b":"ஆண்டுக்கு 3-4%. பணவீக்கத்தை கடக்காது.",
+  "t-w2h":"மியூச்சுவல் ஃபண்ட் SIP","t-w2b":"10+ ஆண்டுகளில் சராசரியாக 10-12% ஆண்டுக்கு.",
+  "t-w3h":"10 ஆண்டுகளில் மாதம் 500 ரூபாய்","t-w3b":"1 லட்சம் ரூபாய்க்கும் அதிகமாக வளரலாம்.",
+  "t-w4h":"எப்போதும் தொடங்கலாம்","t-w4b":"PAN மற்றும் ஆதார் மட்டுமே தேவை.",
+  "t-docs-title":"தேவையான ஆவணங்கள்",
+  "t-d1":"PAN கார்டு","t-d2":"ஆதார் கார்டு","t-d3":"வங்கி கணக்கு","t-d4":"மொபைல் எண்","t-d5":"மின்னஞ்சல்","t-d6":"கையொப்ப படம்",
+  "t-steps-title":"Groww கணக்கை எவ்வாறு திறப்பது — இலவசம்",
+  "t-s1h":"Groww பதிவிறக்கவும்","t-s1b":"Android/iOS அல்லது groww.in",
+  "t-s2h":"பதிவு செய்யுங்கள்","t-s2b":"மொபைல் மற்றும் மின்னஞ்சல். OTP உடன் சரிபார்க்கவும்.",
+  "t-s3h":"PAN விவரங்கள்","t-s3b":"PAN எண்ணை தட்டச்சு செய்யுங்கள்.",
+  "t-s4h":"தனிப்பட்ட தகவல்","t-s4b":"பிறந்த தேதி, பாலினம், தொழில்.",
+  "t-s5h":"வங்கி விவரங்கள்","t-s5b":"கணக்கு எண் மற்றும் IFSC.",
+  "t-s6h":"கையொப்பம் பதிவேற்றவும்","t-s6b":"வெள்ளை காகிதத்தில் கையொப்பமிட்டு படம் எடுக்கவும்.",
+  "t-s7h":"ஆதார் மூலம் கையொப்பமிடுங்கள்","t-s7b":"ஆதார் OTP மூலம் டிஜிட்டல் கையொப்பமிடுங்கள்.",
+  "t-s8h":"முடிந்தது","t-s8b":"1-2 நாட்களில் கணக்கு செயல்படும். SIP தொடங்குங்கள்.",
+  "t-cta":"Groww கணக்கு திறக்கவும்",
+  "t-disc1":"கல்வி தகவல் மட்டுமே, நிதி ஆலோசனை அல்ல.",
+  "t-funds-title":"தொடக்கக்காரர்களுக்கான சிறந்த 3 மியூச்சுவல் ஃபண்டுகள்",
+  "t-funds-sub":"குறைந்த செலவு, குறைந்த ஆபத்து. AMFI-யிடமிருந்து தினமும் புதுப்பிக்கப்படும்.",
+  "t-loading":"ஃபண்ட் தரவு ஏற்றப்படுகிறது…",
+  "t-tip":"<strong>குறிப்பு:</strong> மூன்றும் Nifty 50 இண்டெக்ஸை கண்காணிக்கின்றன. எதுவேனும் ஒன்றை தேர்ந்தெடுத்து SIP தொடங்குங்கள்.",
+  "t-disc2":"AMFI-யிடமிருந்து NAV தரவு. கடந்தகால வருமானம் எதிர்காலத்தை உத்தரவாதப்படுத்தாது.",
+  "t-live-lbl":"நேரடி","t-live-title":"இன்றைய டாப் 3",
+  "t-live-sub":"1 ஆண்டு வருமானத்தின் அடிப்படையில் தரவரிசை.",
+  "t-search-lbl":"எந்த ஃபண்டும் தேடுங்கள்","t-search-btn":"தேடு","t-ranked-lbl":"இன்றைய தரவரிசை",
+  "t-live-loading":"இன்றைய சிறந்த ஃபண்டுகள் ஏற்றப்படுகின்றன…",
+  "t-disc3":"1 ஆண்டு வருமானத்தின் அடிப படையில் தரவரிசை. நிதி ஆலோசனை அல்ல.",
+  "lbl-1y":"1 ஆண்டு","lbl-1m":"1 மாதம்","lbl-nav":"NAV","lbl-sip":"குறைந்தபட்ச SIP","lbl-risk":"ஆபத்து","lbl-mod":"மிதமான",
+  "lbl-err":"நேரடி தரவு கிடைக்கவில்லை.","lbl-nores":"ஃபண்டு கிடைக்கவில்லை.",
+  "lbl-srch":"தேடுகிறோம்…","lbl-groww":"Groww இல் திற",
+  "lbl-b1":"சிறந்தது","lbl-b2":"#2","lbl-b3":"#3",
+  "lbl-navdate":"NAV தேதி","lbl-click":"கிளிக் செய்யுங்கள்"
+},
+te:{
+  "t-title":"Invest Smart India","t-subtitle":"నెలకు 500 రూపాయలు ఆదా చేయండి.",
+  "t-tab1":"ఖాతా తెరవండి","t-tab2":"టాప్ ఫండ్లు","t-tab3":"లైవ్ మార్కెట్",
+  "tts-label":"పైకి చదవండి","cb-title":"పెట్టుబడి సహాయకుడు","cb-online":"● ఆన్‌లైన్ · ఏ భాషలోనైనా",
+  "t-why-title":"కేవలం పొదుపు కాదు, పెట్టుబడి ఎందుకు?",
+  "t-w1h":"బ్యాంక్ పొదుపు","t-w1b":"సంవత్సరానికి 3-4%. ద్రవ్యోల్బణాన్ని అధిగమించదు.",
+  "t-w2h":"మ్యూచువల్ ఫండ్ SIP","t-w2b":"10+ సంవత్సరాలలో సగటున 10-12%.",
+  "t-w3h":"10 సంవత్సరాలు 500 రూపాయలు","t-w3b":"1 లక్ష రూపాయలకు పైగా వృద్ధి చెందవచ్చు.",
+  "t-w4h":"ఎప్పుడైనా ప్రారంభించండి","t-w4b":"PAN మరియు ఆధార్ మాత్రమే అవసరం.",
+  "t-docs-title":"మీకు అవసరమైన పత్రాలు",
+  "t-d1":"PAN కార్డు","t-d2":"ఆధార్ కార్డు","t-d3":"బ్యాంక్ ఖాతా","t-d4":"మొబైల్ నంబర్","t-d5":"ఇమెయిల్","t-d6":"సంతకం ఫోటో",
+  "t-steps-title":"Groww ఖాతా ఎలా తెరవాలి — ఉచితం",
+  "t-s1h":"Groww డౌన్‌లోడ్","t-s1b":"Android/iOS లో Groww యాప్ లేదా groww.in",
+  "t-s2h":"సైన్ అప్","t-s2b":"మొబైల్ మరియు ఇమెయిల్. OTP తో వెరిఫై చేయండి.",
+  "t-s3h":"PAN వివరాలు","t-s3b":"PAN నంబర్ టైప్ చేయండి.",
+  "t-s4h":"వ్యక్తిగత సమాచారం","t-s4b":"జన్మతేదీ, లింగం, వృత్తి.",
+  "t-s5h":"బ్యాంక్ వివరాలు","t-s5b":"బ్యాంక్ ఖాతా నంబర్ మరియు IFSC కోడ్.",
+  "t-s6h":"సంతకం అప్‌లోడ్","t-s6b":"తెల్ల కాగితంపై సంతకం చేసి ఫోటో తీసి అప్‌లోడ్ చేయండి.",
+  "t-s7h":"ఆధార్‌తో సైన్","t-s7b":"ఆధార్ OTP ఉపయోగించి డిజిటల్ సంతకం చేయండి.",
+  "t-s8h":"పూర్తయింది","t-s8b":"1-2 పని దినాలలో ఖాతా యాక్టివేట్. SIP ప్రారంభించండి.",
+  "t-cta":"Groww ఖాతా తెరవండి",
+  "t-disc1":"విద్యాసంబంధ సమాచారం మాత్రమే, ఆర్థిక సలహా కాదు.",
+  "t-funds-title":"మొదటిసారి పెట్టుబడిదారులకు టాప్ 3 మ్యూచువల్ ఫండ్లు",
+  "t-funds-sub":"తక్కువ ఖర్చు, తక్కువ రిస్క్. AMFI నుండి రోజూ నవీకరించబడుతుంది.",
+  "t-loading":"ఫండ్ డేటా లోడ్ అవుతుంది…",
+  "t-tip":"<strong>చిట్కా:</strong> మూడూ Nifty 50 ని ట్రాక్ చేస్తాయి. ఏదైనా ఒకటి ఎంచుకుని SIP ప్రారంభించండి.",
+  "t-disc2":"AMFI నుండి లైవ్ NAV డేటా. గత రాబడులు భవిష్యత్తును హామీ ఇవ్వవు.",
+  "t-live-lbl":"లైవ్","t-live-title":"ఈరోజు టాప్ 3",
+  "t-live-sub":"1 సంవత్సర రాబడి ఆధారంగా ర్యాంక్.",
+  "t-search-lbl":"ఏదైనా ఫండ్ వెతకండి","t-search-btn":"వెతకండి","t-ranked-lbl":"ఈరోజు ర్యాంక్",
+  "t-live-loading":"ఈరోజు అత్యుత్తమ ఫండ్లు లోడ్ అవుతున్నాయి…",
+  "t-disc3":"1 సంవత్సర రాబడి ఆధారంగా ర్యాంక్. ఆర్థిక సలహా కాదు.",
+  "lbl-1y":"1 సంవత్సరం","lbl-1m":"1 నెల","lbl-nav":"NAV","lbl-sip":"కనీస SIP","lbl-risk":"రిస్క్","lbl-mod":"మధ్యస్థం",
+  "lbl-err":"లైవ్ డేటా లభించలేదు.","lbl-nores":"ఫండ్ కనుగొనబడలేదు.",
+  "lbl-srch":"వెతుకుతున్నాం…","lbl-groww":"Groww లో తెరవండి",
+  "lbl-b1":"టాప్ పిక్","lbl-b2":"#2 పిక్","lbl-b3":"#3 పిక్",
+  "lbl-navdate":"NAV తేదీ","lbl-click":"రిటర్న్స్ లోడ్ చేయడానికి క్లిక్ చేయండి"
+},
+kn:{
+  "t-title":"Invest Smart India","t-subtitle":"ತಿಂಗಳಿಗೆ 500 ರೂಪಾಯಿ ಉಳಿಸಿ.",
+  "t-tab1":"ಖಾತೆ ತೆರೆಯಿರಿ","t-tab2":"ಟಾಪ್ ಫಂಡ್","t-tab3":"ಲೈವ್ ಮಾರ್ಕೆಟ್",
+  "tts-label":"ಜೋರಾಗಿ ಓದಿ","cb-title":"ಹೂಡಿಕೆ ಸಹಾಯಕ","cb-online":"● ಆನ್‌ಲೈನ್ · ಯಾವ ಭಾಷೆಯಲ್ಲಾದರೂ",
+  "t-why-title":"ಕೇವಲ ಉಳಿತಾಯ ಬದಲು ಹೂಡಿಕೆ ಏಕೆ?",
+  "t-w1h":"ಬ್ಯಾಂಕ್ ಉಳಿತಾಯ","t-w1b":"ವರ್ಷಕ್ಕೆ 3-4%. ಹಣದುಬ್ಬರವನ್ನು ಮೀರಲ್ಲ.",
+  "t-w2h":"ಮ್ಯೂಚುವಲ್ ಫಂಡ್ SIP","t-w2b":"10+ ವರ್ಷಗಳಲ್ಲಿ ಸರಾಸರಿ 10-12%.",
+  "t-w3h":"10 ವರ್ಷ 500 ರೂಪಾಯಿ","t-w3b":"1 ಲಕ್ಷ ರೂಪಾಯಿಗಿಂತ ಹೆಚ್ಚು ಬೆಳೆಯಬಹುದು.",
+  "t-w4h":"ಯಾವಾಗ ಬೇಕಾದರೂ","t-w4b":"PAN ಮತ್ತು ಆಧಾರ್ ಮಾತ್ರ ಬೇಕು.",
+  "t-docs-title":"ನಿಮಗೆ ಬೇಕಾದ ದಾಖಲೆಗಳು",
+  "t-d1":"PAN ಕಾರ್ಡ್","t-d2":"ಆಧಾರ್ ಕಾರ್ಡ್","t-d3":"ಬ್ಯಾಂಕ್ ಖಾತೆ","t-d4":"ಮೊಬೈಲ್","t-d5":"ಇಮೇಲ್","t-d6":"ಸಹಿ ಫೋಟೋ",
+  "t-steps-title":"Groww ಖಾತೆ ಹೇಗೆ ತೆರೆಯುವುದು — ಉಚಿತ",
+  "t-s1h":"Groww ಡೌನ್‌ಲೋಡ್","t-s1b":"Android/iOS ಅಥವಾ groww.in",
+  "t-s2h":"ಸೈನ್ ಅಪ್","t-s2b":"ಮೊಬೈಲ್ ಮತ್ತು ಇಮೇಲ್. OTP ದೃಢೀಕರಿಸಿ.",
+  "t-s3h":"PAN ವಿವರ","t-s3b":"PAN ನಂಬರ್ ಟೈಪ್ ಮಾಡಿ.",
+  "t-s4h":"ವೈಯಕ್ತಿಕ ಮಾಹಿತಿ","t-s4b":"ಹುಟ್ಟಿದ ದಿನಾಂಕ, ಲಿಂಗ, ವೃತ್ತಿ.",
+  "t-s5h":"ಬ್ಯಾಂಕ್ ವಿವರ","t-s5b":"ಖಾತೆ ಸಂಖ್ಯೆ ಮತ್ತು IFSC.",
+  "t-s6h":"ಸಹಿ ಅಪ್‌ಲೋಡ್","t-s6b":"ಬಿಳಿ ಕಾಗದದ ಮೇಲೆ ಸಹಿ ಮಾಡಿ ಫೋಟೋ ತೆಗೆದು ಅಪ್‌ಲೋಡ್.",
+  "t-s7h":"ಆಧಾರ್ ಸಹಿ","t-s7b":"ಆಧಾರ್ OTP ಬಳಸಿ ಡಿಜಿಟಲ್ ಸಹಿ ಮಾಡಿ.",
+  "t-s8h":"ಮುಗಿಯಿತು","t-s8b":"1-2 ದಿನಗಳಲ್ಲಿ ಖಾತೆ ಸಕ್ರಿಯ. SIP ಪ್ರಾರಂಭಿಸಿ.",
+  "t-cta":"Groww ಖಾತೆ ತೆರೆಯಿರಿ",
+  "t-disc1":"ಶೈಕ್ಷಣಿಕ ಮಾಹಿತಿ ಮಾತ್ರ, ಆರ್ಥಿಕ ಸಲಹೆ ಅಲ್ಲ.",
+  "t-funds-title":"ಮೊದಲ ಹೂಡಿಕೆದಾರರಿಗೆ ಟಾಪ್ 3 ಮ್ಯೂಚುವಲ್ ಫಂಡ್",
+  "t-funds-sub":"ಕಡಿಮೆ ವೆಚ್ಚ, ಕಡಿಮೆ ಅಪಾಯ. AMFI ನಿಂದ ಪ್ರತಿದಿನ ನವೀಕರಿಸಲಾಗುತ್ತದೆ.",
+  "t-loading":"ಫಂಡ್ ಡೇಟಾ ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+  "t-tip":"<strong>ಸಲಹೆ:</strong> ಮೂರೂ Nifty 50 ಟ್ರ್ಯಾಕ್ ಮಾಡುತ್ತವೆ. ಒಂದು ಆರಿಸಿ SIP ಪ್ರಾರಂಭಿಸಿ.",
+  "t-disc2":"AMFI ನಿಂದ NAV ಡೇಟಾ. ಹಿಂದಿನ ರಿಟರ್ನ್ ಭವಿಷ್ಯತ್ತನ್ನು ಖಾತರಿ ನೀಡಲ್ಲ.",
+  "t-live-lbl":"ಲೈವ್","t-live-title":"ಇಂದಿನ ಟಾಪ್ 3",
+  "t-live-sub":"1 ವರ್ಷದ ರಿಟರ್ನ್ ಆಧಾರದಲ್ಲಿ ರ್ಯಾಂಕ್.",
+  "t-search-lbl":"ಯಾವ ಫಂಡ್ ಬೇಕಾದರೂ ಹುಡುಕಿ","t-search-btn":"ಹುಡುಕಿ","t-ranked-lbl":"ಇಂದಿನ ರ್ಯಾಂಕ್",
+  "t-live-loading":"ಇಂದಿನ ಅತ್ಯುತ್ತಮ ಫಂಡ್ ಲೋಡ್ ಆಗುತ್ತಿದೆ…",
+  "t-disc3":"1 ವರ್ಷದ ರಿಟರ್ನ್ ಆಧಾರ. ಆರ್ಥಿಕ ಸಲಹೆ ಅಲ್ಲ.",
+  "lbl-1y":"1 ವರ್ಷ","lbl-1m":"1 ತಿಂಗಳು","lbl-nav":"NAV","lbl-sip":"ಕನಿಷ್ಠ SIP","lbl-risk":"ಅಪಾಯ","lbl-mod":"ಮಧ್ಯಮ",
+  "lbl-err":"ಲೈವ್ ಡೇಟಾ ಲಭ್ಯವಿಲ್ಲ.","lbl-nores":"ಫಂಡ್ ಕಂಡುಬಂದಿಲ್ಲ.",
+  "lbl-srch":"ಹುಡುಕುತ್ತಿದ್ದೇವೆ…","lbl-groww":"Groww ನಲ್ಲಿ ತೆರೆಯಿರಿ",
+  "lbl-b1":"ಟಾಪ್ ಪಿಕ್","lbl-b2":"#2 ಪಿಕ್","lbl-b3":"#3 ಪಿಕ್",
+  "lbl-navdate":"NAV ದಿನಾಂಕ","lbl-click":"ರಿಟರ್ನ್ ನೋಡಲು ಕ್ಲಿಕ್ ಮಾಡಿ"
+},
+bn:{
+  "t-title":"Invest Smart India","t-subtitle":"মাসে 500 টাকা সঞ্চয় করুন।",
+  "t-tab1":"অ্যাকাউন্ট খুলুন","t-tab2":"টপ ফান্ড","t-tab3":"লাইভ মার্কেট",
+  "tts-label":"জোরে পড়ুন","cb-title":"বিনিয়োগ সহায়ক","cb-online":"● অনলাইন · যেকোনো ভাষায়",
+  "t-why-title":"শুধু সঞ্চয় নয়, বিনিয়োগ কেন?",
+  "t-w1h":"ব্যাংক সঞ্চয়","t-w1b":"বছরে 3-4%। মুদ্রাস্ফীতি কদাচিৎ হারায়।",
+  "t-w2h":"মিউচুয়াল ফান্ড SIP","t-w2b":"10+ বছরে গড়ে 10-12% প্রতি বছর।",
+  "t-w3h":"10 বছরে মাসে 500 টাকা","t-w3b":"1 লক্ষ টাকারও বেশি বৃদ্ধি পেতে পারে।",
+  "t-w4h":"যেকোনো সময় শুরু করুন","t-w4b":"শুধু PAN এবং আধার কার্ড দরকার।",
+  "t-docs-title":"প্রয়োজনীয় কাগজপত্র",
+  "t-d1":"PAN কার্ড","t-d2":"আধার কার্ড","t-d3":"ব্যাংক অ্যাকাউন্ট","t-d4":"মোবাইল নম্বর","t-d5":"ইমেইল","t-d6":"স্বাক্ষর ছবি",
+  "t-steps-title":"Groww অ্যাকাউন্ট কীভাবে খুলবেন — বিনামূল্যে",
+  "t-s1h":"Groww ডাউনলোড","t-s1b":"Android/iOS বা groww.in",
+  "t-s2h":"সাইন আপ","t-s2b":"মোবাইল ও ইমেইল। OTP দিয়ে যাচাই করুন।",
+  "t-s3h":"PAN বিবরণ","t-s3b":"PAN নম্বর টাইপ করুন।",
+  "t-s4h":"ব্যক্তিগত তথ্য","t-s4b":"জন্মতারিখ, লিঙ্গ, পেশা।",
+  "t-s5h":"ব্যাংক বিবরণ","t-s5b":"অ্যাকাউন্ট নম্বর ও IFSC কোড।",
+  "t-s6h":"স্বাক্ষর আপলোড","t-s6b":"সাদা কাগজে স্বাক্ষর করুন, ছবি তুলুন, আপলোড করুন।",
+  "t-s7h":"আধার দিয়ে স্বাক্ষর","t-s7b":"আধার OTP ব্যবহার করে ডিজিটাল স্বাক্ষর করুন।",
+  "t-s8h":"সম্পন্ন","t-s8b":"1-2 কার্যদিবসে অ্যাকাউন্ট সক্রিয়। তারপর SIP শুরু করুন।",
+  "t-cta":"Groww অ্যাকাউন্ট খুলুন",
+  "t-disc1":"শুধুমাত্র শিক্ষামূলক তথ্য, আর্থিক পরামর্শ নয়।",
+  "t-funds-title":"নতুনদের জন্য সেরা 3 মিউচুয়াল ফান্ড",
+  "t-funds-sub":"কম খরচ, কম ঝুঁকি। AMFI থেকে প্রতিদিন আপডেট হয়।",
+  "t-loading":"ফান্ড ডেটা লোড হচ্ছে…",
+  "t-tip":"<strong>টিপ:</strong> তিনটিই Nifty 50 ট্র্যাক করে। যেকোনো একটি বেছে SIP শুরু করুন।",
+  "t-disc2":"AMFI থেকে লাইভ NAV ডেটা। গত রিটার্ন ভবিষ্যৎ নিশ্চিত করে না।",
+  "t-live-lbl":"লাইভ","t-live-title":"আজকের টপ 3",
+  "t-live-sub":"1 বছরের রিটার্নের ভিত্তিতে র্যাংক।",
+  "t-search-lbl":"যেকোনো ফান্ড খুঁজুন","t-search-btn":"খুঁজুন","t-ranked-lbl":"আজকের র্যাংক",
+  "t-live-loading":"আজকের সেরা ফান্ড লোড হচ্ছে…",
+  "t-disc3":"1 বছরের রিটার্নের ভিত্তিতে র্যাংক। আর্থিক পরামর্শ নয়।",
+  "lbl-1y":"1 বছর","lbl-1m":"1 মাস","lbl-nav":"NAV","lbl-sip":"সর্বনিম্ন SIP","lbl-risk":"ঝুঁকি","lbl-mod":"মধ্যম",
+  "lbl-err":"লাইভ ডেটা পাওয়া যায়নি।","lbl-nores":"কোনো ফান্ড পাওয়া যায়নি।",
+  "lbl-srch":"খোঁজা হচ্ছে…","lbl-groww":"Groww এ খুলুন",
+  "lbl-b1":"টপ পিক","lbl-b2":"#2 পিক","lbl-b3":"#3 পিক",
+  "lbl-navdate":"NAV তারিখ","lbl-click":"রিটার্ন দেখতে ক্লিক করুন"
+}
 };
  
-function setLang(code) {
-  const t = translations[code] || translations['en'];
-  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
-  document.querySelector(`[onclick="setLang('${code}')"]`).classList.add('active');
-  for (const [id, val] of Object.entries(t)) {
-    const el = document.getElementById(id);
-    if (el) el.innerHTML = val;
+const CB={
+en:{
+  welcome:"Hello! I'm your Invest Helper. What would you like to know?",
+  menuBtns:["Documents needed","How to open account","Which fund suits me?","What is SIP?"],
+  docs:`<b>Documents you need:</b><br><br>1. <b>PAN Card</b> — mandatory<br>2. <b>Aadhaar Card</b> — for KYC<br>3. <b>Bank Savings Account</b> — with IFSC code<br>4. <b>Mobile Number</b> — linked to Aadhaar<br>5. <b>Email ID</b><br>6. <b>Signature on white paper</b><br><br>No income proof needed. Completely free.`,
+  steps:`<b>8 steps to open Groww (Free):</b><br><br>1. Download Groww app or visit groww.in<br>2. Enter mobile + email, verify OTP<br>3. Enter your PAN number<br>4. Fill date of birth, gender, occupation<br>5. Add bank account number + IFSC<br>6. Upload photo of your signature<br>7. Sign digitally with Aadhaar OTP<br>8. Wait 1-2 days — account ready!`,
+  sip:`<b>What is SIP?</b><br><br>Systematic Investment Plan — you auto-invest a fixed amount monthly, e.g. ₹500. It goes into a mutual fund.<br><br>• Start from ₹500/month<br>• Stop anytime<br>• Small amounts grow big over 10+ years<br>• No need to time the market`,
+  incomeQ:"To recommend the best fund, what is your monthly income?",
+  incomeBtns:["Under ₹10,000","₹10,000–25,000","₹25,000–50,000","Above ₹50,000"],
+  goalQ:"What is your main goal?",
+  goalBtns:["Save safely","Grow slowly","Grow faster"],
+  recs:{
+    low:{safe:`<b>UTI Nifty 50 Index Fund</b><br>SIP: ₹500/month · Risk: Low-Moderate<br><br>Safest start. ₹500/month can grow to ₹1 lakh+ in 10 years.`,grow:`<b>UTI Nifty 50</b> — ₹500/month. India's top 50 companies. ~10-12% avg per year.`,fast:`Start with UTI Nifty 50 at ₹500/month. After 1 year, increase gradually. Slow and steady wins.`},
+    mid:{safe:`<b>SBI Nifty 50 Index Fund</b> — ₹1,000-1,500/month. Low risk, India's most trusted bank.`,grow:`<b>SBI Nifty 50</b> — ₹1,500/month. ~11% per year average.`,fast:`SBI Nifty 50 ₹1,000 + UTI Nifty 50 ₹500 = ₹1,500/month total.`},
+    high:{safe:`<b>HDFC Nifty 50 Index Fund</b> — ₹3,000-5,000/month. India's largest index fund.`,grow:`HDFC ₹2,000 + SBI ₹1,500 + UTI ₹1,000 = ₹4,500/month.`,fast:`HDFC ₹2,000 + Parag Parikh Flexi Cap ₹2,000/month.`},
+    vhigh:{safe:`<b>HDFC Nifty 50</b> — ₹5,000+/month. Simple and consistent.`,grow:`HDFC ₹3,000 + Parag Parikh ₹2,000 + SBI Next 50 ₹1,500 = ₹6,500/month.`,fast:`HDFC ₹2,000 + Parag Parikh ₹2,500 + Mirae ₹2,000 = ₹6,500/month.`}
+  },
+  fallback:"I didn't quite get that. Try the quick buttons below!",
+  menuBtn:"Back to menu",moreHelp:"Anything else I can help with?",
+  disc:"Guidance only. Read fund documents before investing."
+},
+hi:{
+  welcome:"नमस्ते! मैं आपका निवेश सहायक हूँ।",
+  menuBtns:["दस्तावेज़ क्या चाहिए","खाता कैसे खोलें","मेरे लिए कौन सा फंड?","SIP क्या है?"],
+  docs:`<b>जरूरी दस्तावेज़:</b><br><br>1. PAN कार्ड<br>2. आधार कार्ड<br>3. बैंक खाता + IFSC<br>4. मोबाइल नंबर<br>5. ईमेल ID<br>6. हस्ताक्षर फोटो<br><br>आय प्रमाण नहीं। बिल्कुल मुफ्त।`,
+  steps:`<b>Groww खाता — 8 चरण:</b><br><br>1. Groww ऐप डाउनलोड<br>2. मोबाइल + OTP<br>3. PAN नंबर<br>4. जन्मतिथि, लिंग, पेशा<br>5. बैंक + IFSC<br>6. हस्ताक्षर फोटो<br>7. आधार OTP<br>8. 1-2 दिन में तैयार!`,
+  sip:`<b>SIP क्या है?</b><br><br>हर महीने ₹500 अपने आप म्यूचुअल फंड में जाते हैं।<br><br>• ₹500/माह से शुरू<br>• कभी भी बंद करें<br>• 10 साल में बड़ी रकम`,
+  incomeQ:"आपकी मासिक आय?",
+  incomeBtns:["₹10,000 से कम","₹10,000-25,000","₹25,000-50,000","₹50,000 से ज़्यादा"],
+  goalQ:"आपका लक्ष्य?",
+  goalBtns:["सुरक्षित","धीरे बढ़ाएं","तेज़ी से बढ़ाएं"],
+  recs:{
+    low:{safe:`UTI Nifty 50 — ₹500/माह। सबसे सुरक्षित।`,grow:`UTI Nifty 50 — ₹500/माह।`,fast:`UTI से शुरू, बाद में बढ़ाएं।`},
+    mid:{safe:`SBI Nifty 50 — ₹1,000-1,500/माह।`,grow:`SBI Nifty 50 — ₹1,500/माह।`,fast:`SBI ₹1,000 + UTI ₹500 = ₹1,500/माह।`},
+    high:{safe:`HDFC Nifty 50 — ₹3,000-5,000/माह।`,grow:`HDFC ₹2,000 + SBI ₹1,500 + UTI ₹1,000 = ₹4,500/माह।`,fast:`HDFC ₹2,000 + Parag Parikh ₹2,000/माह।`},
+    vhigh:{safe:`HDFC Nifty 50 — ₹5,000+/माह।`,grow:`HDFC ₹3,000 + Parag Parikh ₹2,000 + SBI Next50 ₹1,500 = ₹6,500/माह।`,fast:`HDFC ₹2,000 + Parag Parikh ₹2,500 + Mirae ₹2,000 = ₹6,500/माह।`}
+  },
+  fallback:"समझ नहीं आया। नीचे के बटन से पूछें।",
+  menuBtn:"मुख्य मेनू",moreHelp:"क्या और मदद चाहिए?",disc:"केवल मार्गदर्शन।"
+}
+};
+function getCB(){return CB[currentLang]||CB['en'];}
+function lbl(k){return(T[currentLang]||T['en'])[k]||(T['en'][k]||k);}
+ 
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+let currentLang='en', activeTab='setup', chatState='menu', incomeLevel='';
+let stableLoaded=false, liveLoaded=false;
+ 
+// ════════════════════════════════════════════
+// LANGUAGE + TABS
+// ════════════════════════════════════════════
+function setLang(code){
+  stopTTS();
+  const t=T[code]||T['en'];
+  document.querySelectorAll('.lang-btn').forEach(b=>b.classList.remove('active'));
+  const lb=document.querySelector(`[onclick="setLang('${code}')"]`);
+  if(lb)lb.classList.add('active');
+  for(const[id,val]of Object.entries(t)){
+    const el=document.getElementById(id);
+    if(el)el.innerHTML=val;
+  }
+  currentLang=code;
+  const ph={hi:'कोई भी फंड खोजें…',ta:'ஃபண்டை தேடுங்கள்…',te:'ఫండ్ వెతకండి…',kn:'ಫಂಡ್ ಹುಡುಕಿ…',bn:'ফান্ড খুঁজুন…'};
+  const ci=document.getElementById('fund-search-input');
+  if(ci)ci.placeholder=ph[code]||'Search any fund (e.g. HDFC, Axis, SBI Nifty)…';
+}
+ 
+function switchTab(tab){
+  stopTTS();
+  document.querySelectorAll('.tab-pane').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  document.getElementById('tb-'+tab).classList.add('active');
+  activeTab=tab;
+  if(tab==='funds'&&!stableLoaded){stableLoaded=true;loadStable();}
+  if(tab==='live'&&!liveLoaded){liveLoaded=true;loadLive();}
+}
+ 
+// ════════════════════════════════════════════
+// CANVAS STOCK CHART
+// ════════════════════════════════════════════
+function initChart(){
+  const canvas=document.getElementById('chart-canvas');
+  const W=canvas.offsetWidth||window.innerWidth;
+  const H=canvas.offsetHeight||150;
+  canvas.width=W; canvas.height=H;
+  const ctx=canvas.getContext('2d');
+  const N=400;
+  function gen(start,bias){
+    const a=[];let p=start;
+    for(let i=0;i<N;i++){p+=(Math.random()-bias)*0.022;p=Math.max(.05,Math.min(.92,p));a.push(p);}
+    return a;
+  }
+  const p1=gen(0.42,0.475),p2=gen(0.58,0.478);
+  let off=0;
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    // grid
+    ctx.strokeStyle='rgba(0,212,255,0.055)';ctx.lineWidth=1;
+    for(let y=0;y<H;y+=H/5){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
+    for(let x=0;x<W;x+=W/8){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+    // line helper
+    function drawLine(prices,color,lw,glow,fill){
+      const VIS=120;
+      ctx.beginPath();
+      for(let i=0;i<VIS;i++){
+        const idx=(i+off)%N;
+        const x=(i/(VIS-1))*W;
+        const y=H-prices[idx]*H*.82-H*.09;
+        i===0?ctx.moveTo(x,y):ctx.lineTo(x,y);
+      }
+      ctx.strokeStyle=color;ctx.lineWidth=lw;
+      ctx.shadowBlur=glow;ctx.shadowColor=color;ctx.stroke();ctx.shadowBlur=0;
+      if(fill){ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.fillStyle=fill;ctx.fill();}
+    }
+    drawLine(p1,'#00ff9d',1.8,7,'rgba(0,255,157,0.06)');
+    drawLine(p2,'#00d4ff',1.2,4,'rgba(0,212,255,0.04)');
+    off=(off+1)%N;
+    setTimeout(()=>requestAnimationFrame(draw),55);
+  }
+  requestAnimationFrame(draw);
+}
+ 
+// ════════════════════════════════════════════
+// TICKER TAPE
+// ════════════════════════════════════════════
+function initTicker(){
+  const items=[
+    ['NIFTY 50','24,312.45',true,0.78],['SENSEX','80,147.35',true,0.65],
+    ['HDFC BANK','1,672.90',true,1.12],['RELIANCE','2,944.55',true,0.45],
+    ['TCS','3,815.20',true,0.32],['INFOSYS','1,479.65',true,0.88],
+    ['ICICI BANK','1,134.80',true,1.05],['BAJAJ FIN','6,890.15',false,-0.34],
+    ['WIPRO','452.30',true,0.56],['AXIS BANK','1,156.40',false,-0.18],
+    ['KOTAK BANK','1,820.75',true,0.42],['SBI','810.55',true,0.93],
+    ['MARUTI','12,340.00',true,0.29],['L&T','3,560.90',true,0.61],
+    ['HCL TECH','1,645.20',false,-0.12],['TITAN','3,210.40',true,0.77]
+  ];
+  const double=[...items,...items];
+  const html=double.map(([name,price,up,chg])=>
+    `<span class="ti"><b>${name}</b> ${price} <span class="${up?'up':'dn'}">${up?'▲':'▼'}${Math.abs(chg)}%</span></span>`
+  ).join('');
+  document.getElementById('ticker').innerHTML=html;
+}
+ 
+// ════════════════════════════════════════════
+// LIVE FUND DATA
+// ════════════════════════════════════════════
+const MF='https://api.mfapi.in/mf';
+ 
+const STABLE=[
+  {q:'UTI Nifty 50 Index Fund Direct Growth',name:'UTI Nifty 50 Index Fund',why:'Lowest expense ratio among Nifty 50 index funds. Ideal for your very first investment.'},
+  {q:'SBI Nifty 50 Index Fund Direct Growth',name:'SBI Nifty 50 Index Fund',why:"Backed by India's largest public sector bank. Highly trusted with excellent track record."},
+  {q:'HDFC Index Fund Nifty 50 Direct Growth',name:'HDFC Nifty 50 Index Fund',why:"India's largest Nifty 50 index fund by assets. Very high liquidity and consistent returns."}
+];
+const POOL=[
+  {q:'UTI Nifty 50 Index Fund Direct Growth',n:'UTI Nifty 50 Index Fund'},
+  {q:'SBI Nifty 50 Index Fund Direct Growth',n:'SBI Nifty 50 Index Fund'},
+  {q:'HDFC Index Fund Nifty 50 Direct Growth',n:'HDFC Nifty 50 Index Fund'},
+  {q:'ICICI Prudential Nifty 50 Index Direct',n:'ICICI Nifty 50 Index Fund'},
+  {q:'Nippon India Nifty 50 Index Direct Growth',n:'Nippon India Nifty 50'},
+  {q:'Parag Parikh Flexi Cap Direct Growth',n:'Parag Parikh Flexi Cap Fund'},
+  {q:'Mirae Asset Large Cap Direct Growth',n:'Mirae Asset Large Cap Fund'},
+  {q:'Axis Bluechip Fund Direct Growth',n:'Axis Bluechip Fund'}
+];
+ 
+function parseDt(s){if(!s)return new Date(0);const[d,m,y]=s.split('-');return new Date(+y,+m-1,+d);}
+ 
+async function apiFetch(url,ms=9000){
+  const c=new AbortController();
+  const t=setTimeout(()=>c.abort(),ms);
+  try{const r=await fetch(url,{signal:c.signal});clearTimeout(t);return r;}
+  catch(e){clearTimeout(t);throw e;}
+}
+ 
+async function resolveCode(q){
+  try{
+    const r=await apiFetch(`${MF}/search?q=${encodeURIComponent(q)}`);
+    const res=await r.json();
+    if(!res||!res.length)return null;
+    return(res.find(x=>/direct/i.test(x.schemeName)&&/growth/i.test(x.schemeName))||res[0]).schemeCode;
+  }catch(e){return null;}
+}
+ 
+async function getNav(code){
+  try{
+    const r=await apiFetch(`${MF}/${code}`);
+    const d=await r.json();
+    if(d.status!=='SUCCESS'||!d.data||!d.data.length)return null;
+    const nav=d.data;
+    const latest=parseFloat(nav[0].nav);
+    const ld=parseDt(nav[0].date);
+    let n1y=null,n1m=null;
+    for(const e of nav){
+      const dt=parseDt(e.date);
+      const days=(ld-dt)/864e5;
+      if(n1y===null&&days>=355)n1y=parseFloat(e.nav);
+      if(n1m===null&&days>=28)n1m=parseFloat(e.nav);
+      if(n1y!==null&&n1m!==null)break;
+    }
+    return{name:d.meta.scheme_name,house:d.meta.fund_house,cat:d.meta.scheme_category,
+      nav:latest,navDate:nav[0].date,
+      r1y:n1y?+((latest-n1y)/n1y*100).toFixed(2):null,
+      r1m:n1m?+((latest-n1m)/n1m*100).toFixed(2):null};
+  }catch(e){return null;}
+}
+ 
+function retClass(v){return v>=10?'rg':v>=5?'ro':'rr';}
+ 
+function fundCardHTML(f,badgeTxt,top,why){
+  const r1y=f.r1y!=null?`<span><b>${lbl('lbl-1y')}</b> <span class="${retClass(f.r1y)}">${f.r1y.toFixed(1)}%</span></span>`:'';
+  const r1m=f.r1m!=null?`<span><b>${lbl('lbl-1m')}</b> <span class="${f.r1m>=0?'rg':'rr'}">${f.r1m>0?'+':''}${f.r1m.toFixed(1)}%</span></span>`:'';
+  const navStr=f.nav?`<span><b>${lbl('lbl-nav')}</b> ₹${f.nav.toFixed(2)}</span>`:'';
+  const clean=(f.shortName||f.name||'').replace(/ - Direct Plan.*$/i,'').replace(/ - Direct.*$/i,'');
+  const gq=encodeURIComponent(clean);
+  return`<div class="fund-card${top?' top':''}">
+    <span class="badge">${badgeTxt}</span>
+    <h3>${clean}</h3>
+    <div class="fund-house">${f.house||''} · ${f.cat||''}</div>
+    ${why?`<div class="fund-why">${why}</div>`:''}
+    <div class="fund-meta">${r1y}${r1m}${navStr}<span><b>${lbl('lbl-sip')}</b> ₹500</span><span><b>${lbl('lbl-risk')}</b> ${lbl('lbl-mod')}</span></div>
+    <a class="fund-link" href="https://groww.in/mutual-funds/search?q=${gq}" target="_blank">→ ${lbl('lbl-groww')}</a>
+  </div>`;
+}
+ 
+async function loadStable(){
+  const grid=document.getElementById('stable-grid');
+  const codes=await Promise.all(STABLE.map(s=>resolveCode(s.q)));
+  const data=await Promise.all(codes.map((c,i)=>c?getNav(c):null));
+  const badges=[lbl('lbl-b1'),lbl('lbl-b2'),lbl('lbl-b3')];
+  const html=data.map((f,i)=>{
+    if(!f)return`<div class="fund-card"><span class="badge">${badges[i]}</span><h3>${STABLE[i].name}</h3><div class="fund-why">${STABLE[i].why}</div><div class="fund-meta"><span><b>${lbl('lbl-sip')}</b> ₹500</span></div><a class="fund-link" href="https://groww.in/mutual-funds/search?q=${encodeURIComponent(STABLE[i].name)}" target="_blank">→ ${lbl('lbl-groww')}</a></div>`;
+    f.shortName=STABLE[i].name;
+    return fundCardHTML(f,badges[i],i===0,STABLE[i].why);
+  }).join('');
+  grid.innerHTML=html;
+}
+ 
+async function loadLive(){
+  const grid=document.getElementById('live-grid');
+  const codes=await Promise.all(POOL.map(p=>resolveCode(p.q)));
+  const data=await Promise.all(codes.map((c,i)=>c?getNav(c).then(d=>{if(d)d.shortName=POOL[i].n;return d;}):null));
+  const ranked=data.filter(Boolean).filter(d=>d.r1y!=null).sort((a,b)=>b.r1y-a.r1y).slice(0,3);
+  if(!ranked.length){grid.innerHTML=`<div class="no-res">${lbl('lbl-err')}</div>`;return;}
+  const dateEl=document.getElementById('nav-date');
+  if(dateEl&&ranked[0].navDate)dateEl.textContent=`${lbl('lbl-navdate')}: ${ranked[0].navDate}`;
+  const badges=[lbl('lbl-b1'),lbl('lbl-b2'),lbl('lbl-b3')];
+  grid.innerHTML=ranked.map((f,i)=>fundCardHTML(f,badges[i],i===0,null)).join('');
+}
+ 
+// ════════════════════════════════════════════
+// FUND SEARCH
+// ════════════════════════════════════════════
+async function doSearch(){
+  const q=document.getElementById('fund-search-input').value.trim();
+  if(!q)return;
+  const box=document.getElementById('search-results');
+  box.innerHTML=`<div class="loading"><span class="spin"></span>${lbl('lbl-srch')}</div>`;
+  try{
+    const r=await apiFetch(`${MF}/search?q=${encodeURIComponent(q)}`);
+    const res=await r.json();
+    if(!res||!res.length){box.innerHTML=`<div class="no-res">${lbl('lbl-nores')}</div>`;return;}
+    box.innerHTML=res.slice(0,8).map(item=>`
+      <div class="sr-card" onclick="expandSR(this,${item.schemeCode})">
+        <div class="sr-name">${item.schemeName}</div>
+        <div class="sr-code">#${item.schemeCode} · ${lbl('lbl-click')}</div>
+        <div class="sr-rets" id="sr-${item.schemeCode}"></div>
+      </div>`).join('');
+  }catch(e){box.innerHTML=`<div class="no-res">${lbl('lbl-err')}</div>`;}
+}
+ 
+async function expandSR(el,code){
+  const d=document.getElementById('sr-'+code);
+  if(d.innerHTML)return;
+  d.innerHTML=`<span class="spin" style="width:13px;height:13px;border-width:2px"></span>`;
+  const f=await getNav(code);
+  if(!f){d.innerHTML=`<span style="color:var(--td);font-size:.76rem">No data</span>`;return;}
+  const r1y=f.r1y!=null?`<span>${lbl('lbl-1y')}: <span class="${retClass(f.r1y)}">${f.r1y.toFixed(1)}%</span></span>`:'';
+  const r1m=f.r1m!=null?`<span>${lbl('lbl-1m')}: ${f.r1m>0?'+':''}${f.r1m.toFixed(1)}%</span>`:'';
+  const navStr=f.nav?`<span>${lbl('lbl-nav')}: ₹${f.nav.toFixed(2)}</span>`:'';
+  const gq=encodeURIComponent(f.name.replace(/ - Direct Plan.*$/i,'').replace(/ - Direct.*$/i,'').trim());
+  d.innerHTML=`${r1y}${r1m}${navStr}<span><a href="https://groww.in/mutual-funds/search?q=${gq}" target="_blank" style="color:var(--accent);font-weight:700;text-decoration:none">→ ${lbl('lbl-groww')}</a></span>`;
+}
+ 
+// ════════════════════════════════════════════
+// TTS — PER TAB
+// ════════════════════════════════════════════
+const VOICE_CHAIN={en:['en-IN','en-GB','en-US'],hi:['hi-IN','hi'],ta:['ta-IN','ta'],te:['te-IN','te'],kn:['kn-IN','kn'],bn:['bn-IN','bn-BD','bn']};
+let _voices=[];
+function loadVoices(){_voices=window.speechSynthesis?window.speechSynthesis.getVoices():[];}
+if(window.speechSynthesis){window.speechSynthesis.onvoiceschanged=loadVoices;loadVoices();}
+function pickVoice(lang){
+  if(!_voices.length)loadVoices();
+  const chain=VOICE_CHAIN[lang]||VOICE_CHAIN['en'];
+  for(const code of chain){
+    let v=_voices.find(v=>v.lang===code);
+    if(!v)v=_voices.find(v=>v.lang.startsWith(code.split('-')[0]+'-'));
+    if(!v)v=_voices.find(v=>v.lang.startsWith(code.split('-')[0]));
+    if(v)return{voice:v,code};
+  }
+  return{voice:null,code:chain[0]};
+}
+function showToast(msg,ms=4500){
+  const t=document.getElementById('toast');
+  t.innerHTML=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),ms);
+}
+ 
+const SKIP_TAGS=new Set(['SCRIPT','STYLE','BUTTON','A','INPUT','TEXTAREA','H1']);
+const SKIP_CLS=new Set(['badge','cta','disclaimer','lang-bar','tts-btn','fund-search-wrap','search-results','sr-rets','fund-house','live-row','nav-date','sec-label','fund-link']);
+function shouldSkip(el){
+  if(SKIP_TAGS.has(el.tagName))return true;
+  if(el.classList)for(const c of SKIP_CLS)if(el.classList.contains(c))return true;
+  return false;
+}
+function stripEmoji(s){
+  return s.replace(/[\u{1F000}-\u{1FFFF}]/gu,'').replace(/[\u{2600}-\u{27BF}]/gu,'')
+    .replace(/[\u{2B00}-\u{2BFF}]/gu,'').replace(/️/gu,'').replace(/\s+/g,' ').trim();
+}
+ 
+let ttsWords=[],ttsText='',ttsOff=0,ttsCur=null,ttsSaved=null,ttsSpeaking=false,ttsGen=0,ttsTarget=null;
+ 
+function buildWordSpans(){
+  ttsTarget='tab-'+activeTab;
+  const c=document.getElementById(ttsTarget);
+  ttsSaved=c.innerHTML; ttsWords=[]; ttsText='';
+  walkNode(c);
+}
+function walkNode(node){
+  for(const ch of Array.from(node.childNodes)){
+    if(ch.nodeType===Node.ELEMENT_NODE){if(!shouldSkip(ch))walkNode(ch);}
+    else if(ch.nodeType===Node.TEXT_NODE){
+      const raw=ch.textContent;if(!raw.trim())continue;
+      const frag=document.createDocumentFragment();
+      for(const part of raw.split(/(\s+)/)){
+        if(!part)continue;
+        if(/^\s+$/.test(part)){ttsText+=part;frag.appendChild(document.createTextNode(part));}
+        else{
+          const clean=stripEmoji(part);
+          const cs=ttsText.length;
+          ttsText+=clean||' ';
+          const span=document.createElement('span');
+          span.className='tts-word';span.dataset.cs=cs;span.textContent=part;
+          if(clean){
+            span.title='Click to jump';
+            span.addEventListener('click',()=>{if(ttsSpeaking)jumpTo(cs);});
+            ttsWords.push({span,charStart:cs});
+          }
+          frag.appendChild(span);
+        }
+      }
+      ch.parentNode.replaceChild(frag,ch);
+    }
   }
 }
+function highlightAt(ci){
+  const actual=ttsOff+ci;
+  let best=null;
+  for(const w of ttsWords)if(w.charStart<=actual&&(!best||w.charStart>best.charStart))best=w;
+  if(ttsCur)ttsCur.classList.remove('tts-active');
+  if(best){
+    best.span.classList.add('tts-active');ttsCur=best.span;
+    const r=best.span.getBoundingClientRect();
+    if(r.top<80||r.bottom>window.innerHeight-60)best.span.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+function jumpTo(cs){
+  ttsGen++;window.speechSynthesis.cancel();
+  if(ttsCur){ttsCur.classList.remove('tts-active');ttsCur=null;}
+  ttsOff=cs;
+  setTimeout(()=>speak(ttsText.slice(cs)),100);
+}
+function speak(text){
+  const myGen=++ttsGen;
+  const{voice,code}=pickVoice(currentLang);
+  if(!voice){showToast('No voice found. Install language pack in device Settings → Accessibility → Text-to-Speech.',6000);resetTTS();return;}
+  const utt=new SpeechSynthesisUtterance(text);
+  utt.voice=voice;utt.lang=code;utt.rate=0.88;utt.pitch=1;
+  utt.onboundary=e=>{if(e.name==='word')highlightAt(e.charIndex);};
+  utt.onend=utt.onerror=()=>{
+    if(myGen!==ttsGen)return;
+    ttsSpeaking=false;
+    if(ttsCur){ttsCur.classList.remove('tts-active');ttsCur=null;}
+    document.getElementById('tts-btn').classList.remove('speaking');
+    document.getElementById('tts-icon').textContent='🔊';
+    setTimeout(restoreDOM,400);
+  };
+  ttsSpeaking=true;window.speechSynthesis.speak(utt);
+}
+function restoreDOM(){
+  if(ttsSaved!==null&&ttsTarget){
+    document.getElementById(ttsTarget).innerHTML=ttsSaved;
+    ttsSaved=null;ttsTarget=null;
+  }
+  ttsWords=[];ttsText='';ttsOff=0;
+}
+function resetTTS(){
+  ttsSpeaking=false;ttsCur=null;
+  document.getElementById('tts-btn').classList.remove('speaking');
+  document.getElementById('tts-icon').textContent='🔊';
+}
+function stopTTS(){
+  ttsGen++;if(window.speechSynthesis)window.speechSynthesis.cancel();
+  resetTTS();if(ttsSaved!==null)restoreDOM();
+}
+function toggleTTS(){
+  if(!window.speechSynthesis){showToast('Text-to-speech not supported. Please use Chrome or Edge.',5000);return;}
+  if(ttsSpeaking){stopTTS();return;}
+  document.getElementById('tts-btn').classList.add('speaking');
+  document.getElementById('tts-icon').textContent='⏹';
+  buildWordSpans();ttsOff=0;speak(ttsText);
+}
+ 
+// ════════════════════════════════════════════
+// CHATBOT
+// ════════════════════════════════════════════
+const INTENTS={
+  docs:[/pan|aadhaar|aadhar|document|doc\b|papers|kyc|signature/i,/kaagaz|dastawez|zaroori|pehchaan/i,
+    /दस्तावेज|कागज|आधार|पैन/,/ஆவணம்|தேவை/,/పత్రాలు/,/ದಾಖಲೆ/,/কাগজ|নথি/],
+  account:[/step|how.?to|open|account|groww|register|sign.?up|create/i,/khata|kholna|kholein|kadam/i,
+    /खाता|खोलें|चरण/,/கணக்கு|திற/,/ఖాతా|తెరవడం/,/ಖಾತೆ|ತೆರೆ/,/খাতা|খুলুন/],
+  fund:[/fund|invest|recommend|which.?fund|mutual|nifty|suggest/i,/kaun.?sa.?fund|nivesh|paisa/i,
+    /कौन सा|निवेश|फंड/,/ஃபண்ட்|முதலீடு/,/ఫండ్/,/ಫಂಡ್/,/ফান্ড/],
+  sip:[/what.?is.?sip|sip.?kya|sip.?means|systematic/i,/SIP क्या/,/SIP என்ன/,/SIP అంటే/]
+};
+function detectIntent(txt){
+  for(const[k,pats]of Object.entries(INTENTS))for(const p of pats)if(p.test(txt))return k;
+  return null;
+}
+function toggleChat(){
+  const w=document.getElementById('chat-win');w.classList.toggle('open');
+  if(w.classList.contains('open')&&!document.getElementById('chat-msgs').children.length)setTimeout(showMenu,200);
+}
+function addMsg(html,type){
+  const m=document.getElementById('chat-msgs');
+  const d=document.createElement('div');d.className='msg '+type;d.innerHTML=html;
+  m.appendChild(d);m.scrollTop=m.scrollHeight;
+}
+function setQR(btns){
+  const qr=document.getElementById('qr-wrap');qr.innerHTML='';
+  btns.forEach(label=>{const b=document.createElement('button');b.className='qr';b.textContent=label;b.onclick=()=>handleQR(label);qr.appendChild(b);});
+}
+function showMenu(){
+  const cb=getCB();
+  addMsg(document.getElementById('chat-msgs').children.length===0?cb.welcome:cb.moreHelp,'bot');
+  chatState='menu';setQR(cb.menuBtns);
+}
+function handleQR(label){
+  const cb=getCB();addMsg(label,'usr');setQR([]);
+  if(chatState==='menu'){
+    const idx=cb.menuBtns.indexOf(label);
+    const intent=detectIntent(label);
+    if(idx===0||intent==='docs')setTimeout(()=>{addMsg(cb.docs,'bot');setQR([cb.menuBtn]);},400);
+    else if(idx===1||intent==='account')setTimeout(()=>{addMsg(cb.steps,'bot');setQR([cb.menuBtn]);},400);
+    else if(idx===2||intent==='fund'){chatState='income';setTimeout(()=>{addMsg(cb.incomeQ,'bot');setQR(cb.incomeBtns);},400);}
+    else if(idx===3||intent==='sip')setTimeout(()=>{addMsg(cb.sip,'bot');setQR([cb.menuBtn]);},400);
+    else setTimeout(()=>{addMsg(cb.fallback,'bot');setQR(cb.menuBtns);},400);
+  }else if(chatState==='income'){
+    const idx=cb.incomeBtns.indexOf(label);
+    incomeLevel=idx===0?'low':idx===1?'mid':idx===2?'high':'vhigh';
+    chatState='goal';setTimeout(()=>{addMsg(cb.goalQ,'bot');setQR(cb.goalBtns);},400);
+  }else if(chatState==='goal'){
+    const idx=cb.goalBtns.indexOf(label);
+    const gk=idx===0?'safe':idx===1?'grow':'fast';chatState='done';
+    const rec=(cb.recs[incomeLevel]||(CB['en'].recs[incomeLevel]))[gk];
+    setTimeout(()=>{addMsg(rec,'bot');addMsg(cb.disc||CB['en'].disc,'bot');setQR([cb.menuBtn]);},500);
+  }else if(label===(cb.menuBtn||'Back to menu')||label===CB['en'].menuBtn){
+    chatState='menu';setTimeout(showMenu,300);
+  }
+}
+function sendMsg(){
+  const inp=document.getElementById('chat-in');
+  const text=inp.value.trim();if(!text)return;inp.value='';
+  const cb=getCB();addMsg(text,'usr');setQR([]);
+  const intent=detectIntent(text);
+  if(intent==='docs')setTimeout(()=>{addMsg(cb.docs,'bot');setQR([cb.menuBtn]);},400);
+  else if(intent==='account')setTimeout(()=>{addMsg(cb.steps,'bot');setQR([cb.menuBtn]);},400);
+  else if(intent==='fund'){chatState='income';setTimeout(()=>{addMsg(cb.incomeQ,'bot');setQR(cb.incomeBtns);},400);}
+  else if(intent==='sip')setTimeout(()=>{addMsg(cb.sip,'bot');setQR([cb.menuBtn]);},400);
+  else if(chatState==='income'){
+    const n=parseInt(text.replace(/[^0-9]/g,''));
+    if(!isNaN(n)){incomeLevel=n<10000?'low':n<25000?'mid':n<50000?'high':'vhigh';chatState='goal';setTimeout(()=>{addMsg(cb.goalQ,'bot');setQR(cb.goalBtns);},400);}
+    else setTimeout(()=>{addMsg(cb.incomeQ,'bot');setQR(cb.incomeBtns);},400);
+  }else if(/menu|home|back|wapas|वापस|திரும்ப|వెనుక|ಹಿಂದೆ|ফিরে/i.test(text))setTimeout(showMenu,300);
+  else setTimeout(()=>{addMsg(cb.fallback,'bot');setQR(cb.menuBtns);},400);
+}
+ 
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+window.addEventListener('load',()=>{
+  initChart();
+  initTicker();
+});
+window.addEventListener('resize',()=>{
+  const c=document.getElementById('chart-canvas');
+  c.width=c.offsetWidth;c.height=c.offsetHeight||150;
+});
 </script>
 </body>
 </html>
+ 
