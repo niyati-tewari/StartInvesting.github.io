@@ -1145,6 +1145,11 @@ function refreshMicStatus(){
 }
  
 function requestMicPermission(){
+  if(IS_FILE_PROTO){
+    const st=document.getElementById('mic-status');
+    if(st)st.textContent='Host on GitHub Pages to enable mic';
+    return;
+  }
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
     addMsg('Your browser does not support microphone access. Please use Chrome or Edge.','bot');
     return;
@@ -1154,21 +1159,21 @@ function requestMicPermission(){
   btn.textContent='Requesting…';btn.disabled=true;
   navigator.mediaDevices.getUserMedia({audio:true})
     .then(stream=>{
-      stream.getTracks().forEach(t=>t.stop()); // release immediately
-      st.textContent='✅ Microphone allowed';
-      btn.textContent='✅ Allowed';btn.className='cs-btn ok';btn.disabled=false;
+      stream.getTracks().forEach(t=>t.stop());
+      st.textContent='✅ Microphone allowed — tap 🎤 to speak';
+      btn.textContent='✅ Ready';btn.className='cs-btn ok';btn.disabled=false;
     })
     .catch(err=>{
       btn.disabled=false;
       if(err.name==='NotAllowedError'||err.name==='PermissionDeniedError'){
-        st.textContent='❌ Denied. Go to browser Settings → Site Settings → Microphone → Allow';
-        btn.textContent='Denied';btn.className='cs-btn err';
+        st.textContent='❌ Blocked — go to browser Settings → Site Settings → Microphone → Allow this site';
+        btn.textContent='Blocked';btn.className='cs-btn err';
       }else if(err.name==='NotFoundError'){
         st.textContent='❌ No microphone found on this device';
         btn.textContent='No mic';btn.className='cs-btn err';
       }else{
         st.textContent='Error: '+err.message;
-        btn.textContent='Retry';btn.className='cs-btn';
+        btn.textContent='Retry';btn.className='cs-btn';btn.onclick=requestMicPermission;
       }
     });
 }
@@ -1212,7 +1217,7 @@ function startSR(){
   const inp=document.getElementById('chat-in');
   let srOk=false;
   try{srInst=new SR();}catch(e){addMsg('Could not start microphone: '+e.message,'bot');return;}
-  srInst.lang=LANG_MAP[curLang]||'en-IN';
+  srInst.lang=LANG_MAP[currentLang]||'en-IN';
   srInst.interimResults=true;
   srInst.continuous=false;
   srInst.maxAlternatives=1;
@@ -1263,36 +1268,22 @@ function startSR(){
 }
  
 function toggleMic(){
-  if(!SR){addMsg('Voice input needs Chrome or Edge browser.','bot');return;}
+  if(!SR){
+    addMsg('Voice input requires Chrome or Edge browser.','bot');
+    return;
+  }
   if(IS_FILE_PROTO){
-    addMsg('🎤 Voice input is blocked when opening the file directly from your computer. Tap ⚙️ above for easy step-by-step instructions to fix this.','bot');
-    // Auto-open settings so they can see the fix
+    addMsg('🎤 Voice is blocked when the file is opened directly. Once you put this on GitHub Pages (https://), it will work automatically.','bot');
     const p=document.getElementById('chat-settings');
     if(p&&!p.classList.contains('open'))toggleChatSettings();
     return;
   }
-  if(srActive){if(srInst)try{srInst.stop();}catch(e){} return;}
-  // Check permission first; if not granted, request it then start
-  if(navigator.permissions){
-    navigator.permissions.query({name:'microphone'}).then(r=>{
-      if(r.state==='denied'){
-        addMsg('Microphone is blocked. Tap ⚙️ above → Allow Mic, then follow the instructions.','bot');
-      }else if(r.state==='granted'){
-        startSR();
-      }else{
-        // 'prompt' state — getUserMedia will show the browser permission dialog
-        navigator.mediaDevices.getUserMedia({audio:true})
-          .then(stream=>{stream.getTracks().forEach(t=>t.stop());startSR();})
-          .catch(()=>{addMsg('Mic permission denied. Tap ⚙️ → Allow Mic to fix this.','bot');});
-      }
-    }).catch(()=>startSR());
-  }else if(navigator.mediaDevices){
-    navigator.mediaDevices.getUserMedia({audio:true})
-      .then(stream=>{stream.getTracks().forEach(t=>t.stop());startSR();})
-      .catch(()=>startSR()); // try anyway
-  }else{
-    startSR();
+  if(srActive){
+    if(srInst)try{srInst.stop();}catch(e){}
+    return;
   }
+  // On HTTPS (GitHub Pages etc), just start — browser shows permission prompt if needed
+  startSR();
 }
  
 function sendMsg(){
@@ -1326,3 +1317,4 @@ window.addEventListener('resize',()=>{
 </script>
 </body>
 </html>
+ 
