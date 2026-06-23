@@ -158,7 +158,20 @@ header p{font-size:.87rem;color:var(--tm);margin-bottom:12px}
 .chat-av{width:33px;height:33px;background:var(--accent);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem;flex-shrink:0}
 #chat-hdr .info strong{display:block;font-size:.87rem;color:var(--text)}
 #chat-hdr .info small{font-size:.69rem;color:var(--green)}
-.chat-close{margin-left:auto;background:none;border:none;color:var(--tm);cursor:pointer;font-size:1.1rem}
+.chat-close{background:none;border:none;color:var(--tm);cursor:pointer;font-size:1.1rem}
+.chat-settings-btn{margin-left:auto;background:none;border:none;color:var(--tm);cursor:pointer;font-size:1rem;padding:4px 6px;border-radius:6px;transition:color .2s}
+.chat-settings-btn:hover{color:var(--accent)}
+#chat-settings{display:none;border-top:1px solid var(--border);padding:12px 14px;background:var(--bg);flex-direction:column;gap:11px;font-size:.82rem}
+#chat-settings.open{display:flex}
+.cs-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.cs-label{color:var(--tm);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.cs-val{color:var(--accent);font-weight:700;min-width:28px;text-align:right}
+.cs-btn{background:var(--card);border:1px solid var(--border-a);color:var(--accent);padding:5px 12px;border-radius:8px;cursor:pointer;font-size:.78rem;transition:all .15s}
+.cs-btn:hover{background:var(--accent);color:#000}
+.cs-btn.ok{background:var(--green);color:#000;border-color:var(--green)}
+.cs-btn.err{background:#ff3b5c;color:#fff;border-color:#ff3b5c}
+.cs-status{font-size:.75rem;color:var(--tm);margin-top:2px}
+input[type=range].cs-slider{flex:1;accent-color:var(--accent);cursor:pointer}
 #chat-msgs{flex:1;overflow-y:auto;padding:13px 11px;display:flex;flex-direction:column;gap:9px}
 .msg{max-width:88%;font-size:.83rem;line-height:1.5}
 .msg.bot{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:9px 12px;border-radius:10px 10px 10px 2px;align-self:flex-start}
@@ -170,6 +183,10 @@ header p{font-size:.87rem;color:var(--tm);margin-bottom:12px}
 #chat-in{flex:1;background:var(--card);border:1px solid var(--border);border-radius:18px;padding:7px 13px;font-size:.83rem;color:var(--text);outline:none}
 #chat-in:focus{border-color:var(--accent)}
 #chat-send{background:var(--accent);color:#000;border:none;border-radius:50%;width:33px;height:33px;cursor:pointer;font-size:.88rem;font-weight:800;flex-shrink:0}
+#chat-mic{background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:50%;width:33px;height:33px;cursor:pointer;font-size:.95rem;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s}
+#chat-mic.listening{background:#ff3b5c;border-color:#ff3b5c;animation:mic-pulse 1s ease-in-out infinite}
+#chat-mic:hover:not(.listening){border-color:var(--accent)}
+@keyframes mic-pulse{0%,100%{box-shadow:0 0 0 0 rgba(255,59,92,.4)}50%{box-shadow:0 0 0 7px rgba(255,59,92,0)}}
  
 @media(max-width:500px){.why-grid{grid-template-columns:1fr}header h1{font-size:1.3rem}#chat-win{width:calc(100vw - 22px);right:11px}.tab-btn{font-size:.72rem}}
 </style>
@@ -304,12 +321,47 @@ header p{font-size:.87rem;color:var(--tm);margin-bottom:12px}
   <div id="chat-hdr">
     <div class="chat-av">🤖</div>
     <div class="info"><strong id="cb-title">Invest Helper</strong><small id="cb-online">● Online · Ask in any language</small></div>
+    <button class="chat-settings-btn" onclick="toggleChatSettings()" title="Audio settings">⚙️</button>
     <button class="chat-close" onclick="toggleChat()">✕</button>
+  </div>
+  <!-- AUDIO SETTINGS PANEL -->
+  <div id="chat-settings">
+    <div style="font-weight:700;color:var(--text);font-size:.84rem">🔧 Audio Settings</div>
+    <!-- file:// warning — shown by JS when needed -->
+    <div id="file-protocol-warn" style="display:none;background:#1a0a00;border:1px solid #ff8c00;border-radius:8px;padding:9px 11px;font-size:.78rem;line-height:1.5;color:#ffb347">
+      ⚠️ <strong>Voice input is blocked by Chrome on local files.</strong><br>
+      Chrome requires a web address (https:// or localhost) for voice.<br><br>
+      <strong>Easy fix — 2 steps:</strong><br>
+      1. Open <b>Terminal</b> (search in Spotlight)<br>
+      2. Paste this and press Enter:<br>
+      <code id="server-cmd" style="display:block;background:#000;padding:5px 8px;border-radius:5px;margin:5px 0;cursor:pointer;color:var(--accent)" onclick="copyServerCmd()" title="Click to copy">python3 -m http.server 8080</code>
+      3. Open Chrome → go to <b>http://localhost:8080</b><br>
+      4. Open <b id="file-name-hint">invest-india.html</b> from there<br><br>
+      <span style="color:#aaa">Click the command above to copy it.</span>
+    </div>
+    <div class="cs-row" id="mic-row">
+      <div>
+        <div class="cs-label">Microphone</div>
+        <div class="cs-status" id="mic-status">Status unknown</div>
+      </div>
+      <button class="cs-btn" id="mic-perm-btn" onclick="requestMicPermission()">Allow Mic</button>
+    </div>
+    <div class="cs-row">
+      <div class="cs-label">Read-aloud speed</div>
+      <span class="cs-val" id="tts-speed-val">1.0×</span>
+    </div>
+    <input type="range" class="cs-slider" id="tts-speed-slider" min="0.5" max="2" step="0.1" value="1" oninput="onSpeedChange(this.value)"/>
+    <div class="cs-row">
+      <div class="cs-label">Read-aloud volume</div>
+      <span class="cs-val" id="tts-vol-val">100%</span>
+    </div>
+    <input type="range" class="cs-slider" id="tts-vol-slider" min="0" max="1" step="0.05" value="1" oninput="onVolChange(this.value)"/>
   </div>
   <div id="chat-msgs"></div>
   <div id="qr-wrap" class="qrs"></div>
   <div id="chat-in-row">
-    <input id="chat-in" type="text" placeholder="Type in any language…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+    <input id="chat-in" type="text" placeholder="Type or speak in any language…" onkeydown="if(event.key==='Enter')sendMsg()"/>
+    <button id="chat-mic" onclick="toggleMic()" title="Speak your question">🎤</button>
     <button id="chat-send" onclick="sendMsg()">➤</button>
   </div>
 </div>
@@ -935,7 +987,7 @@ function speak(text){
   const{voice,code}=pickVoice(currentLang);
   if(!voice){showToast('No voice found. Install language pack in device Settings → Accessibility → Text-to-Speech.',6000);resetTTS();return;}
   const utt=new SpeechSynthesisUtterance(text);
-  utt.voice=voice;utt.lang=code;utt.rate=0.88;utt.pitch=1;
+  utt.voice=voice;utt.lang=code;utt.rate=(ttsSpeed||1)*0.88;utt.pitch=1;utt.volume=ttsVol!=null?ttsVol:1;
   utt.onboundary=e=>{if(e.name==='word')highlightAt(e.charIndex);};
   utt.onend=utt.onerror=()=>{
     if(myGen!==ttsGen)return;
@@ -1028,6 +1080,221 @@ function handleQR(label){
     chatState='menu';setTimeout(showMenu,300);
   }
 }
+// ════════════════════════════════════════════
+// AUDIO SETTINGS PANEL
+// ════════════════════════════════════════════
+let ttsSpeed=1,ttsVol=1;
+ 
+const IS_FILE_PROTO=window.location.protocol==='file:';
+ 
+function copyServerCmd(){
+  const cmd=document.getElementById('server-cmd').textContent;
+  navigator.clipboard&&navigator.clipboard.writeText(cmd).then(()=>{
+    document.getElementById('server-cmd').textContent='✅ Copied!';
+    setTimeout(()=>{document.getElementById('server-cmd').textContent=cmd;},2000);
+  });
+}
+ 
+function toggleChatSettings(){
+  const p=document.getElementById('chat-settings');
+  p.classList.toggle('open');
+  if(p.classList.contains('open')){
+    // Show file:// warning if on local file
+    const warn=document.getElementById('file-protocol-warn');
+    if(warn)warn.style.display=IS_FILE_PROTO?'block':'none';
+    // Show filename hint
+    const hint=document.getElementById('file-name-hint');
+    if(hint){const parts=window.location.pathname.split('/');hint.textContent=decodeURIComponent(parts[parts.length-1])||'invest-india.html';}
+    refreshMicStatus();
+  }
+}
+ 
+function onSpeedChange(v){
+  ttsSpeed=parseFloat(v);
+  document.getElementById('tts-speed-val').textContent=ttsSpeed.toFixed(1)+'×';
+}
+function onVolChange(v){
+  ttsVol=parseFloat(v);
+  document.getElementById('tts-vol-val').textContent=Math.round(ttsVol*100)+'%';
+}
+ 
+function refreshMicStatus(){
+  const st=document.getElementById('mic-status');
+  const btn=document.getElementById('mic-perm-btn');
+  if(IS_FILE_PROTO){
+    st.textContent='❌ Blocked on local files (see above)';
+    btn.textContent='See fix ↑';btn.className='cs-btn err';btn.onclick=()=>{
+      const w=document.getElementById('file-protocol-warn');if(w)w.style.display='block';
+    };
+    return;
+  }
+  if(!navigator.permissions){st.textContent='Permission API not available';return;}
+  navigator.permissions.query({name:'microphone'}).then(r=>{
+    if(r.state==='granted'){
+      st.textContent='✅ Microphone allowed';
+      btn.textContent='Test mic';btn.className='cs-btn ok';btn.onclick=requestMicPermission;
+    }else if(r.state==='denied'){
+      st.textContent='❌ Blocked — change in browser settings';
+      btn.textContent='How to fix';btn.className='cs-btn err';btn.onclick=requestMicPermission;
+    }else{
+      st.textContent='⚠️ Permission not yet given';
+      btn.textContent='Allow Mic';btn.className='cs-btn';btn.onclick=requestMicPermission;
+    }
+    r.onchange=refreshMicStatus;
+  }).catch(()=>{st.textContent='Click "Allow Mic" to enable';});
+}
+ 
+function requestMicPermission(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    addMsg('Your browser does not support microphone access. Please use Chrome or Edge.','bot');
+    return;
+  }
+  const btn=document.getElementById('mic-perm-btn');
+  const st=document.getElementById('mic-status');
+  btn.textContent='Requesting…';btn.disabled=true;
+  navigator.mediaDevices.getUserMedia({audio:true})
+    .then(stream=>{
+      stream.getTracks().forEach(t=>t.stop()); // release immediately
+      st.textContent='✅ Microphone allowed';
+      btn.textContent='✅ Allowed';btn.className='cs-btn ok';btn.disabled=false;
+    })
+    .catch(err=>{
+      btn.disabled=false;
+      if(err.name==='NotAllowedError'||err.name==='PermissionDeniedError'){
+        st.textContent='❌ Denied. Go to browser Settings → Site Settings → Microphone → Allow';
+        btn.textContent='Denied';btn.className='cs-btn err';
+      }else if(err.name==='NotFoundError'){
+        st.textContent='❌ No microphone found on this device';
+        btn.textContent='No mic';btn.className='cs-btn err';
+      }else{
+        st.textContent='Error: '+err.message;
+        btn.textContent='Retry';btn.className='cs-btn';
+      }
+    });
+}
+ 
+// ════════════════════════════════════════════
+// VOICE INPUT (SpeechRecognition)
+// ════════════════════════════════════════════
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+const LANG_MAP={en:'en-IN',hi:'hi-IN',ta:'ta-IN',te:'te-IN',kn:'kn-IN',bn:'bn-IN'};
+let srInst=null,srActive=false,srBubble=null;
+ 
+// Hide mic if browser doesn't support speech recognition
+if(!SR){const m=document.getElementById('chat-mic');if(m)m.style.display='none';}
+ 
+function srSetIdle(){
+  srActive=false;
+  const btn=document.getElementById('chat-mic');
+  if(btn){btn.classList.remove('listening');btn.title='Speak your question';}
+  const inp=document.getElementById('chat-in');
+  if(inp)inp.placeholder='Type or speak in any language…';
+}
+ 
+function srRemoveBubble(){
+  if(srBubble&&srBubble.parentNode){srBubble.parentNode.removeChild(srBubble);}
+  srBubble=null;
+}
+ 
+function srShowBubble(html){
+  srRemoveBubble();
+  const msgs=document.getElementById('chat-msgs');
+  srBubble=document.createElement('div');
+  srBubble.className='msg bot';
+  srBubble.style.cssText='opacity:.8;font-style:italic;border:1px dashed var(--accent)';
+  srBubble.innerHTML=html;
+  msgs.appendChild(srBubble);
+  msgs.scrollTop=msgs.scrollHeight;
+}
+ 
+function startSR(){
+  const btn=document.getElementById('chat-mic');
+  const inp=document.getElementById('chat-in');
+  let srOk=false;
+  try{srInst=new SR();}catch(e){addMsg('Could not start microphone: '+e.message,'bot');return;}
+  srInst.lang=LANG_MAP[curLang]||'en-IN';
+  srInst.interimResults=true;
+  srInst.continuous=false;
+  srInst.maxAlternatives=1;
+  srActive=true;
+  btn.classList.add('listening');
+  btn.title='Listening… tap to stop';
+  inp.value='';
+  inp.placeholder='Listening…';
+  srShowBubble('🎤 Listening… speak now');
+ 
+  srInst.onaudiostart=()=>{srOk=true;srShowBubble('🎤 Listening… speak now');};
+ 
+  srInst.onresult=function(e){
+    let interim='',final='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const t=e.results[i][0].transcript;
+      if(e.results[i].isFinal)final+=t;else interim+=t;
+    }
+    const text=final||interim;
+    inp.value=text;
+    if(srBubble)srBubble.innerHTML='🎤 Heard: "'+text+'"';
+    document.getElementById('chat-msgs').scrollTop=9999;
+  };
+ 
+  srInst.onend=function(){
+    const text=inp.value.trim();
+    srRemoveBubble();srSetIdle();
+    inp.placeholder='Type or speak in any language…';
+    if(text)sendMsg();
+    else if(srOk)srShowBubble('No speech detected — tap 🎤 and try again.');
+  };
+ 
+  srInst.onerror=function(e){
+    srRemoveBubble();srSetIdle();inp.value='';
+    inp.placeholder='Type or speak in any language…';
+    const errs={
+      'not-allowed':'Mic permission denied. Tap ⚙️ → Allow Mic to fix this.',
+      'no-speech':'No speech detected. Please try again.',
+      'audio-capture':'No microphone found on this device.',
+      'network':'Network error. Check your internet connection.',
+      'service-not-allowed':'Mic not allowed here. Tap ⚙️ → Allow Mic.'
+    };
+    addMsg(errs[e.error]||('Voice error: '+e.error),'bot');
+  };
+ 
+  try{srInst.start();}
+  catch(e){srSetIdle();srRemoveBubble();addMsg('Microphone error — tap ⚙️ to check mic permissions.','bot');}
+}
+ 
+function toggleMic(){
+  if(!SR){addMsg('Voice input needs Chrome or Edge browser.','bot');return;}
+  if(IS_FILE_PROTO){
+    addMsg('🎤 Voice input is blocked when opening the file directly from your computer. Tap ⚙️ above for easy step-by-step instructions to fix this.','bot');
+    // Auto-open settings so they can see the fix
+    const p=document.getElementById('chat-settings');
+    if(p&&!p.classList.contains('open'))toggleChatSettings();
+    return;
+  }
+  if(srActive){if(srInst)try{srInst.stop();}catch(e){} return;}
+  // Check permission first; if not granted, request it then start
+  if(navigator.permissions){
+    navigator.permissions.query({name:'microphone'}).then(r=>{
+      if(r.state==='denied'){
+        addMsg('Microphone is blocked. Tap ⚙️ above → Allow Mic, then follow the instructions.','bot');
+      }else if(r.state==='granted'){
+        startSR();
+      }else{
+        // 'prompt' state — getUserMedia will show the browser permission dialog
+        navigator.mediaDevices.getUserMedia({audio:true})
+          .then(stream=>{stream.getTracks().forEach(t=>t.stop());startSR();})
+          .catch(()=>{addMsg('Mic permission denied. Tap ⚙️ → Allow Mic to fix this.','bot');});
+      }
+    }).catch(()=>startSR());
+  }else if(navigator.mediaDevices){
+    navigator.mediaDevices.getUserMedia({audio:true})
+      .then(stream=>{stream.getTracks().forEach(t=>t.stop());startSR();})
+      .catch(()=>startSR()); // try anyway
+  }else{
+    startSR();
+  }
+}
+ 
 function sendMsg(){
   const inp=document.getElementById('chat-in');
   const text=inp.value.trim();if(!text)return;inp.value='';
@@ -1059,4 +1326,3 @@ window.addEventListener('resize',()=>{
 </script>
 </body>
 </html>
- 
